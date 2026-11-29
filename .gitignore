@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+*-cache.json
+.full-audit-cache.json
+.amenities-cache.json
+.pro-shop-cache.json
+needs-review.csv
