@@ -338,11 +338,12 @@ function formatMainCardSheets(rink) {
 function hasAnyHours(rink) {
   const h = rink?.amenity_hours;
   if (!h || typeof h !== 'object') return false;
+  const hasStr = (v) => typeof v === 'string' && v.trim().length > 0;
   return Boolean(
-    (h.building && h.building.trim()) ||
-    (h.pro_shop && h.pro_shop.trim()) ||
-    (h.snack_bar && h.snack_bar.trim()) ||
-    (h.bar_restaurant && h.bar_restaurant.trim())
+    hasStr(h.building) ||
+    hasStr(h.pro_shop) ||
+    hasStr(h.snack_bar) ||
+    hasStr(h.bar_restaurant)
   );
 }
 

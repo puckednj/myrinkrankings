@@ -217,10 +217,10 @@ async function main() {
         parking_is_paid: Boolean(parsed.parking_is_paid),
         amenity_hours: {
           ...(rink.amenity_hours || {}),
-          coffee: foodHigh ? Boolean(parsed.has_coffee) : null,
-          snack_bar: foodHigh ? Boolean(parsed.has_snack_bar) : null,
-          restaurant: foodHigh ? Boolean(parsed.has_restaurant) : null,
-          bar: foodHigh ? Boolean(parsed.has_bar) : null,
+          has_coffee: foodHigh ? Boolean(parsed.has_coffee) : null,
+          has_snack_bar: foodHigh ? Boolean(parsed.has_snack_bar) : null,
+          has_restaurant: foodHigh ? Boolean(parsed.has_restaurant) : null,
+          has_bar: foodHigh ? Boolean(parsed.has_bar) : null,
           shop_confidence: parsed.shop_confidence,
           streaming_confidence: streamHigh ? 'HIGH' : 'LOW',
           food_confidence: parsed.food_confidence
