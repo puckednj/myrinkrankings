@@ -335,6 +335,7 @@ const getRinkText = (r) => [r?.name, ...(r?.aliases || [])].join(' ');
 const isNePackRink = (r) => NE_PACK_RE.test(getRinkText(r));
 const isDevLeagueRink = (r) => DEV_LEAGUE_RE.test(getRinkText(r));
 
+const hasDedicatedOffIce = (r) => Boolean(r?.off_ice_training) && !/^(none|indoor warm-up area|basic warm-up area|lobby warm-up area|concourse warm-up|warm-up area|large concourse warm-up)/i.test(r.off_ice_training.trim());
 function isProShopVerified(rink) {
   return Boolean(rink?.pro_shop_verified_at);
 }
@@ -910,6 +911,8 @@ export default function App() {
         if (quickFilter === 'SHOP' && getHockeyServiceTier(r) < 2) return false;
         if (quickFilter === 'COLD' && r.cold_penalty === 0) return false;
         if (quickFilter === 'BAR' && !r.has_bar_restaurant) return false;
+        if (quickFilter === 'OFF_ICE' && !hasDedicatedOffIce(r)) return false;
+        if (quickFilter === 'VERIFIED' && !Boolean(r.amenity_hours?.updated_at)) return false;
         if (quickFilter === 'LIVEBARN' && r.streaming_provider !== 'LiveBarn') return false;
         if (quickFilter === 'MULTISHEET' && (Number(r.sheets) || 1) < 2) return false;
                 if (quickFilter === 'SHOWCASE' && !isNePackRink(r) && !isDevLeagueRink(r)) return false;
@@ -2486,6 +2489,8 @@ export default function App() {
                 { id: 'MULTISHEET', label: '🧊 Multi-Sheet' },
                 { id: 'SHOP', label: '🏒 Shop / Sharpening' },
                 { id: 'BAR', label: '🍔 Bar/Cafe' },
+                { id: 'OFF_ICE', label: '🏋️ Off-Ice Gym/Turf' },
+                { id: 'VERIFIED', label: '✅ Hours Verified' },
                 { id: 'COLD', label: '🥶 Cold Alert' },
               ].map((chip) => (
                 <button
