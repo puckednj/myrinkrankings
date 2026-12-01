@@ -437,6 +437,7 @@ export default function App() {
   const [userCoords, setUserCoords] = useState(null); // { lat, lng }
   const [locatingGps, setLocatingGps] = useState(false);
   const [sortByDistance, setSortByDistance] = useState(false);
+  const [facilityTypeFilter, setFacilityTypeFilter] = useState('ALL');
   const [dismissedAtRinkBannerId, setDismissedAtRinkBannerId] = useState(null);
 
   // Per-device Theme Mode (defaults to 'dark' Obsidian Mode)
@@ -897,6 +898,7 @@ export default function App() {
       .filter((r) => {
         if (countryFilter !== 'ALL' && (r.country || 'US') !== countryFilter) return false;
         if (stateFilter !== 'ALL' && r.state !== stateFilter) return false;
+        if (facilityTypeFilter !== 'ALL' && (r.facility_type || 'Commercial') !== facilityTypeFilter) return false;
         if (quickFilter === 'WATCHED' && !watchedIds.includes(r.id)) return false;
         if (quickFilter === 'HOME' && !r.is_home_rink) return false;
         if (quickFilter === 'SHOP' && getHockeyServiceTier(r) < 2) return false;
@@ -921,7 +923,7 @@ export default function App() {
         }
         return b.live_score - a.live_score;
       });
-  }, [rinksWithDistance, countryFilter, stateFilter, quickFilter, searchQuery, watchedIds, sortByDistance, userCoords]);
+  }, [rinksWithDistance, countryFilter, stateFilter, facilityTypeFilter, quickFilter, searchQuery, watchedIds, sortByDistance, userCoords]);
 
   const sortedLiveReports = useMemo(() => {
     const rinkMap = new Map(rinksWithDistance.map((r) => [r.id, r]));
@@ -2492,6 +2494,37 @@ export default function App() {
               ))}
             </div>
           </div>
+
+          {/* Facility Type Filter Row */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            {[
+              { id: 'ALL', label: 'All Venues', title: 'Show all rink types' },
+              { id: 'Commercial', label: '🏟️ Commercial', title: 'Commercial & multi-rink arenas' },
+              { id: 'Municipal', label: '🏛️ Municipal', title: 'Enclosed town, city & county rinks' },
+              { id: 'Prep School', label: '🎓 Prep School', title: 'Prep & boarding school rinks' },
+              { id: 'College', label: '🏫 College', title: 'University & college campus arenas' },
+              { id: 'Private Club', label: '🛡️ Private Club', title: 'Private skating & winter clubs' },
+              { id: 'Outdoor', label: '❄️ Outdoor / Open-Wall', title: 'No roof or open-wall pavilions (e.g. Mackay, Old Bridge, Warinanco)' },
+            ].map((ft) => (
+              <button
+                key={ft.id}
+                type="button"
+                title={ft.title}
+                onClick={() => setFacilityTypeFilter(ft.id)}
+                className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all active:scale-95 border ${
+                  facilityTypeFilter === ft.id
+                    ? isLight
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                      : 'bg-cyan-400/20 text-cyan-200 border-cyan-400/50'
+                    : isLight
+                    ? 'bg-slate-50 text-slate-600 hover:text-slate-900 border-slate-200/80'
+                    : 'bg-[#111317] text-zinc-400 hover:text-zinc-200 border-white/[0.06]'
+                }`}
+              >
+                {ft.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* 2026 Elevated Spatial Rink Cards */}
@@ -2552,6 +2585,25 @@ export default function App() {
                           >
                             {rink.name}
                           </h2>
+                          {rink.facility_type && rink.facility_type !== 'Commercial' && (
+                            <span
+                              className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                                rink.facility_type === 'Outdoor'
+                                  ? isLight
+                                    ? 'bg-sky-50 text-sky-700 border-sky-200'
+                                    : 'bg-sky-400/15 text-sky-300 border-sky-400/30'
+                                  : rink.facility_type === 'Prep School' || rink.facility_type === 'College'
+                                  ? isLight
+                                    ? 'bg-amber-50 text-amber-800 border-amber-200'
+                                    : 'bg-amber-400/15 text-amber-300 border-amber-400/30'
+                                  : isLight
+                                  ? 'bg-slate-100 text-slate-700 border-slate-200'
+                                  : 'bg-white/[0.06] text-zinc-300 border-white/[0.12]'
+                              }`}
+                            >
+                              {rink.facility_type === 'Outdoor' ? '❄️ Outdoor / Open-Wall' : rink.facility_type}
+                            </span>
+                          )}
                           {rink.is_home_rink && (
                             <span
                               className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
