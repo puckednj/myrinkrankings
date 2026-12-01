@@ -83,7 +83,7 @@ Black Bear Sports Group Venue: ${preTaggedBlackBear ? 'YES (streams exclusively 
 
 STRICT RULES:
 1. OFFICIAL NAME & LEGACY ALIASES:
-   - "official_name": Current active operating name of the facility in 2026 (e.g., if renamed or sponsored, put the current official name here).
+   - "official_name": Current active operating name of the facility in 2026 — inspect search result titles and official domain URLs carefully for corporate naming-rights or rebrands (e.g., if renamed or sponsored, put the current official name here).
    - "aliases": Array of former, sponsor, or colloquial names hockey parents still search (e.g., ["Floyd Hall Arena"] if official_name is "Montclair State Ice Arena"). Include Current Listed Name in aliases if official_name differs. Empty array [] if no known alternate name.
 
 2. PRO SHOP, SHARPENING & GEAR VENDING:
@@ -106,8 +106,17 @@ STRICT RULES:
 
 5. ICE SHEETS, PAD NAMES & PARENT COMFORT SPECS:
    - "sheets": verified integer count of regulation ice sheets (null if unknown),
+   - "address": full street address with ZIP code if shown in snippets (e.g., "150 W Bay Dr, Long Beach, NY 11561"), else null,
+   - "phone": main facility phone number formatted cleanly (e.g., "(516) 431-6500") if shown, else null,
+   - "email": general info, hockey director, or rink contact email if shown, else null,
+   - "website": official rink website URL from search results (exclude LiveBarn/Facebook/Yelp aggregators), else null,
    - "has_mini_rink": true if facility also has a 3v3 / studio / mini ice sheet,
-   - "sheet_names": array of individual ice sheet/pad names inside the building if found (e.g., ["Rink 1", "Rink 2"], ["Red", "White", "Blue"], ["Olympic", "NHL", "Studio"], ["Gaudreau Rink", "Main Rink"]), or [] if not listed,
+   - "mini_rink_count": integer count of 3v3 / studio / mini ice sheets (0 if none),
+   - "mini_rink_names": array of names for any 3v3 / studio / mini pads if found (e.g., ["Studio Rink"], ["Pond A", "Pond B"]), or [],
+   - "sheet_names": array of individual regulation ice sheet/pad names inside the building if found (e.g., ["Rink 1", "Rink 2"], ["Red", "White", "Blue"], ["Olympic", "NHL"]), or [] if not listed,
+   - "pro_shop_operator": name of on-site pro shop if stated (else null),
+   - "restaurant_name": name of on-site bar/restaurant/cafe if stated (else null),
+   - "wifi_notes": short note if public Wi-Fi or cell dead-zone is mentioned (else null),
    - "has_off_ice": bool,
    - "water_bottle_fillers": true if water bottle filling station / hydration station is mentioned, else false,
    - "viewing_comfort": "Heated Lobby Viewing" | "Mezzanine / Upper Deck" | "Cold Rink-Side Bleachers" | null,
@@ -144,8 +153,17 @@ Return ONLY valid JSON matching this exact schema:
   "parking_bag_drop": null,
   "nearby_fallback_notes": null,
   "sheets": null,
+  "address": null,
+  "phone": null,
+  "email": null,
+  "website": null,
   "has_mini_rink": false,
+  "mini_rink_count": 0,
+  "mini_rink_names": [],
   "sheet_names": [],
+  "pro_shop_operator": null,
+  "restaurant_name": null,
+  "wifi_notes": null,
   "has_off_ice": false,
   "parking_is_paid": false,
   "parking_lot_size": null,
@@ -199,8 +217,8 @@ async function main() {
 
   for (const rink of rinks) {
     const preTaggedBB = isBlackBearVenue(rink.name);
-    const q1 = `"${rink.name}" "${rink.city}" ("pro shop" OR "skate sharpening" OR "vending" OR LiveBarn OR "Black Bear TV" OR Hudl OR NFHS)`;
-    const q2 = `"${rink.name}" "${rink.city}" ("snack bar" OR coffee OR restaurant OR bar OR "bottle filler" OR "rubber" OR sheets OR "rink 1" OR "olympic" OR "studio" OR parking)`;
+    const q1 = `"${rink.name}" "${rink.city}" ("pro shop" OR "skate sharpening" OR "vending" OR LiveBarn OR "Black Bear TV" OR formerly OR renamed OR "official")`;
+    const q2 = `"${rink.name}" "${rink.city}" ("snack bar" OR coffee OR restaurant OR bar OR "bottle filler" OR sheets OR "rink 1" OR "studio" OR address OR phone OR contact OR parking)`;
 
     const shopStreamResults = await searchSerper(q1);
     const facilityFoodResults = await searchSerper(q2);
@@ -231,9 +249,11 @@ async function main() {
     ).filter((a) => a && a.toLowerCase() !== (parsed.official_name || rink.name).toLowerCase());
 
     const sheetNames = Array.isArray(parsed.sheet_names) ? parsed.sheet_names.filter(Boolean) : [];
-    const sheetSummary = sheetNames.length > 0
-      ? `${parsed.sheets || rink.sheets} Sheets (${sheetNames.join(', ')})${parsed.has_mini_rink ? ' + 1 Studio/Mini' : ''}`
-      : (parsed.has_mini_rink ? `${parsed.sheets || rink.sheets} Sheets + 1 Studio/Mini` : null);
+    const miniNames = Array.isArray(parsed.mini_rink_names) ? parsed.mini_rink_names.filter(Boolean) : [];
+    const miniCount = parsed.mini_rink_count || (parsed.has_mini_rink ? 1 : 0);
+    const sheetSummary = (sheetNames.length > 0 || miniCount > 0)
+      ? `${parsed.sheets || rink.sheets} Regulation Sheets${sheetNames.length > 0 ? ` (${sheetNames.join(', ')})` : ''}${miniCount > 0 ? ` + ${miniCount} Studio/Mini${miniNames.length > 0 ? ` (${miniNames.join(', ')})` : ''}` : ''}`
+      : null;
     const combinedSheetNotes = [sheetSummary, parsed.cold_rink_warning].filter(Boolean).join(' · ');
 
     console.log(
@@ -267,7 +287,10 @@ async function main() {
           has_bar: foodHigh ? Boolean(parsed.has_bar) : null,
           shop_confidence: parsed.shop_confidence,
           streaming_confidence: streamHigh ? 'HIGH' : 'LOW',
-          food_confidence: parsed.food_confidence
+          food_confidence: parsed.food_confidence,
+          ...(parsed.pro_shop_operator ? { pro_shop_operator: parsed.pro_shop_operator } : {}),
+          ...(parsed.restaurant_name ? { restaurant_name: parsed.restaurant_name } : {}),
+          ...(parsed.wifi_notes ? { wifi_notes: parsed.wifi_notes } : {})
         },
         amenities_verified_at: now,
         updated_at: now
@@ -280,6 +303,10 @@ async function main() {
       if (parsed.parking_bag_drop) payload.parking_bag_drop = parsed.parking_bag_drop;
       if (parsed.parking_lot_size) payload.parking_lot_size = parsed.parking_lot_size;
       if (parsed.nearby_fallback_notes) payload.nearby_fallback_notes = parsed.nearby_fallback_notes;
+      if (parsed.address) payload.address = parsed.address;
+      if (parsed.phone) payload.phone = parsed.phone;
+      if (parsed.email) payload.email = parsed.email;
+      if (parsed.website) payload.website = parsed.website;
 
       await fetch(`${SUPABASE_URL}/rest/v1/rinks?id=eq.${rink.id}`, {
         method: 'PATCH',
