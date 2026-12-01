@@ -2501,7 +2501,7 @@ export default function App() {
               { id: 'ALL', label: 'All Venues', title: 'Show all rink types' },
               { id: 'Commercial', label: '🏟️ Commercial', title: 'Commercial & multi-rink arenas' },
               { id: 'Municipal', label: '🏛️ Municipal', title: 'Enclosed town, city & county rinks' },
-              { id: 'Prep School', label: '🎓 Prep School', title: 'Prep & boarding school rinks' },
+              { id: 'Prep School', label: '🎓 Prep / Private / Academy', title: 'Prep, private, boarding school & academy rinks' },
               { id: 'College', label: '🏫 College', title: 'University & college campus arenas' },
               { id: 'Private Club', label: '🛡️ Private Club', title: 'Private skating & winter clubs' },
               { id: 'Outdoor', label: '❄️ Outdoor / Open-Wall', title: 'No roof or open-wall pavilions (e.g. Mackay, Old Bridge, Warinanco)' },
