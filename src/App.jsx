@@ -2836,7 +2836,7 @@ export default function App() {
                         💧 Bottle Fillers
                       </span>
                     )}
-                    {rink.off_ice_training && !/^none/i.test(rink.off_ice_training) && (
+                    {hasDedicatedOffIce(rink) && (
                       <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-purple-50 text-purple-800 border-purple-200' : 'bg-purple-400/15 text-purple-300 border-purple-400/25'}`}>
                         🏋️ Off-Ice
                       </span>
