@@ -329,6 +329,12 @@ function getHockeyServiceTier(rink) {
 }
 
 // Signal #4: Determine whether a Tier 3 Full Pro Shop has been audited/confirmed vs. website-seeded
+const NE_PACK_RE = /(ice house|bridgewater|danbury|sono|nexus|lemieux|ice line|harborcenter|rochester ice|tim hortons|adelard|exeter|new england sports center|northtown|cornerstone cfcu|woodbridge|boston sports institute|kraft fieldhouse|palm beach ice works|panthers iceden|baptist health|mount prospect|mt prospect|elk grove|rosemont|rockets|wolfpack|mid fairfield|jr\.? eagles|bk selects|jr\.? sabres|jr\.? comets|jr\.? flyers|penguins elite|mount st|spartans|florida surf|saints hockey)/i;
+const DEV_LEAGUE_RE = /(ice house|bridgewater|danbury|sono|nexus|lemieux|ice line|harborcenter|rochester ice|adelard|exeter|usa hockey|belfor|patterson|farmington|shattuck|henderson|fifth third|romeoville|ohiohealth|centene|legacy20|ford ice|starcenter|south suburban|edge ice|ice den|great park|toyota sports|avalanche|rockets|wolfpack|mid fairfield|bk selects|jr\.? sabres|jr\.? comets|jr\.? flyers|penguins elite|mount st|spartans|compuware|little caesars|fox motors|honeybaked|culver|mission|reapers|blue jackets|aaa blues|capitols|jr\.? predators|stars elite|thunderbirds|okanagan|jr\.? coyotes|jr\.? ducks|jr\.? kings)/i;
+const getRinkText = (r) => [r?.name, ...(r?.aliases || [])].join(' ');
+const isNePackRink = (r) => NE_PACK_RE.test(getRinkText(r));
+const isDevLeagueRink = (r) => DEV_LEAGUE_RE.test(getRinkText(r));
+
 function isProShopVerified(rink) {
   return Boolean(rink?.pro_shop_verified_at);
 }
@@ -906,7 +912,7 @@ export default function App() {
         if (quickFilter === 'BAR' && !r.has_bar_restaurant) return false;
         if (quickFilter === 'LIVEBARN' && r.streaming_provider !== 'LiveBarn') return false;
         if (quickFilter === 'MULTISHEET' && (Number(r.sheets) || 1) < 2) return false;
-        if (quickFilter === 'SHOWCASE' && !/(ice house|bridgewater|danbury|sono|nexus|lemieux|ice line|harborcenter|rochester ice|adelard|exeter|usa hockey|belfor|patterson|farmington|shattuck|henderson|fifth third|romeoville|ohiohealth|centene|legacy20|ford ice|starcenter|south suburban|edge ice|ice den|great park|toyota sports|palm beach ice works|panthers iceden|baptist health|tim hortons|woodbridge|boston sports institute|kraft fieldhouse|florida surf|saints hockey|mount prospect|mt prospect|elk grove|rosemont|avalanche|rockets|wolfpack|mid fairfield|jr\.? eagles|bk selects|jr\.? sabres|jr\.? comets|jr\.? flyers|penguins elite|mount st|spartans|compuware|little caesars|fox motors|honeybaked|culver|mission|reapers|blue jackets|aaa blues|capitols|jr\.? predators|stars elite|thunderbirds|okanagan|jr\.? coyotes|jr\.? ducks|jr\.? kings)/i.test([r.name, ...(r.aliases || [])].join(' '))) return false;
+                if (quickFilter === 'SHOWCASE' && !isNePackRink(r) && !isDevLeagueRink(r)) return false;
         if (searchQuery.trim() !== '') {
           const q = searchQuery.toLowerCase();
           return (
@@ -2621,6 +2627,16 @@ export default function App() {
                               🏠 Home Rink
                             </span>
                           )}
+                          {isNePackRink(rink) && (
+                            <span className={`text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full border ${isLight ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-amber-400/15 text-amber-300 border-amber-400/30'}`}>
+                              🏆 NE PACK
+                            </span>
+                          )}
+                          {isDevLeagueRink(rink) && (
+                            <span className={`text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full border ${isLight ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-blue-400/15 text-blue-300 border-blue-400/30'}`}>
+                              🇺🇸 USA Hockey DL
+                            </span>
+                          )}
                           {hasPermFlag && (
                             <span
                               className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1 ${
@@ -2800,15 +2816,31 @@ export default function App() {
                       ✨ Condition {conditionScore.toFixed(1)}/5
                     </span>
 
-                    <span
-                      className={`px-3 py-1 rounded-full border ${
-                        isLight
-                          ? 'bg-slate-100 text-slate-700 border-slate-200/80'
-                          : 'bg-[#242830] text-zinc-300 border-white/[0.06]'
-                      }`}
-                    >
-                      📺 {rink.streaming_provider}
-                    </span>
+                    {rink.streaming_provider && rink.streaming_provider !== 'None' && (
+                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-slate-100 text-slate-700 border-slate-200/80' : 'bg-[#242830] text-zinc-300 border-white/[0.06]'}`}>
+                        📺 {rink.streaming_provider}
+                      </span>
+                    )}
+                    {rink.has_bar_restaurant && (
+                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-orange-50 text-orange-800 border-orange-200' : 'bg-orange-400/15 text-orange-300 border-orange-400/25'}`}>
+                        🍔 Bar / Restaurant
+                      </span>
+                    )}
+                    {Boolean(rink.water_bottle_fillers) && (
+                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-teal-50 text-teal-800 border-teal-200' : 'bg-teal-400/15 text-teal-300 border-teal-400/25'}`}>
+                        💧 Bottle Fillers
+                      </span>
+                    )}
+                    {rink.off_ice_training && !/^none/i.test(rink.off_ice_training) && (
+                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-purple-50 text-purple-800 border-purple-200' : 'bg-purple-400/15 text-purple-300 border-purple-400/25'}`}>
+                        🏋️ Off-Ice
+                      </span>
+                    )}
+                    {Boolean(rink.amenity_hours?.updated_at) && (
+                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-emerald-400/12 text-emerald-300 border-emerald-400/20'}`}>
+                        ✅ Hours Verified
+                      </span>
+                    )}
 
                     {rink.corner_padded_mats && (
                       <span
