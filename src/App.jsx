@@ -904,6 +904,9 @@ export default function App() {
         if (quickFilter === 'SHOP' && getHockeyServiceTier(r) < 2) return false;
         if (quickFilter === 'COLD' && r.cold_penalty === 0) return false;
         if (quickFilter === 'BAR' && !r.has_bar_restaurant) return false;
+        if (quickFilter === 'LIVEBARN' && r.streaming_provider !== 'LiveBarn') return false;
+        if (quickFilter === 'MULTISHEET' && (Number(r.sheets) || 1) < 2) return false;
+        if (quickFilter === 'SHOWCASE' && !/(ice house|bridgewater|danbury|sono|nexus|lemieux|ice line|harborcenter|rochester ice|adelard|exeter|usa hockey|belfor|patterson|farmington|shattuck|henderson|fifth third|romeoville|ohiohealth|centene|legacy20|ford ice|starcenter|south suburban|edge ice|ice den|great park|toyota sports|avalanche|rockets|wolfpack|mid fairfield|jr\.? eagles|bk selects|jr\.? sabres|jr\.? comets|jr\.? flyers|penguins elite|mount st|spartans|compuware|little caesars|fox motors|honeybaked|culver|mission|reapers|blue jackets|aaa blues|capitols|jr\.? predators|stars elite|thunderbirds|okanagan|jr\.? coyotes|jr\.? ducks|jr\.? kings)/i.test([r.name, ...(r.aliases || [])].join(' '))) return false;
         if (searchQuery.trim() !== '') {
           const q = searchQuery.toLowerCase();
           return (
@@ -2472,6 +2475,9 @@ export default function App() {
                 { id: 'ALL', label: 'All Rinks' },
                 { id: 'WATCHED', label: `⭐ Watched (${watchedIds.length})` },
                 { id: 'HOME', label: '🏠 Home Rinks' },
+                { id: 'SHOWCASE', label: '🏆 NE PACK / Dev League' },
+                { id: 'LIVEBARN', label: '📺 LiveBarn' },
+                { id: 'MULTISHEET', label: '🧊 Multi-Sheet' },
                 { id: 'SHOP', label: '🏒 Shop / Sharpening' },
                 { id: 'BAR', label: '🍔 Bar/Cafe' },
                 { id: 'COLD', label: '🥶 Cold Alert' },
