@@ -871,7 +871,8 @@ export default function App() {
           return (
             r.name.toLowerCase().includes(q) ||
             r.city.toLowerCase().includes(q) ||
-            r.state.toLowerCase().includes(q)
+            r.state.toLowerCase().includes(q) ||
+            (Array.isArray(r.aliases) && r.aliases.some((a) => String(a).toLowerCase().includes(q)))
           );
         }
         return true;
@@ -2329,7 +2330,7 @@ export default function App() {
               />
               <input
                 type="text"
-                placeholder="Search rink name, town, state, or province..."
+                placeholder="Search rink name, former name, town, or state..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={`w-full rounded-full pl-11 pr-4 py-3 text-sm focus:outline-none transition-all border ${
@@ -2549,6 +2550,11 @@ export default function App() {
                             </span>
                           )}
                         </div>
+                        {Array.isArray(rink.aliases) && rink.aliases.length > 0 && (
+                          <p className={`text-[11px] mt-0.5 font-semibold ${isLight ? 'text-sky-700/90' : 'text-cyan-300/85'}`}>
+                            AKA / Formerly: {rink.aliases.join(' · ')}
+                          </p>
+                        )}
 
                         <p
                           className={`text-xs mt-1 flex flex-wrap items-center gap-1.5 font-medium ${
@@ -3127,6 +3133,11 @@ export default function App() {
                   >
                     {selectedRink.name}
                   </h2>
+                  {Array.isArray(selectedRink.aliases) && selectedRink.aliases.length > 0 && (
+                    <p className={`text-xs font-semibold mt-0.5 ${isLight ? 'text-sky-700' : 'text-cyan-300/90'}`}>
+                      AKA / Formerly: {selectedRink.aliases.join(' · ')}
+                    </p>
+                  )}
                   <p
                     className={`text-xs font-medium mt-0.5 ${
                       isLight ? 'text-slate-500' : 'text-zinc-400'

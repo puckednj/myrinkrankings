@@ -12,6 +12,7 @@ const SERPER_KEY = process.env.SERPER_API_KEY;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 
 const DRY_RUN = process.argv.includes('--dry-run');
+const RECHECK_NAMES = process.argv.includes('--recheck-names');
 const stateArg = process.argv.find((a) => a.startsWith('--state='));
 const STATE_FILTER = stateArg ? stateArg.split('=')[1].toUpperCase() : null;
 
@@ -77,34 +78,53 @@ async function searchSerper(query) {
 async function analyzeRinkUnified(rink, shopStreamResults, facilityFoodResults, preTaggedBlackBear) {
   const prompt = `You are auditing a hockey rink for a parent travel directory in late 2026. Apply strict anti-false-positive rules across every field.
 
-Rink: ${rink.name} (${rink.city}, ${rink.state})
+Current Listed Name: ${rink.name} (${rink.city}, ${rink.state})
 Black Bear Sports Group Venue: ${preTaggedBlackBear ? 'YES (streams exclusively on Black Bear TV)' : 'Check evidence'}
 
 STRICT RULES:
-1. PRO SHOP & SHARPENING:
+1. OFFICIAL NAME & LEGACY ALIASES:
+   - "official_name": Current active operating name of the facility in 2026 (e.g., if renamed or sponsored, put the current official name here).
+   - "aliases": Array of former, sponsor, or colloquial names hockey parents still search (e.g., ["Floyd Hall Arena"] if official_name is "Montclair State Ice Arena"). Include Current Listed Name in aliases if official_name differs. Empty array [] if no known alternate name.
+
+2. PRO SHOP, SHARPENING & GEAR VENDING:
    - Tier 3: Full retail hockey pro shop + skate sharpening verified active in 2025-2026.
    - Tier 2: Skate sharpening & basic essentials (tape/laces) only, verified active in 2025-2026.
-   - Tier 1: Hockey vending machine only.
+   - Tier 1: Hockey gear vending machine only (tape/laces/mouthguards).
    - Tier 0: No pro shop / no sharpening.
-   - If evidence relies ONLY on undated rink blurbs or old directories without 2025-2026 operating proof, set shop_confidence to "LOW" (which forces pro_shop_tier: 0 and status: "Unverified — Call Ahead").
+   - "has_hockey_vending": true if a hockey tape/laces/gear vending machine is mentioned (even alongside a pro shop for after-hours use, or standalone Tier 1).
+   - If evidence relies ONLY on undated rink blurbs without 2025-2026 operating proof, set shop_confidence to "LOW" (forces pro_shop_tier: 0 and status: "Unverified — Call Ahead").
 
-2. STREAMING:
-   - Identify active platform: "LiveBarn", "Black Bear TV", "Hudl TV", "NFHS Network", "FloHockey", "YouTube", "None", or "Unverified".
+3. STREAMING:
+   - Active platform: "LiveBarn", "Black Bear TV", "Hudl TV", "NFHS Network", "FloHockey", "YouTube", "None", or "Unverified".
    - If Black Bear Sports Group venue, provider is "Black Bear TV" (confidence "HIGH").
-   - If evidence is conflicting or missing, set streaming_confidence to "LOW" and streaming_provider to "Unverified".
+   - If conflicting or missing, set streaming_confidence to "LOW" and streaming_provider to "Unverified".
 
-3. FOOD & DRINK (ON-SITE INSIDE THE BUILDING ONLY):
+4. FOOD & DRINK (ON-SITE INSIDE THE BUILDING ONLY):
    - NEVER count bars/restaurants "across the street" or "nearby". Only inside the rink complex.
-   - Undated generic mentions of "snack bar" without recent 2025-2026 confirmation must get food_confidence: "LOW" (hospitality_tier: 0, food_options: "Unverified — Call Ahead").
+   - Undated generic mentions without 2025-2026 confirmation get food_confidence: "LOW" (hospitality_tier: 0, food_options: "Unverified — Call Ahead").
    - hospitality_tier: 3 = On-site restaurant/bar, 2 = Full hot snack bar & coffee, 1 = Lobby coffee / light snacks only, 0 = Vending only / None / Unverified.
 
-4. FACILITY SPECS:
-   - Extract integer sheet count (null if unknown), has_mini_rink (bool), has_off_ice (bool), parking_is_paid (bool), parking_lot_size ("Large", "Medium", "Tight/Paid Garage", or null), and cold_rink_warning (short note ONLY if notorious for being freezing cold, else null).
+5. ICE SHEETS, PAD NAMES & PARENT COMFORT SPECS:
+   - "sheets": verified integer count of regulation ice sheets (null if unknown),
+   - "has_mini_rink": true if facility also has a 3v3 / studio / mini ice sheet,
+   - "sheet_names": array of individual ice sheet/pad names inside the building if found (e.g., ["Rink 1", "Rink 2"], ["Red", "White", "Blue"], ["Olympic", "NHL", "Studio"], ["Gaudreau Rink", "Main Rink"]), or [] if not listed,
+   - "has_off_ice": bool,
+   - "water_bottle_fillers": true if water bottle filling station / hydration station is mentioned, else false,
+   - "viewing_comfort": "Heated Lobby Viewing" | "Mezzanine / Upper Deck" | "Cold Rink-Side Bleachers" | null,
+   - "skate_friendly_floors": "Full Rubber Matting" | "Partial Rubber Matting" | "Concrete / Guard Required" | null,
+   - "locker_room_monitors": "Accurate Digital Screens" | "Lobby Whiteboard / Posted" | null,
+   - "wheelchair_accessible": true unless explicitly noted inaccessible,
+   - "parking_bag_drop": "Front-Door Bag Drop Available" | "Direct Lot-to-Lobby Access" | "Garage / Long Walk" | null,
+   - "nearby_fallback_notes": Short note on nearby coffee/food/pro shop if on-site options are limited, else null,
+   - "parking_is_paid": bool, "parking_lot_size": "Large" | "Medium" | "Tight/Paid Garage" | null, "cold_rink_warning": short note ONLY if notorious for being freezing cold, else null.
 
 Return ONLY valid JSON matching this exact schema:
 {
+  "official_name": "${rink.name}",
+  "aliases": [],
   "pro_shop_tier": 0,
   "pro_shop_status": "Full Pro Shop & Sharpening|Skate Sharpening & Essentials Only|Vending Essentials Only|None|Unverified — Call Ahead",
+  "has_hockey_vending": false,
   "shop_confidence": "HIGH|LOW",
   "streaming_provider": "LiveBarn|Black Bear TV|Hudl TV|NFHS Network|FloHockey|YouTube|None|Unverified",
   "streaming_status": "Verified — Active|Verified — Exclusive (Switched from LiveBarn)|No Streaming|Unverified — Call Ahead",
@@ -116,8 +136,16 @@ Return ONLY valid JSON matching this exact schema:
   "has_restaurant": false,
   "has_bar": false,
   "food_confidence": "HIGH|LOW",
+  "water_bottle_fillers": false,
+  "viewing_comfort": null,
+  "skate_friendly_floors": null,
+  "locker_room_monitors": null,
+  "wheelchair_accessible": true,
+  "parking_bag_drop": null,
+  "nearby_fallback_notes": null,
   "sheets": null,
   "has_mini_rink": false,
+  "sheet_names": [],
   "has_off_ice": false,
   "parking_is_paid": false,
   "parking_lot_size": null,
@@ -125,10 +153,10 @@ Return ONLY valid JSON matching this exact schema:
   "reason": "One concise sentence summarizing verified findings"
 }
 
-Pro Shop & Streaming Results:
+Pro Shop, Vending & Streaming Results:
 ${JSON.stringify(shopStreamResults)}
 
-Facility & Food Results:
+Facility, Sheets, Amenities & Food Results:
 ${JSON.stringify(facilityFoodResults)}`;
 
   const models = ['gemini-3.5-flash-lite', 'gemma-4-31b-it'];
@@ -158,7 +186,9 @@ ${JSON.stringify(facilityFoodResults)}`;
 }
 
 async function main() {
-  let url = `${SUPABASE_URL}/rest/v1/rinks?select=*&amenities_verified_at=is.null&order=state.asc,name.asc`;
+  let url = RECHECK_NAMES
+    ? `${SUPABASE_URL}/rest/v1/rinks?select=*&order=state.asc,name.asc`
+    : `${SUPABASE_URL}/rest/v1/rinks?select=*&amenities_verified_at=is.null&order=state.asc,name.asc`;
   if (STATE_FILTER) url += `&state=eq.${STATE_FILTER}`;
 
   const res = await fetch(url, {
@@ -169,8 +199,8 @@ async function main() {
 
   for (const rink of rinks) {
     const preTaggedBB = isBlackBearVenue(rink.name);
-    const q1 = `"${rink.name}" "${rink.city}" ("pro shop" OR "skate sharpening" OR LiveBarn OR "Black Bear TV" OR Hudl OR NFHS OR FloHockey)`;
-    const q2 = `"${rink.name}" "${rink.city}" ("snack bar" OR concessions OR coffee OR restaurant OR pub OR bar OR sheets OR parking)`;
+    const q1 = `"${rink.name}" "${rink.city}" ("pro shop" OR "skate sharpening" OR "vending" OR LiveBarn OR "Black Bear TV" OR Hudl OR NFHS)`;
+    const q2 = `"${rink.name}" "${rink.city}" ("snack bar" OR coffee OR restaurant OR bar OR "bottle filler" OR "rubber" OR sheets OR "rink 1" OR "olympic" OR "studio" OR parking)`;
 
     const shopStreamResults = await searchSerper(q1);
     const facilityFoodResults = await searchSerper(q2);
@@ -196,22 +226,36 @@ async function main() {
     const finalFoodOpts = foodHigh ? parsed.food_options : 'Unverified — Call Ahead';
     const finalBarRest = foodHigh ? Boolean(parsed.has_bar || parsed.has_restaurant) : false;
 
+    const mergedAliases = Array.from(
+      new Set([...(rink.aliases || []), ...(Array.isArray(parsed.aliases) ? parsed.aliases : [])])
+    ).filter((a) => a && a.toLowerCase() !== (parsed.official_name || rink.name).toLowerCase());
+
+    const sheetNames = Array.isArray(parsed.sheet_names) ? parsed.sheet_names.filter(Boolean) : [];
+    const sheetSummary = sheetNames.length > 0
+      ? `${parsed.sheets || rink.sheets} Sheets (${sheetNames.join(', ')})${parsed.has_mini_rink ? ' + 1 Studio/Mini' : ''}`
+      : (parsed.has_mini_rink ? `${parsed.sheets || rink.sheets} Sheets + 1 Studio/Mini` : null);
+    const combinedSheetNotes = [sheetSummary, parsed.cold_rink_warning].filter(Boolean).join(' · ');
+
     console.log(
-      `- ${rink.name} (${rink.city}, ${rink.state}) | Shop: T${finalShopTier} [${parsed.shop_confidence}] | Stream: ${finalStreamProvider} [${streamHigh ? 'HIGH' : 'LOW'}] | Food: T${finalHospTier} [${parsed.food_confidence}] | Sheets: ${parsed.sheets ?? '?'} | ${parsed.reason}`
+      `- ${parsed.official_name || rink.name}${mergedAliases.length ? ` [AKA: ${mergedAliases.join(', ')}]` : ''} (${rink.city}, ${rink.state}) | Sheets: ${parsed.sheets || rink.sheets}${sheetNames.length ? ` [${sheetNames.join(', ')}]` : ''} | Shop: T${finalShopTier} | Stream: ${finalStreamProvider} | Food: T${finalHospTier} | Vending: ${parsed.has_hockey_vending ? 'Y' : 'N'} | BottleFill: ${parsed.water_bottle_fillers ? 'Y' : 'N'} | ${parsed.reason}`
     );
 
     if (!DRY_RUN) {
       const now = new Date().toISOString();
       const payload = {
+        name: parsed.official_name || rink.name,
+        aliases: mergedAliases,
         pro_shop_tier: finalShopTier,
         pro_shop_status: finalShopStatus,
         pro_shop_verified_at: shopHigh ? now : null,
-        has_hockey_vending: finalShopTier === 1,
+        has_hockey_vending: Boolean(parsed.has_hockey_vending || finalShopTier === 1),
         streaming_provider: finalStreamProvider,
         streaming_status: finalStreamStatus,
         hospitality_tier: finalHospTier,
         food_options: finalFoodOpts,
         has_bar_restaurant: finalBarRest,
+        water_bottle_fillers: Boolean(parsed.water_bottle_fillers),
+        wheelchair_accessible: parsed.wheelchair_accessible !== false,
         has_mini_rink: Boolean(parsed.has_mini_rink),
         has_off_ice: Boolean(parsed.has_off_ice),
         parking_is_paid: Boolean(parsed.parking_is_paid),
@@ -229,8 +273,13 @@ async function main() {
         updated_at: now
       };
       if (parsed.sheets) payload.sheets = parsed.sheets;
+      if (combinedSheetNotes) payload.sheet_temp_notes = combinedSheetNotes;
+      if (parsed.viewing_comfort) payload.viewing_comfort = parsed.viewing_comfort;
+      if (parsed.skate_friendly_floors) payload.skate_friendly_floors = parsed.skate_friendly_floors;
+      if (parsed.locker_room_monitors) payload.locker_room_monitors = parsed.locker_room_monitors;
+      if (parsed.parking_bag_drop) payload.parking_bag_drop = parsed.parking_bag_drop;
       if (parsed.parking_lot_size) payload.parking_lot_size = parsed.parking_lot_size;
-      if (parsed.cold_rink_warning) payload.sheet_temp_notes = parsed.cold_rink_warning;
+      if (parsed.nearby_fallback_notes) payload.nearby_fallback_notes = parsed.nearby_fallback_notes;
 
       await fetch(`${SUPABASE_URL}/rest/v1/rinks?id=eq.${rink.id}`, {
         method: 'PATCH',
