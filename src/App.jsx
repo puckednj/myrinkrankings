@@ -341,28 +341,34 @@ function getBlendedConditionRating(rink) {
   return (seed * 5 + sum) / (5 + count);
 }
 
-// Format regulation + mini/roller rink counts and total sheets in the building
+// Format regulation + mini/studio rink counts and total ice sheets in the building
 function formatMainCardSheets(rink) {
   const notes = (rink.sheet_temp_notes || '').toLowerCase();
-  const regLabel = `${rink.sheets} ${rink.sheets === 1 ? 'Sheet' : 'Sheets'}`;
   let miniCount = 0;
 
-  const miniMatch = notes.match(/\+\s*(\d+)\s*(?:studio\/)?mini/);
+  const miniMatch = notes.match(/(?:\+|incl\.?)\s*(\d+)\s*(?:studio\/|mini\/)*(?:mini|studio)/);
   if (miniMatch) {
     miniCount = Number(miniMatch[1]);
-  } else if (rink?.has_mini_rink || notes.includes('gaudreau') || notes.includes('mini')) {
+  } else if (rink?.has_mini_rink || notes.includes('gaudreau') || notes.includes('mini') || notes.includes('studio')) {
     miniCount = 1;
   }
 
   if (miniCount > 0) {
-    const total = (rink.sheets || 1) + miniCount;
+    const explicitRegMatch = notes.match(/(\d+)\s*regulation/);
+    const rawSheets = Number(rink.sheets) || 1;
+    const regCount = explicitRegMatch
+      ? Number(explicitRegMatch[1])
+      : notes.includes('ice sheets (') && rawSheets > miniCount
+        ? rawSheets - miniCount
+        : rawSheets;
+    const total = regCount + miniCount;
+    const regLabel = `${regCount} ${regCount === 1 ? 'Sheet' : 'Sheets'}`;
     const miniLabel = `${miniCount} ${miniCount === 1 ? 'Mini Rink' : 'Mini Rinks'}`;
     return `${regLabel} + ${miniLabel} (${total} Total)`;
   }
-  if (notes.includes('roller rink')) {
-    return `${regLabel} + 1 Roller Rink`;
-  }
-  return regLabel;
+
+  const total = Number(rink.sheets) || 1;
+  return `${total} ${total === 1 ? 'Sheet' : 'Sheets'}`;
 }
 
 function hasAnyHours(rink) {

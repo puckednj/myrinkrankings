@@ -112,7 +112,7 @@ STRICT RULES:
    - "website": official rink website URL from search results (exclude LiveBarn/Facebook/Yelp aggregators), else null,
    - "has_mini_rink": true if facility also has a 3v3 / studio / mini ice sheet,
    - "mini_rink_count": integer count of 3v3 / studio / mini ice sheets (0 if none),
-   - "mini_rink_names": array of names for any 3v3 / studio / mini pads if found (e.g., ["Studio Rink"], ["Pond A", "Pond B"]), or [],
+   - "mini_rink_names": array of proper or descriptive names for any 3v3 / studio / mini ice pads if found (e.g., ["Gaudreau Rink"], ["Studio Rink"], ["Pond A", "Pond B"]) — EXCLUDE roller/inline surfaces, or [],
    - "sheet_names": array of individual regulation ice sheet/pad names inside the building if found (e.g., ["Rink 1", "Rink 2"], ["Red", "White", "Blue"], ["Olympic", "NHL"]), or [] if not listed,
    - "pro_shop_operator": name of on-site pro shop if stated (else null),
    - "restaurant_name": name of on-site bar/restaurant/cafe if stated (else null),
@@ -252,7 +252,7 @@ async function main() {
     const miniNames = Array.isArray(parsed.mini_rink_names) ? parsed.mini_rink_names.filter(Boolean) : [];
     const miniCount = parsed.mini_rink_count || (parsed.has_mini_rink ? 1 : 0);
     const sheetSummary = (sheetNames.length > 0 || miniCount > 0)
-      ? `${parsed.sheets || rink.sheets} Regulation Sheets${sheetNames.length > 0 ? ` (${sheetNames.join(', ')})` : ''}${miniCount > 0 ? ` + ${miniCount} Studio/Mini${miniNames.length > 0 ? ` (${miniNames.join(', ')})` : ''}` : ''}`
+      ? `${parsed.sheets || rink.sheets} Ice Sheets${sheetNames.length > 0 ? ` (${sheetNames.join(', ')})` : ''}${miniCount > 0 ? ` (incl. ${miniCount} Mini/Studio${miniNames.length > 0 ? `: ${miniNames.join(', ')}` : ''})` : ''}`
       : null;
     const combinedSheetNotes = [sheetSummary, parsed.cold_rink_warning].filter(Boolean).join(' · ');
 
