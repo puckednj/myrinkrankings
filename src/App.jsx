@@ -914,6 +914,8 @@ export default function App() {
         if (quickFilter === 'OFF_ICE' && !hasDedicatedOffIce(r)) return false;
         if (quickFilter === 'VERIFIED' && !Boolean(r.amenity_hours?.updated_at)) return false;
         if (quickFilter === 'LIVEBARN' && r.streaming_provider !== 'LiveBarn') return false;
+        if (quickFilter === 'BLACKBEAR' && r.streaming_provider !== 'Black Bear TV') return false;
+        if (quickFilter === 'FLOHOCKEY' && r.streaming_provider !== 'FloHockey') return false;
         if (quickFilter === 'MULTISHEET' && (Number(r.sheets) || 1) < 2) return false;
                 if (quickFilter === 'SHOWCASE' && !isNePackRink(r) && !isDevLeagueRink(r)) return false;
         if (searchQuery.trim() !== '') {
@@ -2486,6 +2488,8 @@ export default function App() {
                 { id: 'HOME', label: '🏠 Home Rinks' },
                 { id: 'SHOWCASE', label: '🏆 NE PACK / Dev League' },
                 { id: 'LIVEBARN', label: '📺 LiveBarn' },
+                { id: 'BLACKBEAR', label: '🐻 Black Bear TV' },
+                { id: 'FLOHOCKEY', label: '🎥 FloHockey' },
                 { id: 'MULTISHEET', label: '🧊 Multi-Sheet' },
                 { id: 'SHOP', label: '🏒 Shop / Sharpening' },
                 { id: 'BAR', label: '🍔 Bar/Cafe' },
