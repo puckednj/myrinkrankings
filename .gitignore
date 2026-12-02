@@ -7,3 +7,7 @@ dist/
 .amenities-cache.json
 .pro-shop-cache.json
 needs-review.csv
+
+# Local discovery & seed scripts
+*.mjs
+*.csv
