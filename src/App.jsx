@@ -840,7 +840,28 @@ export default function App() {
         validAlerts.push(al);
       });
 
-      let workingRinks = rinksRes.data || [];
+      let workingRinks = (rinksRes.data || []).map((r) => {
+        const rawRating = String(r.inside_temp_rating || '');
+        const cleanedRating = rawRating
+          .replace(/^[\s🥶❄️🧊]+/, '')
+          .replace(/\s*\([+-]?\d+\s*pts?\)/gi, '')
+          .trim();
+        const isProperBarn = /proper\s*barn/i.test(cleanedRating);
+        const prevPenalty = Number(r.cold_penalty || 0);
+        if (isProperBarn && prevPenalty < 0) {
+          const restorePts = Math.abs(prevPenalty);
+          return {
+            ...r,
+            inside_temp_rating: cleanedRating || 'Proper Barn',
+            cold_penalty: 0,
+            base_score: typeof r.base_score === 'number' ? Math.min(100, r.base_score + restorePts) : r.base_score,
+            live_score: typeof r.live_score === 'number' ? Math.min(100, r.live_score + restorePts) : r.live_score,
+          };
+        }
+        return cleanedRating && cleanedRating !== rawRating
+          ? { ...r, inside_temp_rating: cleanedRating }
+          : r;
+      });
 
       if (expiredAlerts.length > 0) {
         const expiredIds = expiredAlerts.map((a) => a.id);
@@ -2919,9 +2940,9 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Compact Single-Line Typographic Telemetry Strip */}
+                  {/* Compact Wrapping Typographic Telemetry Strip */}
                   <div
-                    className={`mt-3 pt-2.5 px-1 border-t flex flex-nowrap items-center justify-center gap-2 sm:gap-3.5 overflow-hidden whitespace-nowrap text-[10.5px] sm:text-[11px] font-medium ${
+                    className={`mt-3 pt-2.5 px-1 border-t flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-3.5 text-[10.5px] sm:text-[11px] font-medium ${
                       isLight
                         ? 'border-slate-100 text-slate-600'
                         : 'border-white/[0.06] text-zinc-300'
@@ -2944,13 +2965,17 @@ export default function App() {
                           ? '🪙 Gear Vending'
                           : 'No Pro Shop';
 
-                      const isCold = Number(rink.cold_penalty || 0) !== 0;
-                      const rawTemp = rink.inside_temp_rating || 'Comfortable';
+                      const isCold = Number(rink.cold_penalty || 0) < 0;
+                      const rawTemp = String(rink.inside_temp_rating || 'Comfortable')
+                        .replace(/^[\s🥶❄️🧊]+/, '')
+                        .replace(/\s*\([+-]?\d+\s*pts?\)/gi, '')
+                        .trim();
                       const shortTemp = rawTemp.includes('Moderate')
                         ? 'Comfortable'
                         : rawTemp.includes('Freezing') || rawTemp.includes('Icebox')
                         ? 'Icebox Cold'
-                        : rawTemp;
+                        : rawTemp || 'Comfortable';
+                      const showColdIcon = isCold || /proper\s*barn/i.test(shortTemp);
 
                       const amenityLabel = rink.has_bar_restaurant
                         ? '🍔 Bar / Cafe'
@@ -2981,12 +3006,12 @@ export default function App() {
                                 : ''
                             }`}
                           >
-                            {isCold ? `🥶 ${shortTemp}` : shortTemp}
+                            {showColdIcon ? `🥶 ${shortTemp}` : shortTemp}
                           </span>
                           {amenityLabel && (
                             <>
                               {dot}
-                              <span className="truncate">{amenityLabel}</span>
+                              <span className="shrink-0">{amenityLabel}</span>
                             </>
                           )}
                         </>
@@ -4015,7 +4040,7 @@ export default function App() {
                   <Snowflake className="w-4 h-4" /> Ice Sheets & Temperature
                 </div>
                 <p className={`font-bold ${isLight ? 'text-slate-950' : 'text-white'}`}>
-                  {selectedRink.inside_temp_rating}
+                  {String(selectedRink.inside_temp_rating || '').replace(/^[\s🥶❄️🧊]+/, '').replace(/\s*\([+-]?\d+\s*pts?\)/gi, '').trim()}
                 </p>
                 <p className={isLight ? 'text-slate-500' : 'text-zinc-400'}>
                   {selectedRink.sheet_temp_notes}
