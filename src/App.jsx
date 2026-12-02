@@ -3505,29 +3505,33 @@ export default function App() {
                     • Baseline {selectedRink.baseline_score}/100
                   </p>
                   {(selectedRink.phone || selectedRink.email || selectedRink.website) && (
-                    <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                    <div className="flex items-center gap-3 mt-2.5">
                       {selectedRink.phone && (
                         <a
                           href={`tel:${selectedRink.phone.replace(/[^+\d]/g, '')}`}
-                          className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border transition ${
+                          aria-label={`Call ${selectedRink.name}: ${selectedRink.phone}`}
+                          title={`Call: ${selectedRink.phone}`}
+                          className={`w-10 h-10 rounded-full border inline-flex items-center justify-center transition active:scale-95 ${
                             isLight
-                              ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+                              ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200 shadow-xs'
                               : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/30'
                           }`}
                         >
-                          <Phone className="w-3 h-3" /> {selectedRink.phone}
+                          <Phone className="w-4 h-4" />
                         </a>
                       )}
                       {selectedRink.email && (
                         <a
                           href={`mailto:${selectedRink.email.trim()}`}
-                          className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border transition ${
+                          aria-label={`Email ${selectedRink.name}: ${selectedRink.email.trim()}`}
+                          title={`Email: ${selectedRink.email.trim()}`}
+                          className={`w-10 h-10 rounded-full border inline-flex items-center justify-center transition active:scale-95 ${
                             isLight
-                              ? 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-200'
+                              ? 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200 shadow-xs'
                               : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-400/30'
                           }`}
                         >
-                          <Mail className="w-3 h-3" /> {selectedRink.email.trim()}
+                          <Mail className="w-4 h-4" />
                         </a>
                       )}
                       {selectedRink.website && (
@@ -3535,13 +3539,15 @@ export default function App() {
                           href={/^https?:\/\//i.test(selectedRink.website.trim()) ? selectedRink.website.trim() : `https://${selectedRink.website.trim()}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border transition ${
+                          aria-label={`Visit ${selectedRink.name} website`}
+                          title="Official Website"
+                          className={`w-10 h-10 rounded-full border inline-flex items-center justify-center transition active:scale-95 ${
                             isLight
-                              ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200'
-                              : 'bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border-white/10'
+                              ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 shadow-xs'
+                              : 'bg-white/[0.07] hover:bg-white/[0.14] text-zinc-200 border-white/15'
                           }`}
                         >
-                          <Globe className="w-3 h-3" /> Official Site
+                          <Globe className="w-4 h-4" />
                         </a>
                       )}
                     </div>
@@ -4100,9 +4106,36 @@ export default function App() {
 
               const cleanTemp =
                 String(selectedRink.inside_temp_rating || '')
-                  .replace(/^[\s🥶❄️🧊]+/, '')
                   .replace(/\s*\([+-]?\d+\s*pts?\)/gi, '')
+                  .replace(/[^\x20-\x7E]/g, '')
                   .trim() || 'Not Verified';
+
+              const rawParking = `${selectedRink.parking_lot_size || ''} ${selectedRink.parking_bag_drop || ''}`.toLowerCase();
+              const costPrefix = selectedRink.parking_is_paid ? 'Paid' : 'Free';
+              let parkingTier = 'Standard Lot';
+              if (/garage|deck/.test(rawParking)) {
+                parkingTier = /large|huge|spacious|ample|plenty|overflow/.test(rawParking)
+                  ? 'Garage / Large Lot'
+                  : 'Garage';
+              } else if (/huge|massive|overflow|tournament|tourney|multi-lot/.test(rawParking)) {
+                parkingTier = 'Huge Lot (Overflow / Tourney Ready)';
+              } else if (/large|spacious|ample|plenty/.test(rawParking)) {
+                parkingTier = 'Large On-Site Lot';
+              } else if (/small|tight|limited|compact|street|cramped|tough/.test(rawParking)) {
+                parkingTier = 'Small / Tight Lot';
+              }
+              const formattedParking = `${costPrefix} · ${parkingTier}`;
+
+              const rawMonitors = String(selectedRink.locker_room_monitors || '').trim();
+              const lowerMonitors = rawMonitors.toLowerCase();
+              let formattedMonitors = 'Not Verified';
+              if (rawMonitors) {
+                if (/none|no\b|unverified|unknown|n\/a/.test(lowerMonitors)) {
+                  formattedMonitors = 'None Reported';
+                } else {
+                  formattedMonitors = 'Yes (Live Rink & Locker Assignments)';
+                }
+              }
 
               const sheetCount = Number(selectedRink.sheets) || 1;
               const cleanedFoodNote = selectedRink.nearby_fallback_notes
@@ -4132,15 +4165,7 @@ export default function App() {
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Parking:</span>
-                        <span className={valClass}>
-                          {selectedRink.parking_lot_size || 'Standard Lot'}
-                          {selectedRink.parking_is_paid ? ' · Paid' : ' · Free'}
-                          {selectedRink.parking_bag_drop &&
-                          selectedRink.parking_bag_drop.toLowerCase() !==
-                            (selectedRink.parking_lot_size || '').toLowerCase()
-                            ? ` (${selectedRink.parking_bag_drop})`
-                            : ''}
-                        </span>
+                        <span className={valClass}>{formattedParking}</span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Skate Floors:</span>
@@ -4155,10 +4180,8 @@ export default function App() {
                         </span>
                       </div>
                       <div className={rowClass}>
-                        <span className={labelClass}>Locker Monitors:</span>
-                        <span className={valClass}>
-                          {selectedRink.locker_room_monitors || 'Not Verified'}
-                        </span>
+                        <span className={labelClass}>Lobby Monitors:</span>
+                        <span className={valClass}>{formattedMonitors}</span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Cleanliness &amp; Air:</span>
@@ -4188,7 +4211,10 @@ export default function App() {
                     <div>
                       <div className={rowClass}>
                         <span className={labelClass}>Rink Temp:</span>
-                        <span className={valClass}>{cleanTemp}</span>
+                        <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
+                          <Snowflake className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-sky-600' : 'text-cyan-400'}`} />
+                          <span>{cleanTemp}</span>
+                        </span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Viewing Setup:</span>
