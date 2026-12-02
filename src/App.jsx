@@ -506,6 +506,34 @@ export default function App() {
   // Modals & Waze Submenu State
   const [selectedRink, setSelectedRink] = useState(null);
   const [navTarget, setNavTarget] = useState(null);
+  const [preferredNavApp, setPreferredNavApp] = useState(() => {
+    try {
+      return localStorage.getItem('mrr_preferred_nav') || '';
+    } catch {
+      return '';
+    }
+  });
+  const [rememberNavChoice, setRememberNavChoice] = useState(false);
+
+  const getNavAppUrl = (appId, rinkObj) => {
+    const destQuery = rinkObj.address
+      ? `${rinkObj.name}, ${rinkObj.address}`
+      : `${rinkObj.name}, ${rinkObj.city}, ${rinkObj.state}`;
+    const encoded = encodeURIComponent(destQuery);
+    if (appId === 'waze') return `https://waze.com/ul?q=${encoded}&navigate=yes`;
+    if (appId === 'apple') return `https://maps.apple.com/?q=${encoded}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+  };
+
+  const openRinkNavigation = (rinkObj, forcePicker = false) => {
+    if (!forcePicker && preferredNavApp) {
+      window.open(getNavAppUrl(preferredNavApp, rinkObj), '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setRememberNavChoice(Boolean(preferredNavApp));
+    setNavTarget(rinkObj);
+    pushModalHistory('nav');
+  };
   const [showHoursModal, setShowHoursModal] = useState(false);
   const [activeCategory, setActiveCategory] = useState(null);
   const [expandRinkAlerts, setExpandRinkAlerts] = useState(false);
@@ -2797,8 +2825,7 @@ export default function App() {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              setNavTarget(rink);
-                              pushModalHistory('nav');
+                              openRinkNavigation(rink);
                             }}
                             title={`Navigate to ${rink.name}`}
                             className={`inline-flex items-center gap-1.5 text-left transition-colors underline-offset-2 hover:underline ${
@@ -3031,11 +3058,11 @@ export default function App() {
       {showLiveReportsModal && (
         <div
           onClick={closeLiveReportsDrawer}
-          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-2xl max-h-[88vh] flex flex-col rounded-t-[34px] sm:rounded-[34px] border overflow-hidden ${
+            className={`w-full max-w-2xl max-h-[88vh] flex flex-col rounded-[34px] border overflow-hidden ${
               isLight
                 ? 'bg-[#F8FAFC] border-slate-200 shadow-2xl text-slate-900'
                 : 'bg-gradient-to-b from-[#1E2127] to-[#121418] border-white/[0.12] shadow-2xl text-zinc-100'
@@ -3297,7 +3324,7 @@ export default function App() {
       {selectedRink && (
         <div
           onClick={closeRinkSheet}
-          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
         >
           <div
             ref={rinkSheetRef}
@@ -3312,7 +3339,7 @@ export default function App() {
                   : undefined,
               transition: dragOffset.x || dragOffset.y ? 'none' : 'transform 0.2s ease-out',
             }}
-            className={`w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-[34px] sm:rounded-[34px] p-5 sm:p-6 space-y-5 border ${
+            className={`w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[34px] p-5 sm:p-6 space-y-5 border ${
               isLight
                 ? 'bg-[#F8FAFC] border-slate-200 shadow-2xl text-slate-900'
                 : 'bg-gradient-to-b from-[#1E2127] to-[#121418] border-white/[0.1] shadow-[0_-16px_60px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.16)] text-zinc-100'
@@ -3660,10 +3687,7 @@ export default function App() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => {
-                        setNavTarget(selectedRink);
-                        pushModalHistory('nav');
-                      }}
+                      onClick={() => openRinkNavigation(selectedRink, true)}
                       className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-950 font-extrabold text-[11px] shadow-md transition"
                     >
                       <MapPin className="w-3.5 h-3.5 text-sky-600" />
@@ -5420,35 +5444,56 @@ export default function App() {
         </div>
       )}
 
-      {/* NAVIGATION APP PICKER (GOOGLE MAPS · WAZE · APPLE MAPS) */}
+      {/* NAVIGATION APP PICKER (OS-AWARE + DEFAULT MEMORY) */}
       {navTarget && (() => {
-        const destQuery = navTarget.address
-          ? `${navTarget.name}, ${navTarget.address}`
-          : `${navTarget.name}, ${navTarget.city}, ${navTarget.state}`;
-        const encoded = encodeURIComponent(destQuery);
-        const navOptions = [
+        const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+        const isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (typeof navigator !== 'undefined' &&
+            navigator.platform === 'MacIntel' &&
+            navigator.maxTouchPoints > 1);
+
+        const allOptions = [
           {
             id: 'google',
             label: 'Google Maps',
-            sub: 'Directions, traffic & Street View',
-            href: `https://www.google.com/maps/search/?api=1&query=${encoded}`,
+            sub: 'Directions, live traffic & Street View',
+            href: getNavAppUrl('google', navTarget),
             badgeBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-400/30',
           },
           {
             id: 'waze',
             label: 'Waze',
             sub: 'Live police, hazards & tournament traffic',
-            href: `https://waze.com/ul?q=${encoded}&navigate=yes`,
+            href: getNavAppUrl('waze', navTarget),
             badgeBg: 'bg-sky-500/15 text-sky-400 border-sky-400/30',
           },
-          {
-            id: 'apple',
-            label: 'Apple Maps',
-            sub: 'Native iOS & CarPlay turn-by-turn',
-            href: `https://maps.apple.com/?q=${encoded}`,
-            badgeBg: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
-          },
+          ...(isIOS
+            ? [
+                {
+                  id: 'apple',
+                  label: 'Apple Maps',
+                  sub: 'Native iOS & CarPlay turn-by-turn',
+                  href: getNavAppUrl('apple', navTarget),
+                  badgeBg: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+                },
+              ]
+            : []),
         ];
+
+        const handleSelectNav = (optId) => {
+          try {
+            if (rememberNavChoice) {
+              localStorage.setItem('mrr_preferred_nav', optId);
+              setPreferredNavApp(optId);
+            } else {
+              localStorage.removeItem('mrr_preferred_nav');
+              setPreferredNavApp('');
+            }
+          } catch {}
+          setNavTarget(null);
+          popModalHistory();
+        };
 
         return (
           <div
@@ -5456,7 +5501,7 @@ export default function App() {
               setNavTarget(null);
               popModalHistory();
             }}
-            className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4"
+            className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
@@ -5479,9 +5524,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => {
-              setNavTarget(null);
-              popModalHistory();
-            }}
+                    setNavTarget(null);
+                    popModalHistory();
+                  }}
                   className={`p-2 rounded-full shrink-0 ${
                     isLight ? 'bg-slate-100 text-slate-600' : 'bg-[#272B33] text-zinc-300'
                   }`}
@@ -5491,16 +5536,13 @@ export default function App() {
               </div>
 
               <div className="space-y-2">
-                {navOptions.map((opt) => (
+                {allOptions.map((opt) => (
                   <a
                     key={opt.id}
                     href={opt.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => {
-              setNavTarget(null);
-              popModalHistory();
-            }}
+                    onClick={() => handleSelectNav(opt.id)}
                     className={`flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition active:scale-[0.99] ${
                       isLight
                         ? 'bg-slate-50 hover:bg-slate-100 border-slate-200/90'
@@ -5512,7 +5554,16 @@ export default function App() {
                         <Navigation className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-extrabold leading-tight">{opt.label}</p>
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-sm font-extrabold leading-tight">{opt.label}</p>
+                          {preferredNavApp === opt.id && (
+                            <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full ${
+                              isLight ? 'bg-sky-100 text-sky-700' : 'bg-cyan-400/15 text-cyan-300'
+                            }`}>
+                              Default
+                            </span>
+                          )}
+                        </div>
                         <p className={`text-[11px] truncate mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
                           {opt.sub}
                         </p>
@@ -5522,6 +5573,18 @@ export default function App() {
                   </a>
                 ))}
               </div>
+
+              <label className={`flex items-center gap-2.5 pt-1 text-xs font-semibold cursor-pointer select-none ${
+                isLight ? 'text-slate-600' : 'text-zinc-400'
+              }`}>
+                <input
+                  type="checkbox"
+                  checked={rememberNavChoice}
+                  onChange={(e) => setRememberNavChoice(e.target.checked)}
+                  className="w-4 h-4 rounded accent-cyan-400"
+                />
+                <span>Always open with my selected app</span>
+              </label>
             </div>
           </div>
         );
