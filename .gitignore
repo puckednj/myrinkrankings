@@ -11,3 +11,4 @@ needs-review.csv
 # Local discovery & seed scripts
 *.mjs
 *.csv
+.backups/
