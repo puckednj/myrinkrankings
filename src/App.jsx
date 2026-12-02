@@ -504,6 +504,7 @@ export default function App() {
 
   // Modals & Waze Submenu State
   const [selectedRink, setSelectedRink] = useState(null);
+  const [navTarget, setNavTarget] = useState(null);
   const [showHoursModal, setShowHoursModal] = useState(false);
   const [activeCategory, setActiveCategory] = useState(null);
   const [expandRinkAlerts, setExpandRinkAlerts] = useState(false);
@@ -2786,15 +2787,14 @@ export default function App() {
                             isLight ? 'text-slate-500' : 'text-zinc-400'
                           }`}
                         >
-                          <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                              `${rink.name}, ${rink.city}, ${rink.state}`
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            title={`Open ${rink.name} in Maps`}
-                            className={`inline-flex items-center gap-1.5 transition-colors underline-offset-2 hover:underline ${
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setNavTarget(rink);
+                            }}
+                            title={`Navigate to ${rink.name}`}
+                            className={`inline-flex items-center gap-1.5 text-left transition-colors underline-offset-2 hover:underline ${
                               isLight
                                 ? 'hover:text-sky-700'
                                 : 'hover:text-cyan-300'
@@ -2809,7 +2809,7 @@ export default function App() {
                               {rink.city}, {rink.state}
                               {(rink.country || 'US') === 'CA' ? ' · Canada' : ''}
                             </span>
-                          </a>
+                          </button>
                           {distanceLabel && (
                             <span
                               className={`font-mono-score text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${
@@ -3466,7 +3466,7 @@ export default function App() {
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5 shrink-0" />
-                    <span>{selectedRink.sheet_temp_notes}</span>
+                    <span>{selectedRink.sheet_temp_notes.replace(/\s*•\s*(?:2nd\s+)?Home\s+Rink\b/gi, '').replace(/^(?:2nd\s+)?Home\s+Rink\s*•\s*/gi, '')}</span>
                   </p>
                 ) : (
                   <div />
@@ -3651,17 +3651,14 @@ export default function App() {
                         </p>
                       )}
                     </div>
-                    <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${selectedRink.name} ${selectedRink.city} ${selectedRink.state}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => setNavTarget(selectedRink)}
                       className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-950 font-extrabold text-[11px] shadow-md transition"
                     >
                       <MapPin className="w-3.5 h-3.5 text-sky-600" />
-                      <span>Maps / Street View</span>
-                    </a>
+                      <span>Navigate / Maps</span>
+                    </button>
                   </div>
                 </div>
               ) : (
@@ -5412,6 +5409,104 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* NAVIGATION APP PICKER (GOOGLE MAPS · WAZE · APPLE MAPS) */}
+      {navTarget && (() => {
+        const destQuery = navTarget.address
+          ? `${navTarget.name}, ${navTarget.address}`
+          : `${navTarget.name}, ${navTarget.city}, ${navTarget.state}`;
+        const encoded = encodeURIComponent(destQuery);
+        const navOptions = [
+          {
+            id: 'google',
+            label: 'Google Maps',
+            sub: 'Directions, traffic & Street View',
+            href: `https://www.google.com/maps/search/?api=1&query=${encoded}`,
+            badgeBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-400/30',
+          },
+          {
+            id: 'waze',
+            label: 'Waze',
+            sub: 'Live police, hazards & tournament traffic',
+            href: `https://waze.com/ul?q=${encoded}&navigate=yes`,
+            badgeBg: 'bg-sky-500/15 text-sky-400 border-sky-400/30',
+          },
+          {
+            id: 'apple',
+            label: 'Apple Maps',
+            sub: 'Native iOS & CarPlay turn-by-turn',
+            href: `https://maps.apple.com/?q=${encoded}`,
+            badgeBg: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+          },
+        ];
+
+        return (
+          <div
+            onClick={() => setNavTarget(null)}
+            className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={`w-full max-w-sm rounded-[28px] border p-5 shadow-2xl space-y-3.5 ${
+                isLight
+                  ? 'bg-white border-slate-200 text-slate-900'
+                  : 'bg-[#171A1F] border-white/15 text-zinc-100'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className={`text-[10px] font-extrabold uppercase tracking-wider ${isLight ? 'text-sky-600' : 'text-cyan-400'}`}>
+                    Choose Navigation App
+                  </p>
+                  <h3 className="text-base font-extrabold truncate mt-0.5">{navTarget.name}</h3>
+                  <p className={`text-xs truncate mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
+                    {navTarget.address || `${navTarget.city}, ${navTarget.state}`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setNavTarget(null)}
+                  className={`p-2 rounded-full shrink-0 ${
+                    isLight ? 'bg-slate-100 text-slate-600' : 'bg-[#272B33] text-zinc-300'
+                  }`}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                {navOptions.map((opt) => (
+                  <a
+                    key={opt.id}
+                    href={opt.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setNavTarget(null)}
+                    className={`flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition active:scale-[0.99] ${
+                      isLight
+                        ? 'bg-slate-50 hover:bg-slate-100 border-slate-200/90'
+                        : 'bg-[#1E2229] hover:bg-[#252A33] border-white/[0.08]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${opt.badgeBg}`}>
+                        <Navigation className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-extrabold leading-tight">{opt.label}</p>
+                        <p className={`text-[11px] truncate mt-0.5 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
+                          {opt.sub}
+                        </p>
+                      </div>
+                    </div>
+                    <ExternalLink className={`w-4 h-4 shrink-0 ${isLight ? 'text-slate-400' : 'text-zinc-500'}`} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
