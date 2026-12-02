@@ -4110,6 +4110,10 @@ export default function App() {
                   .replace(/[^\x20-\x7E]/g, '')
                   .trim() || 'Not Verified';
 
+              const lowerTemp = cleanTemp.toLowerCase();
+              const isWarmTemp = /warm|heated|comfortable|pleasant|mild|cozy/.test(lowerTemp);
+              const isColdTemp = /cold|frigid|icebox|chill|freezing|brisk|arctic/.test(lowerTemp);
+
               const rawParking = `${selectedRink.parking_lot_size || ''} ${selectedRink.parking_bag_drop || ''}`.toLowerCase();
               const costPrefix = selectedRink.parking_is_paid ? 'Paid' : 'Free';
               let parkingTier = 'Standard Lot';
@@ -4212,7 +4216,13 @@ export default function App() {
                       <div className={rowClass}>
                         <span className={labelClass}>Rink Temp:</span>
                         <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
-                          <Snowflake className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-sky-600' : 'text-cyan-400'}`} />
+                          {isWarmTemp ? (
+                            <Flame className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-amber-500' : 'text-amber-400'}`} />
+                          ) : isColdTemp ? (
+                            <Snowflake className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-sky-600' : 'text-cyan-400'}`} />
+                          ) : (
+                            <Thermometer className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-slate-400' : 'text-zinc-400'}`} />
+                          )}
                           <span>{cleanTemp}</span>
                         </span>
                       </div>
