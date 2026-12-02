@@ -2940,9 +2940,9 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Compact Wrapping Typographic Telemetry Strip */}
+                  {/* Compact Single-Line Typographic Telemetry Strip */}
                   <div
-                    className={`mt-3 pt-2.5 px-1 border-t flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-3.5 text-[10.5px] sm:text-[11px] font-medium ${
+                    className={`mt-3 pt-2.5 px-0.5 border-t flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3 whitespace-nowrap text-[10px] sm:text-[11px] font-medium ${
                       isLight
                         ? 'border-slate-100 text-slate-600'
                         : 'border-white/[0.06] text-zinc-300'
@@ -2970,10 +2970,14 @@ export default function App() {
                         .replace(/^[\s🥶❄️🧊]+/, '')
                         .replace(/\s*\([+-]?\d+\s*pts?\)/gi, '')
                         .trim();
-                      const shortTemp = rawTemp.includes('Moderate')
+                      const shortTemp = /warm/i.test(rawTemp)
+                        ? 'Warm Viewing'
+                        : /moderate|comfortable|mall climate/i.test(rawTemp)
                         ? 'Comfortable'
-                        : rawTemp.includes('Freezing') || rawTemp.includes('Icebox')
+                        : /freezing|icebox/i.test(rawTemp)
                         ? 'Icebox Cold'
+                        : /standard/i.test(rawTemp)
+                        ? 'Standard Temp'
                         : rawTemp || 'Comfortable';
                       const showColdIcon = isCold || /proper\s*barn/i.test(shortTemp);
 
