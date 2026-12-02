@@ -2774,79 +2774,15 @@ export default function App() {
                       </div>
 
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h2
-                            className={`font-extrabold text-base sm:text-lg transition-colors ${
-                              isLight
-                                ? 'text-slate-950 group-hover:text-sky-700'
-                                : 'text-white group-hover:text-cyan-200'
-                            }`}
-                          >
-                            {rink.name}
-                          </h2>
-                          {rink.facility_type && rink.facility_type !== 'Commercial' && (
-                            <span
-                              className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
-                                rink.facility_type === 'Outdoor'
-                                  ? isLight
-                                    ? 'bg-sky-50 text-sky-700 border-sky-200'
-                                    : 'bg-sky-400/15 text-sky-300 border-sky-400/30'
-                                  : rink.facility_type === 'Prep School' || rink.facility_type === 'College'
-                                  ? isLight
-                                    ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                    : 'bg-amber-400/15 text-amber-300 border-amber-400/30'
-                                  : isLight
-                                  ? 'bg-slate-100 text-slate-700 border-slate-200'
-                                  : 'bg-white/[0.06] text-zinc-300 border-white/[0.12]'
-                              }`}
-                            >
-                              {rink.facility_type === 'Outdoor' ? '❄️ Outdoor / Open-Wall' : rink.facility_type}
-                            </span>
-                          )}
-                          {rink.is_home_rink && (
-                            <span
-                              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
-                                isLight
-                                  ? 'bg-violet-50 text-violet-700 border-violet-200'
-                                  : 'bg-violet-400/15 text-violet-300 border-violet-400/30'
-                              }`}
-                            >
-                              🏠 Home Rink
-                            </span>
-                          )}
-                          {isNePackRink(rink) && (
-                            <span className={`text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full border ${isLight ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-amber-400/15 text-amber-300 border-amber-400/30'}`}>
-                              🏆 NE PACK
-                            </span>
-                          )}
-                          {isDevLeagueRink(rink) && (
-                            <span className={`text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full border ${isLight ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-blue-400/15 text-blue-300 border-blue-400/30'}`}>
-                              🇺🇸 USA Hockey DL
-                            </span>
-                          )}
-                          {hasPermFlag && (
-                            <span
-                              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1 ${
-                                isLight
-                                  ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                  : 'bg-rose-500/20 text-rose-300 border-rose-400/35'
-                              }`}
-                            >
-                              <Ban className="w-3 h-3" /> Amenity Closure Flagged
-                            </span>
-                          )}
-                          {rinkAlerts.length > 0 && (
-                            <span
-                              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1 ${
-                                isLight
-                                  ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                  : 'bg-amber-400/15 text-amber-300 border-amber-400/30'
-                              }`}
-                            >
-                              <Flame className="w-3 h-3" /> {rinkAlerts.length} Live
-                            </span>
-                          )}
-                        </div>
+                        <h2
+                          className={`font-extrabold text-base sm:text-lg transition-colors ${
+                            isLight
+                              ? 'text-slate-950 group-hover:text-sky-700'
+                              : 'text-white group-hover:text-cyan-200'
+                          }`}
+                        >
+                          {rink.name}
+                        </h2>
                         {Array.isArray(rink.aliases) && rink.aliases.length > 0 && (
                           <p className={`text-[11px] mt-0.5 font-semibold ${isLight ? 'text-sky-700/90' : 'text-cyan-300/85'}`}>
                             AKA / Formerly: {rink.aliases.join(' · ')}
