@@ -498,6 +498,8 @@ export default function App() {
   const [countryFilter, setCountryFilter] = useState('ALL'); // 'ALL' | 'US' | 'CA'
   const [stateFilter, setStateFilter] = useState('ALL');
   const [openFilterMenu, setOpenFilterMenu] = useState(null);
+  const [filterMenuLeft, setFilterMenuLeft] = useState(0);
+  const filterRailRef = React.useRef(null);
   const [quickFilter, setQuickFilter] = useState('ALL');
 
   // Modals & Waze Submenu State
@@ -2539,7 +2541,11 @@ export default function App() {
 
           {/* Row 2: Single Horizontal Rail + Streaming & Amenities Popovers */}
           <div className="relative">
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <div
+              ref={filterRailRef}
+              onScroll={() => { if (openFilterMenu === "streaming" || openFilterMenu === "amenities") setOpenFilterMenu(null); }}
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
+            >
               {[
                 { id: "ALL", label: "All Rinks" },
                 { id: "WATCHED", label: `⭐ Watched (${watchedIds.length})` },
@@ -2566,7 +2572,17 @@ export default function App() {
               <button
                 type="button"
                 aria-expanded={openFilterMenu === "streaming"}
-                onClick={() => setOpenFilterMenu(openFilterMenu === "streaming" ? null : "streaming")}
+                onClick={(e) => {
+                  if (openFilterMenu === "streaming") {
+                    setOpenFilterMenu(null);
+                  } else {
+                    const rail = filterRailRef.current;
+                    const maxLeft = rail ? Math.max(0, rail.clientWidth - 192) : 0;
+                    const rawLeft = rail ? e.currentTarget.offsetLeft - rail.scrollLeft : 0;
+                    setFilterMenuLeft(Math.min(Math.max(0, rawLeft), maxLeft));
+                    setOpenFilterMenu("streaming");
+                  }
+                }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
                   ["LIVEBARN", "BLACKBEAR", "FLOHOCKEY"].includes(quickFilter)
                     ? isLight
@@ -2592,7 +2608,17 @@ export default function App() {
               <button
                 type="button"
                 aria-expanded={openFilterMenu === "amenities"}
-                onClick={() => setOpenFilterMenu(openFilterMenu === "amenities" ? null : "amenities")}
+                onClick={(e) => {
+                  if (openFilterMenu === "amenities") {
+                    setOpenFilterMenu(null);
+                  } else {
+                    const rail = filterRailRef.current;
+                    const maxLeft = rail ? Math.max(0, rail.clientWidth - 208) : 0;
+                    const rawLeft = rail ? e.currentTarget.offsetLeft - rail.scrollLeft : 0;
+                    setFilterMenuLeft(Math.min(Math.max(0, rawLeft), maxLeft));
+                    setOpenFilterMenu("amenities");
+                  }
+                }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
                   ["SHOP", "MULTISHEET", "BAR", "OFF_ICE", "COLD"].includes(quickFilter)
                     ? isLight
@@ -2622,7 +2648,8 @@ export default function App() {
 
             {openFilterMenu === "streaming" && (
               <div
-                className={`absolute left-0 sm:left-auto sm:right-28 mt-2 w-48 p-1.5 rounded-2xl border z-40 shadow-2xl flex flex-col gap-0.5 ${
+                style={{ left: `${filterMenuLeft}px` }}
+                className={`absolute mt-2 w-48 p-1.5 rounded-2xl border z-40 shadow-2xl flex flex-col gap-0.5 ${
                   isLight
                     ? "bg-white border-slate-200 text-slate-900"
                     : "bg-[#181B20] border-white/[0.12] text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
@@ -2659,7 +2686,8 @@ export default function App() {
 
             {openFilterMenu === "amenities" && (
               <div
-                className={`absolute right-0 mt-2 w-52 p-1.5 rounded-2xl border z-40 shadow-2xl flex flex-col gap-0.5 ${
+                style={{ left: `${filterMenuLeft}px` }}
+                className={`absolute mt-2 w-52 p-1.5 rounded-2xl border z-40 shadow-2xl flex flex-col gap-0.5 ${
                   isLight
                     ? "bg-white border-slate-200 text-slate-900"
                     : "bg-[#181B20] border-white/[0.12] text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
