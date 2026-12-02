@@ -2764,104 +2764,62 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Tonal Scannable Chips */}
+                  {/* Single-Row 4-Slot Neutral Telemetry Strip */}
                   <div
-                    className={`mt-3.5 pt-3 border-t flex flex-wrap gap-1.5 text-[11px] font-semibold ${
+                    className={`mt-3.5 pt-3 border-t flex flex-wrap items-center gap-2 text-[11px] font-medium ${
                       isLight ? 'border-slate-100' : 'border-white/[0.06]'
                     }`}
                   >
-                    <span
-                      className={`px-3 py-1 rounded-full border ${
-                        isLight
-                          ? 'bg-slate-100 text-slate-800 border-slate-200/80'
-                          : 'bg-[#242830] text-zinc-200 border-white/[0.06]'
-                      }`}
-                    >
-                      {rink.inside_temp_rating}
-                    </span>
+                    {(() => {
+                      const baseTag = isLight
+                        ? 'px-2.5 py-1 rounded-md bg-slate-100/90 text-slate-700 border border-slate-200/70'
+                        : 'px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300 border border-white/[0.07]';
+                      const mutedTag = isLight
+                        ? 'px-2.5 py-1 rounded-md bg-slate-50 text-slate-400 border border-slate-200/50'
+                        : 'px-2.5 py-1 rounded-md bg-white/[0.02] text-zinc-500 border-white/[0.05]';
+                      const coldAlertTag = isLight
+                        ? 'px-2.5 py-1 rounded-md bg-sky-50 text-sky-800 border border-sky-200 font-semibold'
+                        : 'px-2.5 py-1 rounded-md bg-cyan-400/12 text-cyan-300 border border-cyan-400/25 font-semibold';
 
-                    <span
-                      className={`px-3 py-1 rounded-full border ${
+                      const sp = rink.streaming_provider;
+                      const streamIcon =
+                        sp === 'Black Bear TV' ? '🐻' : sp === 'FloHockey' ? '🎥' : '📺';
+                      const hasStream = sp && sp !== 'None' && sp !== 'Unverified';
+
+                      const shopLabel =
                         serviceTier === 3
                           ? shopVerified
-                            ? isLight
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              : 'bg-emerald-400/15 text-emerald-300 border-emerald-400/25'
-                            : isLight
-                            ? 'bg-amber-50/80 text-amber-800 border-amber-200'
-                            : 'bg-amber-400/10 text-amber-200 border-amber-400/25'
+                            ? '🏒 Full Pro Shop'
+                            : '🏒 Full Pro Shop (Unverified)'
                           : serviceTier === 2
-                          ? isLight
-                            ? 'bg-sky-50 text-sky-800 border-sky-200'
-                            : 'bg-sky-400/15 text-sky-300 border-sky-400/25'
-                          : isLight
-                          ? 'bg-slate-100 text-slate-700 border-slate-200/80'
-                          : 'bg-[#242830] text-zinc-300 border-white/[0.06]'
-                      }`}
-                    >
-                      🏒{' '}
-                      {serviceTier === 3
-                        ? shopVerified
-                          ? 'Full Pro Shop'
-                          : 'Full Pro Shop (Unverified)'
-                        : serviceTier === 2
-                        ? 'Sharpening & Essentials'
-                        : serviceTier === 1
-                        ? '24/7 Gear Vending Only'
-                        : 'No Pro Shop / Sharpening'}
-                    </span>
+                          ? '🔧 Sharpening & Essentials'
+                          : serviceTier === 1
+                          ? '🪙 Gear Vending'
+                          : 'No Pro Shop';
 
-                    <span
-                      className={`px-3 py-1 rounded-full border ${
-                        conditionScore >= 3.8
-                          ? isLight
-                            ? 'bg-indigo-50 text-indigo-800 border-indigo-200'
-                            : 'bg-indigo-400/15 text-indigo-300 border-indigo-400/25'
-                          : isLight
-                          ? 'bg-slate-100 text-slate-700 border-slate-200/80'
-                          : 'bg-[#242830] text-zinc-300 border-white/[0.06]'
-                      }`}
-                    >
-                      ✨ Condition {conditionScore.toFixed(1)}/5
-                    </span>
+                      const isCold = Number(rink.cold_penalty || 0) !== 0;
 
-                    {rink.streaming_provider && rink.streaming_provider !== 'None' && (
-                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-slate-100 text-slate-700 border-slate-200/80' : 'bg-[#242830] text-zinc-300 border-white/[0.06]'}`}>
-                        📺 {rink.streaming_provider}
-                      </span>
-                    )}
-                    {rink.has_bar_restaurant && (
-                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-orange-50 text-orange-800 border-orange-200' : 'bg-orange-400/15 text-orange-300 border-orange-400/25'}`}>
-                        🍔 Bar / Restaurant
-                      </span>
-                    )}
-                    {Boolean(rink.water_bottle_fillers) && (
-                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-teal-50 text-teal-800 border-teal-200' : 'bg-teal-400/15 text-teal-300 border-teal-400/25'}`}>
-                        💧 Bottle Fillers
-                      </span>
-                    )}
-                    {hasDedicatedOffIce(rink) && (
-                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-purple-50 text-purple-800 border-purple-200' : 'bg-purple-400/15 text-purple-300 border-purple-400/25'}`}>
-                        🏋️ Off-Ice
-                      </span>
-                    )}
-                    {Boolean(rink.amenity_hours?.updated_at) && (
-                      <span className={`px-3 py-1 rounded-full border ${isLight ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-emerald-400/12 text-emerald-300 border-emerald-400/20'}`}>
-                        ✅ Hours Verified
-                      </span>
-                    )}
+                      const amenityLabel = rink.has_bar_restaurant
+                        ? '🍔 Bar / Cafe'
+                        : hasDedicatedOffIce(rink)
+                        ? '🏋️ Off-Ice Gym'
+                        : null;
 
-                    {rink.corner_padded_mats && (
-                      <span
-                        className={`px-3 py-1 rounded-full border ${
-                          isLight
-                            ? 'bg-sky-50 text-sky-700 border-sky-200'
-                            : 'bg-cyan-400/12 text-cyan-300 border-cyan-400/20'
-                        }`}
-                      >
-                        ✓ Corner Mats
-                      </span>
-                    )}
+                      return (
+                        <>
+                          <span className={hasStream ? baseTag : mutedTag}>
+                            {hasStream ? `${streamIcon} ${sp}` : '📺 No Stream'}
+                          </span>
+                          <span className={serviceTier >= 2 ? baseTag : mutedTag}>
+                            {shopLabel}
+                          </span>
+                          <span className={isCold ? coldAlertTag : baseTag}>
+                            {isCold ? `🥶 ${rink.inside_temp_rating}` : rink.inside_temp_rating}
+                          </span>
+                          {amenityLabel && <span className={baseTag}>{amenityLabel}</span>}
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
               );
