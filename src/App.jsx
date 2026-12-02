@@ -535,6 +535,7 @@ export default function App() {
     pushModalHistory('nav');
   };
   const [showHoursModal, setShowHoursModal] = useState(false);
+  const [hoursFocus, setHoursFocus] = useState('all');
   const [activeCategory, setActiveCategory] = useState(null);
   const [expandRinkAlerts, setExpandRinkAlerts] = useState(false);
 
@@ -2030,7 +2031,8 @@ export default function App() {
     popModalHistory();
   };
 
-  const openHoursPopup = () => {
+  const openHoursPopup = (focus = 'all') => {
+    setHoursFocus(typeof focus === 'string' ? focus : 'all');
     setShowHoursModal(true);
     pushModalHistory('hours');
   };
@@ -3551,7 +3553,7 @@ export default function App() {
                     )}
                     <button
                       type="button"
-                      onClick={openHoursPopup}
+                      onClick={() => openHoursPopup('all')}
                       className={`h-10 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-extrabold border transition active:scale-95 ${
                         hasAnyHours(selectedRink)
                           ? isLight
@@ -4264,11 +4266,33 @@ export default function App() {
                     <div>
                       <div className={rowClass}>
                         <span className={labelClass}>On-Site Pro Shop:</span>
-                        <span className={valClass}>
-                          {selectedRink.pro_shop_status || 'None Reported'}
-                          {getHockeyServiceTier(selectedRink) === 3 &&
-                            !isProShopVerified(selectedRink) &&
-                            ' (Unverified)'}
+                        <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
+                          <span>
+                            {selectedRink.pro_shop_status || 'None Reported'}
+                            {getHockeyServiceTier(selectedRink) === 3 &&
+                              !isProShopVerified(selectedRink) &&
+                              ' (Unverified)'}
+                          </span>
+                          {(getHockeyServiceTier(selectedRink) >= 2 ||
+                            Boolean(selectedRink.amenity_hours?.pro_shop?.trim())) && (
+                            <button
+                              type="button"
+                              onClick={() => openHoursPopup('pro_shop')}
+                              aria-label="View Pro Shop hours"
+                              title="Pro Shop Hours"
+                              className={`w-6 h-6 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
+                                selectedRink.amenity_hours?.pro_shop?.trim()
+                                  ? isLight
+                                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
+                                    : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/30'
+                                  : isLight
+                                  ? 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200'
+                                  : 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border-cyan-400/30'
+                              }`}
+                            >
+                              <Clock className="w-3 h-3" />
+                            </button>
+                          )}
                         </span>
                       </div>
                       <div className={rowClass}>
@@ -4279,8 +4303,32 @@ export default function App() {
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Food &amp; Coffee:</span>
-                        <span className={valClass}>
-                          {selectedRink.food_options || 'Not Verified'}
+                        <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
+                          <span>{selectedRink.food_options || 'Not Verified'}</span>
+                          {(Boolean(selectedRink.has_bar_restaurant) ||
+                            Boolean(selectedRink.amenity_hours?.snack_bar?.trim()) ||
+                            Boolean(selectedRink.amenity_hours?.bar_restaurant?.trim()) ||
+                            (selectedRink.food_options &&
+                              !/^(none|no|not verified|n\/a)/i.test(selectedRink.food_options.trim()))) && (
+                            <button
+                              type="button"
+                              onClick={() => openHoursPopup('food')}
+                              aria-label="View Food and Restaurant hours"
+                              title="Food & Restaurant Hours"
+                              className={`w-6 h-6 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
+                                selectedRink.amenity_hours?.snack_bar?.trim() ||
+                                selectedRink.amenity_hours?.bar_restaurant?.trim()
+                                  ? isLight
+                                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
+                                    : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/30'
+                                  : isLight
+                                  ? 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200'
+                                  : 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border-cyan-400/30'
+                              }`}
+                            >
+                              <Clock className="w-3 h-3" />
+                            </button>
+                          )}
                         </span>
                       </div>
                       <div className={rowClass}>
@@ -4523,7 +4571,12 @@ export default function App() {
                     isLight ? 'text-sky-700' : 'text-cyan-300'
                   }`}
                 >
-                  <Clock className="w-3.5 h-3.5" /> Facility & Amenity Hours
+                  <Clock className="w-3.5 h-3.5" />{' '}
+                  {hoursFocus === 'pro_shop'
+                    ? 'Pro Shop & Sharpening Hours'
+                    : hoursFocus === 'food'
+                    ? 'Food, Coffee & Restaurant Hours'
+                    : 'Facility & Amenity Hours'}
                 </div>
                 <h3
                   className={`font-extrabold text-lg mt-0.5 ${
@@ -4545,30 +4598,54 @@ export default function App() {
               </button>
             </div>
 
-            {hasAnyHours(selectedRink) ? (
+            {(() => {
+              const allHourRows = [
+                {
+                  key: 'building',
+                  label: 'Building / Rink Doors',
+                  value: selectedRink.amenity_hours?.building,
+                  fallback: 'Typically opens 30–45 min before first ice slot',
+                },
+                {
+                  key: 'pro_shop',
+                  label: 'Pro Shop & Sharpening',
+                  value: selectedRink.amenity_hours?.pro_shop,
+                  fallback: selectedRink.pro_shop_status || 'Hours not listed yet',
+                },
+                {
+                  key: 'snack_bar',
+                  label: 'Snack Bar / Coffee',
+                  value: selectedRink.amenity_hours?.snack_bar,
+                  fallback: 'Varies by game/tournament schedule',
+                },
+                {
+                  key: 'bar_restaurant',
+                  label: 'Restaurant / Bar',
+                  value: selectedRink.amenity_hours?.bar_restaurant,
+                  fallback: selectedRink.has_bar_restaurant ? 'Hours not listed yet' : 'None on-site',
+                },
+              ];
+
+              const visibleRows =
+                hoursFocus === 'pro_shop'
+                  ? allHourRows.filter((r) => r.key === 'pro_shop')
+                  : hoursFocus === 'food'
+                  ? allHourRows.filter(
+                      (r) =>
+                        r.key === 'snack_bar' ||
+                        (r.key === 'bar_restaurant' &&
+                          (selectedRink.has_bar_restaurant || Boolean(r.value)))
+                    )
+                  : allHourRows;
+
+              const hasFocusedContent =
+                hoursFocus === 'all'
+                  ? hasAnyHours(selectedRink)
+                  : visibleRows.some((r) => Boolean(r.value));
+
+              return hasFocusedContent ? (
               <div className="space-y-2.5 text-xs">
-                {[
-                  {
-                    label: 'Building / Rink Doors',
-                    value: selectedRink.amenity_hours?.building,
-                    fallback: 'Typically opens 30–45 min before first ice slot',
-                  },
-                  {
-                    label: 'Pro Shop & Sharpening',
-                    value: selectedRink.amenity_hours?.pro_shop,
-                    fallback: selectedRink.pro_shop_status || 'Hours not listed',
-                  },
-                  {
-                    label: 'Snack Bar / Coffee',
-                    value: selectedRink.amenity_hours?.snack_bar,
-                    fallback: 'Varies by game/tournament schedule',
-                  },
-                  {
-                    label: 'Restaurant / Bar',
-                    value: selectedRink.amenity_hours?.bar_restaurant,
-                    fallback: selectedRink.has_bar_restaurant ? 'Hours not listed' : 'None on-site',
-                  },
-                ].map((row, i) => (
+                {visibleRows.map((row, i) => (
                   <div
                     key={i}
                     className={`rounded-2xl p-3.5 border ${
@@ -4600,13 +4677,26 @@ export default function App() {
                   </div>
                 ))}
 
-                <p className={`text-[11px] pt-1 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                  Hours can shift during tournament weekends & holidays
-                  {selectedRink.amenity_hours?.updated_at
-                    ? ` · Last verified ${selectedRink.amenity_hours.updated_at}`
-                    : ''}
-                  .
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
+                    Hours can shift during tournament weekends & holidays
+                    {selectedRink.amenity_hours?.updated_at
+                      ? ` · Last verified ${selectedRink.amenity_hours.updated_at}`
+                      : ''}
+                    .
+                  </p>
+                  {hoursFocus !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => setHoursFocus('all')}
+                      className={`text-[11px] font-extrabold underline underline-offset-2 ${
+                        isLight ? 'text-sky-700 hover:text-sky-600' : 'text-cyan-300 hover:text-cyan-200'
+                      }`}
+                    >
+                      View all facility hours
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               <div
@@ -4617,14 +4707,30 @@ export default function App() {
                 }`}
               >
                 <p className={`font-extrabold text-sm ${isLight ? 'text-slate-950' : 'text-white'}`}>
-                  Posted hours not added yet
+                  {hoursFocus === 'pro_shop'
+                    ? 'Pro shop hours not posted yet'
+                    : hoursFocus === 'food'
+                    ? 'Food & restaurant hours not posted yet'
+                    : 'Posted hours not added yet'}
                 </p>
                 <p>
                   Know when the pro shop, snack bar, or doors open here? Send us a quick note and
                   we will add it for all hockey families.
                 </p>
+                {hoursFocus !== 'all' && hasAnyHours(selectedRink) && (
+                  <button
+                    type="button"
+                    onClick={() => setHoursFocus('all')}
+                    className={`pt-1 inline-block text-[11px] font-extrabold underline underline-offset-2 ${
+                      isLight ? 'text-sky-700 hover:text-sky-600' : 'text-cyan-300 hover:text-cyan-200'
+                    }`}
+                  >
+                    View all facility hours
+                  </button>
+                )}
               </div>
-            )}
+            );
+            })()}
 
             <div className="flex items-center justify-between gap-2 pt-1">
               <a
