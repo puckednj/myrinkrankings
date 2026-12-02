@@ -4004,7 +4004,7 @@ export default function App() {
                         pillStyle = isLight
                           ? 'bg-rose-50/70 hover:bg-rose-100/70 border-rose-200 text-slate-900'
                           : 'bg-[#221B1E] hover:bg-[#2C2126] border-rose-400/25 text-zinc-100';
-                        badgeText = alreadyActive ? 'Active (Confirm)' : `${opt.impact} pts`;
+                        badgeText = alreadyActive ? 'Active · Confirm' : 'Report Issue';
                         badgeColor = alreadyActive
                           ? isLight
                             ? 'text-amber-700'
@@ -4021,13 +4021,13 @@ export default function App() {
                             ? `${Number(selectedRink.corner_mats_confirmations) || 0}/${CORNER_MATS_THRESHOLD} Verified`
                             : opt.type === 'shop_tier_fact'
                             ? `${Number(selectedRink.shop_essentials_confirmations) || 0}/${SHOP_ESSENTIALS_THRESHOLD} Confirms`
-                            : '0 pts · Info';
+                            : 'Info Note';
                         badgeColor = isLight ? 'text-sky-700' : 'text-sky-300';
                       } else if (opt.type === 'positive') {
                         pillStyle = isLight
                           ? 'bg-emerald-50/80 hover:bg-emerald-100/80 border-emerald-200 text-emerald-950'
                           : 'bg-[#182320] hover:bg-[#1E2E2A] border-emerald-400/25 text-emerald-100';
-                        badgeText = `+${opt.impact} pts`;
+                        badgeText = 'Positive Pulse';
                         badgeColor = isLight ? 'text-emerald-700' : 'text-emerald-400';
                       } else if (opt.type === 'permanent') {
                         pillStyle = isLight
@@ -4078,269 +4078,310 @@ export default function App() {
               )}
             </div>
 
-            {/* Complete v3.1 Tonal Bento Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div
-                className={`rounded-[24px] p-4 space-y-1.5 border ${
-                  isLight
-                    ? 'bg-white border-slate-200 shadow-sm text-slate-700'
-                    : 'bg-gradient-to-b from-[#1B1E24] to-[#15171C] border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] text-zinc-300'
-                }`}
-              >
-                <div
-                  className={`font-extrabold flex items-center gap-1.5 text-sm ${
-                    isLight ? 'text-sky-700' : 'text-cyan-300'
-                  }`}
-                >
-                  <Snowflake className="w-4 h-4" /> Ice Sheets & Temperature
-                </div>
-                <p className={`font-bold ${isLight ? 'text-slate-950' : 'text-white'}`}>
-                  {String(selectedRink.inside_temp_rating || '').replace(/^[\s🥶❄️🧊]+/, '').replace(/\s*\([+-]?\d+\s*pts?\)/gi, '').trim()}
-                </p>
-                <p className={isLight ? 'text-slate-500' : 'text-zinc-400'}>
-                  {selectedRink.sheet_temp_notes}
-                </p>
-                <p className="pt-1">• {selectedRink.viewing_comfort}</p>
-                <p>
-                  • Corner Standing Mats:{' '}
-                  <strong className={isLight ? 'text-slate-950' : 'text-white'}>
-                    {selectedRink.corner_padded_mats
-                      ? `Verified (${selectedRink.corner_mats_confirmations || CORNER_MATS_THRESHOLD}+ parents · Excl. Zamboni)`
-                      : `Unverified / Walkways Only (${selectedRink.corner_mats_confirmations || 0}/${CORNER_MATS_THRESHOLD})`}
-                  </strong>
-                </p>
-              </div>
+            {/* Standardized 3-Box Rink Fact Sheet */}
+            {(() => {
+              const cardClass = `rounded-[24px] p-4 sm:p-5 border ${
+                isLight
+                  ? 'bg-white border-slate-200 shadow-sm text-slate-700'
+                  : 'bg-gradient-to-b from-[#1B1E24] to-[#15171C] border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] text-zinc-300'
+              }`;
+              const headerClass = `font-extrabold flex items-center justify-between gap-2 text-sm pb-2.5 mb-1 border-b ${
+                isLight ? 'text-sky-700 border-slate-100' : 'text-cyan-300 border-white/[0.07]'
+              }`;
+              const rowClass = `flex items-baseline justify-between gap-3 py-1.5 border-b last:border-b-0 ${
+                isLight ? 'border-slate-100' : 'border-white/[0.05]'
+              }`;
+              const labelClass = `shrink-0 text-[11px] font-medium ${
+                isLight ? 'text-slate-500' : 'text-zinc-400'
+              }`;
+              const valClass = `text-right text-xs font-extrabold ${
+                isLight ? 'text-slate-950' : 'text-white'
+              }`;
 
-              <div
-                className={`rounded-[24px] p-4 space-y-1.5 border ${
-                  isLight
-                    ? 'bg-white border-slate-200 shadow-sm text-slate-700'
-                    : 'bg-gradient-to-b from-[#1B1E24] to-[#15171C] border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] text-zinc-300'
-                }`}
-              >
-                <div
-                  className={`font-extrabold flex items-center gap-1.5 text-sm ${
-                    isLight ? 'text-sky-700' : 'text-cyan-300'
-                  }`}
-                >
-                  <Eye className="w-4 h-4" /> Glass, Scoreboard & Stream
-                </div>
-                <p>• Glass: {selectedRink.glass_clarity}</p>
-                <p>• Scoreboard: {selectedRink.corner_scoreboard}</p>
-                <p>
-                  • Streaming: {selectedRink.streaming_provider} ({selectedRink.streaming_status})
-                </p>
-                <p>• Monitors: {selectedRink.locker_room_monitors}</p>
-              </div>
+              const cleanTemp =
+                String(selectedRink.inside_temp_rating || '')
+                  .replace(/^[\s🥶❄️🧊]+/, '')
+                  .replace(/\s*\([+-]?\d+\s*pts?\)/gi, '')
+                  .trim() || 'Not Verified';
 
-              {/* Pro Shop, 24/7 Vending & Food + Compact 1-Line Gear Rescue Pills */}
-              <div
-                className={`rounded-[24px] p-4 space-y-1.5 border ${
-                  isLight
-                    ? 'bg-white border-slate-200 shadow-sm text-slate-700'
-                    : 'bg-gradient-to-b from-[#1B1E24] to-[#15171C] border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] text-zinc-300'
-                }`}
-              >
-                <div
-                  className={`font-extrabold flex items-center gap-1.5 text-sm ${
-                    isLight ? 'text-sky-700' : 'text-cyan-300'
-                  }`}
-                >
-                  <ShoppingBag className="w-4 h-4" /> Pro Shop, 24/7 Vending & Food
-                </div>
-                <p>
-                  • Shop: {selectedRink.pro_shop_status}
-                  {getHockeyServiceTier(selectedRink) === 3 && !isProShopVerified(selectedRink) && (
-                    <span
-                      className={`block mt-0.5 text-[11px] font-semibold ${
-                        isLight ? 'text-amber-700' : 'text-amber-300/90'
-                      }`}
-                    >
-                      (Unverified — call ahead for gear)
-                    </span>
-                  )}
-                </p>
+              const sheetCount = Number(selectedRink.sheets) || 1;
+              const cleanedFoodNote = selectedRink.nearby_fallback_notes
+                ? selectedRink.nearby_fallback_notes
+                    .replace(/^(?:hockeymonkey|monkeysports|pure hockey|pro hockey life|source for sports)[^&]*&\s*/i, '')
+                    .trim()
+                : '';
 
-                {/* Compact 1-Line Pills with Pinned Distance */}
-                {nearbyGearSupport && (
-                  <div className="space-y-1.5 py-0.5">
-                    {nearbyGearSupport.closestRetailShop && (
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          `${nearbyGearSupport.closestRetailShop.name} ${
-                            nearbyGearSupport.closestRetailShop.address || ''
-                          } ${nearbyGearSupport.closestRetailShop.city} ${
-                            nearbyGearSupport.closestRetailShop.state
-                          }`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={`${nearbyGearSupport.closestRetailShop.name} — Skate sharpening & full gear`}
-                        className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition active:scale-[0.99] ${
-                          isLight
-                            ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
-                            : 'bg-emerald-400/12 hover:bg-emerald-400/20 text-emerald-200 border-emerald-400/30'
-                        }`}
-                      >
-                        <span className="flex items-center gap-1.5 min-w-0">
-                          <Store className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                          <span className="truncate">
-                            {nearbyGearSupport.closestRetailShop.name.replace(/\s+[—-]\s+.*$/, '')}
-                          </span>
+              return (
+                <div className="space-y-3 text-xs">
+                  {/* BOX 1: FACILITY & ICE */}
+                  <div className={cardClass}>
+                    <div className={headerClass}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Snowflake className="w-4 h-4" /> Facility &amp; Ice
+                      </span>
+                      <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
+                        Operations
+                      </span>
+                    </div>
+                    <div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Ice Sheets:</span>
+                        <span className={valClass}>
+                          {sheetCount} {sheetCount === 1 ? 'Sheet' : 'Sheets'}
                         </span>
-                        <span className="shrink-0 inline-flex items-center gap-1 font-mono-score">
-                          <span>
-                            {formatDistance(
-                              nearbyGearSupport.closestRetailShop.milesAway,
-                              nearbyGearSupport.rinkCountry
-                            )}
-                          </span>
-                          <ExternalLink className="w-3 h-3 opacity-85" />
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Parking:</span>
+                        <span className={valClass}>
+                          {selectedRink.parking_lot_size || 'Standard Lot'}
+                          {selectedRink.parking_is_paid ? ' · Paid' : ' · Free'}
+                          {selectedRink.parking_bag_drop &&
+                          selectedRink.parking_bag_drop.toLowerCase() !==
+                            (selectedRink.parking_lot_size || '').toLowerCase()
+                            ? ` (${selectedRink.parking_bag_drop})`
+                            : ''}
                         </span>
-                      </a>
-                    )}
-
-                    {nearbyGearSupport.closestRinkShop && (
-                      <button
-                        type="button"
-                        onClick={() => openRinkSheet(nearbyGearSupport.closestRinkShop)}
-                        title={`Nearest Rink Shop: ${nearbyGearSupport.closestRinkShop.name}`}
-                        className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-left text-[11px] font-bold transition active:scale-[0.99] ${
-                          isLight
-                            ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200'
-                            : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
-                        }`}
-                      >
-                        <span className="truncate min-w-0">
-                          🏒 {nearbyGearSupport.closestRinkShop.name}
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Skate Floors:</span>
+                        <span className={valClass}>
+                          {selectedRink.skate_friendly_floors || 'Not Verified'}
                         </span>
-                        <span className="shrink-0 inline-flex items-center gap-1 font-mono-score font-extrabold">
-                          <span>
-                            {formatDistance(
-                              nearbyGearSupport.closestRinkShop.milesAway,
-                              nearbyGearSupport.rinkCountry
-                            )}
-                          </span>
-                          <ChevronRight className="w-3.5 h-3.5 opacity-85" />
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Water Bottle Filler:</span>
+                        <span className={valClass}>
+                          {selectedRink.water_bottle_fillers ? 'Yes' : 'Check Lobby'}
                         </span>
-                      </button>
-                    )}
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Locker Monitors:</span>
+                        <span className={valClass}>
+                          {selectedRink.locker_room_monitors || 'Not Verified'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Cleanliness &amp; Air:</span>
+                        <span className={valClass}>
+                          {selectedRink.cleanliness_smell || 'Not Verified'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Off-Ice Warmup:</span>
+                        <span className={valClass}>
+                          {selectedRink.off_ice_training || 'Not Verified'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
 
-                    {/* Emergency 1-Line Big-Box Fallback ONLY when > 15 mi / 25 km from any real hockey shop */}
-                    {nearbyGearSupport.showBigBoxTapeFallback && (
-                      <div className="space-y-1.5">
-                        <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                            nearbyGearSupport.proSearchQuery
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
-                            isLight
-                              ? 'bg-sky-50 hover:bg-sky-100 text-sky-900 border-sky-200'
-                              : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
-                          }`}
-                        >
-                          <span className="truncate">
-                            🔍 Search Pro Shops Near {selectedRink.city}, {selectedRink.state}
-                          </span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
+                  {/* BOX 2: VIEWING & COMFORT */}
+                  <div className={cardClass}>
+                    <div className={headerClass}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Eye className="w-4 h-4" /> Viewing &amp; Comfort
+                      </span>
+                      <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
+                        Spectator Info
+                      </span>
+                    </div>
+                    <div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Rink Temp:</span>
+                        <span className={valClass}>{cleanTemp}</span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Viewing Setup:</span>
+                        <span className={valClass}>
+                          {selectedRink.viewing_comfort || 'Not Verified'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Corner Standing Mats:</span>
+                        <span className={valClass}>
+                          {selectedRink.corner_padded_mats
+                            ? `Yes (${selectedRink.corner_mats_confirmations || CORNER_MATS_THRESHOLD}+ Verified)`
+                            : `Unverified (${selectedRink.corner_mats_confirmations || 0}/${CORNER_MATS_THRESHOLD})`}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Glass &amp; Sightlines:</span>
+                        <span className={valClass}>
+                          {selectedRink.glass_clarity || 'Not Verified'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Scoreboard:</span>
+                        <span className={valClass}>
+                          {selectedRink.corner_scoreboard || 'Not Verified'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Live Stream:</span>
+                        <span className={valClass}>
+                          {selectedRink.streaming_provider
+                            ? `${selectedRink.streaming_provider}${
+                                selectedRink.streaming_status ? ` (${selectedRink.streaming_status})` : ''
+                              }`
+                            : 'None Reported'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
 
-                        <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                            nearbyGearSupport.bigBoxSearchQuery
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={`${nearbyGearSupport.bigBoxName} (emergency tape/laces only)`}
-                          className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
-                            isLight
-                              ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
-                              : 'bg-amber-400/10 hover:bg-amber-400/18 text-amber-200 border-amber-400/25'
-                          }`}
-                        >
-                          <span className="truncate">
-                            ⚠️ No Hockey Shop Within {nearbyGearSupport.radiusLabel}
-                          </span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
+                  {/* BOX 3: PRO SHOP & FOOD */}
+                  <div className={cardClass}>
+                    <div className={headerClass}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <ShoppingBag className="w-4 h-4" /> Pro Shop &amp; Food
+                      </span>
+                      <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
+                        Gear &amp; Fuel
+                      </span>
+                    </div>
+                    <div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>On-Site Pro Shop:</span>
+                        <span className={valClass}>
+                          {selectedRink.pro_shop_status || 'None Reported'}
+                          {getHockeyServiceTier(selectedRink) === 3 &&
+                            !isProShopVerified(selectedRink) &&
+                            ' (Unverified)'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>24/7 Gear Vending:</span>
+                        <span className={valClass}>
+                          {selectedRink.has_hockey_vending ? 'Yes' : 'No'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Food &amp; Coffee:</span>
+                        <span className={valClass}>
+                          {selectedRink.food_options || 'Not Verified'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Nearby Food / Backup:</span>
+                        <span className={valClass}>
+                          {cleanedFoodNote
+                            ? cleanedFoodNote.charAt(0).toUpperCase() + cleanedFoodNote.slice(1)
+                            : 'Check Local Area'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Compact 1-Line Gear Rescue Pills pinned at bottom of Box 3 */}
+                    {nearbyGearSupport && (
+                      <div className="space-y-1.5 pt-2.5 mt-1 border-t border-dashed border-slate-200/70 dark:border-white/[0.08]">
+                        {nearbyGearSupport.closestRetailShop && (
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                              `${nearbyGearSupport.closestRetailShop.name} ${
+                                nearbyGearSupport.closestRetailShop.address || ''
+                              } ${nearbyGearSupport.closestRetailShop.city} ${
+                                nearbyGearSupport.closestRetailShop.state
+                              }`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`${nearbyGearSupport.closestRetailShop.name} — Skate sharpening & full gear`}
+                            className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition active:scale-[0.99] ${
+                              isLight
+                                ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
+                                : 'bg-emerald-400/12 hover:bg-emerald-400/20 text-emerald-200 border-emerald-400/30'
+                            }`}
+                          >
+                            <span className="flex items-center gap-1.5 min-w-0">
+                              <Store className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
+                              <span className="truncate">
+                                {nearbyGearSupport.closestRetailShop.name.replace(/\s+[—-]\s+.*$/, '')}
+                              </span>
+                            </span>
+                            <span className="shrink-0 inline-flex items-center gap-1 font-mono-score">
+                              <span>
+                                {formatDistance(
+                                  nearbyGearSupport.closestRetailShop.milesAway,
+                                  nearbyGearSupport.rinkCountry
+                                )}
+                              </span>
+                              <ExternalLink className="w-3 h-3 opacity-85" />
+                            </span>
+                          </a>
+                        )}
+
+                        {nearbyGearSupport.closestRinkShop && (
+                          <button
+                            type="button"
+                            onClick={() => openRinkSheet(nearbyGearSupport.closestRinkShop)}
+                            title={`Nearest Rink Shop: ${nearbyGearSupport.closestRinkShop.name}`}
+                            className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-left text-[11px] font-bold transition active:scale-[0.99] ${
+                              isLight
+                                ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200'
+                                : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
+                            }`}
+                          >
+                            <span className="truncate min-w-0">
+                              🏒 {nearbyGearSupport.closestRinkShop.name}
+                            </span>
+                            <span className="shrink-0 inline-flex items-center gap-1 font-mono-score font-extrabold">
+                              <span>
+                                {formatDistance(
+                                  nearbyGearSupport.closestRinkShop.milesAway,
+                                  nearbyGearSupport.rinkCountry
+                                )}
+                              </span>
+                              <ChevronRight className="w-3.5 h-3.5 opacity-85" />
+                            </span>
+                          </button>
+                        )}
+
+                        {nearbyGearSupport.showBigBoxTapeFallback && (
+                          <div className="space-y-1.5">
+                            <a
+                              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                nearbyGearSupport.proSearchQuery
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
+                                isLight
+                                  ? 'bg-sky-50 hover:bg-sky-100 text-sky-900 border-sky-200'
+                                  : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
+                              }`}
+                            >
+                              <span className="truncate">
+                                🔍 Search Pro Shops Near {selectedRink.city}, {selectedRink.state}
+                              </span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                            </a>
+
+                            <a
+                              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                nearbyGearSupport.bigBoxSearchQuery
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={`${nearbyGearSupport.bigBoxName} (emergency tape/laces only)`}
+                              className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
+                                isLight
+                                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
+                                  : 'bg-amber-400/10 hover:bg-amber-400/18 text-amber-200 border-amber-400/25'
+                              }`}
+                            >
+                              <span className="truncate">
+                                ⚠️ No Hockey Shop Within {nearbyGearSupport.radiusLabel}
+                              </span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                            </a>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
-                )}
-
-                <p>
-                  • 24/7 Gear Vending:{' '}
-                  <strong className={isLight ? 'text-slate-950' : 'text-white'}>
-                    {selectedRink.has_hockey_vending ? 'Yes' : 'No'}
-                  </strong>
-                </p>
-                <p>• Food/Bar: {selectedRink.food_options}</p>
-                {selectedRink.nearby_fallback_notes && (() => {
-                  const cleanedFoodNote = selectedRink.nearby_fallback_notes
-                    .replace(/^(?:hockeymonkey|monkeysports|pure hockey|pro hockey life|source for sports)[^&]*&\s*/i, '')
-                    .trim();
-                  if (!cleanedFoodNote) return null;
-                  return (
-                    <p className="truncate">
-                      • Nearby:{' '}
-                      <span className={isLight ? 'text-slate-600' : 'text-zinc-300'}>
-                        {cleanedFoodNote.charAt(0).toUpperCase() + cleanedFoodNote.slice(1)}
-                      </span>
-                    </p>
-                  );
-                })()}
-              </div>
-
-              {/* Floors, Parking Size & Off-Ice */}
-              <div
-                className={`rounded-[24px] p-4 space-y-1.5 border ${
-                  isLight
-                    ? 'bg-white border-slate-200 shadow-sm text-slate-700'
-                    : 'bg-gradient-to-b from-[#1B1E24] to-[#15171C] border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] text-zinc-300'
-                }`}
-              >
-                <div
-                  className={`font-extrabold flex items-center gap-1.5 text-sm ${
-                    isLight ? 'text-sky-700' : 'text-cyan-300'
-                  }`}
-                >
-                  <Footprints className="w-4 h-4" /> Floors, Parking & Off-Ice
                 </div>
-                <p>• Floors: {selectedRink.skate_friendly_floors}</p>
-                <p>• Cleanliness: {selectedRink.cleanliness_smell}</p>
-                <p>
-                  • Water Bottle Filler:{' '}
-                  <strong className={isLight ? 'text-slate-950' : 'text-white'}>
-                    {selectedRink.water_bottle_fillers ? 'Yes' : 'Check Lobby'}
-                  </strong>
-                </p>
-                <p>
-                  • Parking:{' '}
-                  <strong className={isLight ? 'text-slate-950' : 'text-white'}>
-                    {selectedRink.parking_lot_size || 'Standard Lot'}
-                  </strong>
-                  {selectedRink.parking_is_paid && (
-                    <span
-                      className={`mx-1.5 text-[9px] leading-none tracking-wide font-extrabold uppercase px-1.5 py-[2px] rounded-md border inline-flex items-center align-baseline ${
-                        isLight
-                          ? 'bg-amber-100 text-amber-800 border-amber-300'
-                          : 'bg-amber-400/15 text-amber-300 border-amber-400/35'
-                      }`}
-                    >
-                      Paid
-                    </span>
-                  )}
-                  {selectedRink.parking_bag_drop &&
-                  selectedRink.parking_bag_drop.toLowerCase() !==
-                    (selectedRink.parking_lot_size || '').toLowerCase()
-                    ? ` (${selectedRink.parking_bag_drop})`
-                    : ''}
-                </p>
-                <p>• Off-Ice: {selectedRink.off_ice_training}</p>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Smart Contextual Gear Recommendations */}
             <div className="space-y-2.5">
