@@ -2887,9 +2887,9 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Compact Inline Typographic Telemetry Strip */}
+                  {/* Compact Single-Line Typographic Telemetry Strip */}
                   <div
-                    className={`mt-3 pt-2.5 border-t flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium ${
+                    className={`mt-3 pt-2.5 border-t flex flex-nowrap items-center gap-1.5 overflow-hidden whitespace-nowrap text-[10.5px] sm:text-[11px] font-medium ${
                       isLight
                         ? 'border-slate-100 text-slate-600'
                         : 'border-white/[0.06] text-zinc-300'
@@ -2905,50 +2905,56 @@ export default function App() {
                         serviceTier === 3
                           ? shopVerified
                             ? '🏒 Full Pro Shop'
-                            : '🏒 Full Pro Shop (Unverified)'
+                            : '🏒 Pro Shop'
                           : serviceTier === 2
-                          ? '🔧 Sharpening & Essentials'
+                          ? '🔧 Sharpening'
                           : serviceTier === 1
                           ? '🪙 Gear Vending'
                           : 'No Pro Shop';
 
                       const isCold = Number(rink.cold_penalty || 0) !== 0;
+                      const rawTemp = rink.inside_temp_rating || 'Comfortable';
+                      const shortTemp = rawTemp.includes('Moderate')
+                        ? 'Comfortable'
+                        : rawTemp.includes('Freezing') || rawTemp.includes('Icebox')
+                        ? 'Icebox Cold'
+                        : rawTemp;
 
                       const amenityLabel = rink.has_bar_restaurant
                         ? '🍔 Bar / Cafe'
                         : hasDedicatedOffIce(rink)
-                        ? '🏋️ Off-Ice Gym'
+                        ? '🏋️ Off-Ice'
                         : null;
 
                       const dot = (
-                        <span className={isLight ? 'text-slate-300' : 'text-zinc-600'}>·</span>
+                        <span className={`shrink-0 ${isLight ? 'text-slate-300' : 'text-zinc-600'}`}>·</span>
                       );
 
                       return (
                         <>
-                          <span className={!hasStream ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}>
+                          <span className={`shrink-0 ${!hasStream ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}`}>
                             {hasStream ? `${streamIcon} ${sp}` : '📺 No Stream'}
                           </span>
                           {dot}
-                          <span className={serviceTier < 2 ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}>
+                          <span className={`shrink-0 ${serviceTier < 2 ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}`}>
                             {shopLabel}
                           </span>
                           {dot}
                           <span
-                            className={
+                            className={`shrink-0 ${
                               isCold
                                 ? isLight
                                   ? 'text-sky-700 font-semibold'
                                   : 'text-cyan-300 font-semibold'
                                 : ''
-                            }
+                            }`}
                           >
-                            {isCold ? `🥶 ${rink.inside_temp_rating}` : rink.inside_temp_rating}
+                            {isCold ? `🥶 ${shortTemp}` : shortTemp}
                           </span>
                           {amenityLabel && (
                             <>
                               {dot}
-                              <span>{amenityLabel}</span>
+                              <span className="truncate">{amenityLabel}</span>
                             </>
                           )}
                         </>
