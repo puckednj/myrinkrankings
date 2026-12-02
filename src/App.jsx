@@ -15,6 +15,7 @@ import {
   Sparkles,
   Mail,
   MapPin,
+  Navigation,
   RefreshCw,
   CheckCircle2,
   Radio,
@@ -2792,6 +2793,7 @@ export default function App() {
                             onClick={(e) => {
                               e.stopPropagation();
                               setNavTarget(rink);
+                              pushModalHistory();
                             }}
                             title={`Navigate to ${rink.name}`}
                             className={`inline-flex items-center gap-1.5 text-left transition-colors underline-offset-2 hover:underline ${
@@ -3653,7 +3655,10 @@ export default function App() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => setNavTarget(selectedRink)}
+                      onClick={() => {
+                        setNavTarget(selectedRink);
+                        pushModalHistory();
+                      }}
                       className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-950 font-extrabold text-[11px] shadow-md transition"
                     >
                       <MapPin className="w-3.5 h-3.5 text-sky-600" />
@@ -5442,7 +5447,10 @@ export default function App() {
 
         return (
           <div
-            onClick={() => setNavTarget(null)}
+            onClick={() => {
+              setNavTarget(null);
+              popModalHistory();
+            }}
             className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4"
           >
             <div
@@ -5465,7 +5473,10 @@ export default function App() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setNavTarget(null)}
+                  onClick={() => {
+              setNavTarget(null);
+              popModalHistory();
+            }}
                   className={`p-2 rounded-full shrink-0 ${
                     isLight ? 'bg-slate-100 text-slate-600' : 'bg-[#272B33] text-zinc-300'
                   }`}
@@ -5481,7 +5492,10 @@ export default function App() {
                     href={opt.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => setNavTarget(null)}
+                    onClick={() => {
+              setNavTarget(null);
+              popModalHistory();
+            }}
                     className={`flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition active:scale-[0.99] ${
                       isLight
                         ? 'bg-slate-50 hover:bg-slate-100 border-slate-200/90'
