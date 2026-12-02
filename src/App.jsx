@@ -2245,7 +2245,7 @@ export default function App() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {watchedRinksList.map((wr) => {
                 const wrAlerts = alerts.filter((a) => a.rink_id === wr.id);
-                const distLabel = formatDistance(wr.distanceMiles, wr.country || 'US');
+                const distLabel = sortByDistance ? formatDistance(wr.distanceMiles, wr.country || 'US') : null;
                 return (
                   <div
                     key={wr.id}
@@ -2807,7 +2807,7 @@ export default function App() {
               const serviceTier = getHockeyServiceTier(rink);
               const shopVerified = isProShopVerified(rink);
               const conditionScore = getBlendedConditionRating(rink);
-              const distanceLabel = formatDistance(rink.distanceMiles, rink.country || 'US');
+              const distanceLabel = sortByDistance ? formatDistance(rink.distanceMiles, rink.country || 'US') : null;
 
               return (
                 <div
@@ -3230,9 +3230,10 @@ export default function App() {
                   const isWatched = target && watchedIds.includes(target.id);
                   const isNeg = al.score_impact < 0;
                   const isPos = al.score_impact > 0;
-                  const distLabel = target
-                    ? formatDistance(target.distanceMiles, target.country || 'US')
-                    : null;
+                  const distLabel =
+                    target && liveReportSort === 'NEAREST'
+                      ? formatDistance(target.distanceMiles, target.country || 'US')
+                      : null;
 
                   return (
                     <div
