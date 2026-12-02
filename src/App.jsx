@@ -497,6 +497,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('ALL'); // 'ALL' | 'US' | 'CA'
   const [stateFilter, setStateFilter] = useState('ALL');
+  const [openFilterMenu, setOpenFilterMenu] = useState(null);
   const [quickFilter, setQuickFilter] = useState('ALL');
 
   // Modals & Waze Submenu State
@@ -2393,163 +2394,170 @@ export default function App() {
               />
             </div>
 
+{openFilterMenu && (
+              <div aria-hidden="true" onClick={() => setOpenFilterMenu(null)} className="fixed inset-0 z-30" />
+            )}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
-              {/* Compact State Dropdown */}
               <div className="relative">
-                <select
-                  aria-label="Filter by state or province"
-                  value={stateFilter}
-                  onChange={(e) => setStateFilter(e.target.value)}
-                  className={`appearance-none cursor-pointer rounded-full pl-3.5 pr-8 py-3 text-xs font-extrabold transition-all border focus:outline-none ${
-                    stateFilter !== 'ALL'
-                      ? isLight
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                        : 'bg-cyan-400/20 text-cyan-200 border-cyan-400/50'
-                      : isLight
-                      ? 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200/90 shadow-sm'
-                      : 'bg-[#181B20] hover:bg-[#22262E] text-zinc-200 border-white/[0.09]'
+                <button
+                  type="button"
+                  aria-expanded={openFilterMenu === "state"}
+                  onClick={() => setOpenFilterMenu(openFilterMenu === "state" ? null : "state")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-3 text-xs font-extrabold transition-all active:scale-95 border ${
+                    stateFilter !== "ALL"
+                      ? isLight ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-cyan-400/20 text-cyan-200 border-cyan-400/50"
+                      : isLight ? "bg-white hover:bg-slate-50 text-slate-800 border-slate-200/90 shadow-sm" : "bg-[#181B20] hover:bg-[#22262E] text-zinc-200 border-white/[0.09]"
                   }`}
                 >
-                  {availableRegions.map((reg) => (
-                    <option
-                      key={reg}
-                      value={reg}
-                      className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}
-                    >
-                      {reg === 'ALL' ? 'State: All' : `State: ${reg}`}
-                    </option>
-                  ))}
-                </select>
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] opacity-70">
-                  ▾
-                </span>
+                  <span>{stateFilter === "ALL" ? "State" : stateFilter}</span>
+                  <span className="text-[10px] opacity-70">▾</span>
+                </button>
+                {openFilterMenu === "state" && (
+                  <div className={`absolute left-0 sm:right-0 sm:left-auto mt-2 w-60 p-2.5 rounded-2xl border z-40 shadow-2xl ${
+                    isLight ? "bg-white border-slate-200 text-slate-900" : "bg-[#181B20] border-white/[0.12] text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
+                  }`}>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {availableRegions.map((reg) => (
+                        <button
+                          key={reg}
+                          type="button"
+                          onClick={() => { setStateFilter(reg); setOpenFilterMenu(null); }}
+                          className={`py-1.5 px-2 rounded-lg text-xs font-extrabold transition-all ${
+                            stateFilter === reg
+                              ? isLight ? "bg-slate-900 text-white" : "bg-cyan-400 text-zinc-950"
+                              : isLight ? "hover:bg-slate-100 text-slate-700" : "hover:bg-white/[0.08] text-zinc-300"
+                          }`}
+                        >
+                          {reg === "ALL" ? "All" : reg}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Compact Venue Type Dropdown */}
               <div className="relative">
-                <select
-                  aria-label="Filter by venue type"
-                  value={facilityTypeFilter}
-                  onChange={(e) => setFacilityTypeFilter(e.target.value)}
-                  className={`appearance-none cursor-pointer rounded-full pl-3.5 pr-8 py-3 text-xs font-extrabold transition-all border focus:outline-none ${
-                    facilityTypeFilter !== 'ALL'
-                      ? isLight
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                        : 'bg-cyan-400/20 text-cyan-200 border-cyan-400/50'
-                      : isLight
-                      ? 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200/90 shadow-sm'
-                      : 'bg-[#181B20] hover:bg-[#22262E] text-zinc-200 border-white/[0.09]'
+                <button
+                  type="button"
+                  aria-expanded={openFilterMenu === "venue"}
+                  onClick={() => setOpenFilterMenu(openFilterMenu === "venue" ? null : "venue")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-3 text-xs font-extrabold transition-all active:scale-95 border ${
+                    facilityTypeFilter !== "ALL"
+                      ? isLight ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-cyan-400/20 text-cyan-200 border-cyan-400/50"
+                      : isLight ? "bg-white hover:bg-slate-50 text-slate-800 border-slate-200/90 shadow-sm" : "bg-[#181B20] hover:bg-[#22262E] text-zinc-200 border-white/[0.09]"
                   }`}
                 >
-                  {[
-                    { id: 'ALL', label: 'Venue: All' },
-                    { id: 'Commercial', label: '🏟️ Commercial' },
-                    { id: 'Municipal', label: '🏛️ Municipal' },
-                    { id: 'Prep School', label: '🎓 Prep / Academy' },
-                    { id: 'College', label: '🏫 College' },
-                    { id: 'Private Club', label: '🛡️ Private Club' },
-                    { id: 'Outdoor', label: '❄️ Outdoor / Open' },
-                  ].map((ft) => (
-                    <option
-                      key={ft.id}
-                      value={ft.id}
-                      className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}
-                    >
-                      {ft.label}
-                    </option>
-                  ))}
-                </select>
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] opacity-70">
-                  ▾
-                </span>
+                  <span>{facilityTypeFilter === "ALL" ? "Venue" : facilityTypeFilter === "Prep School" ? "Prep" : facilityTypeFilter}</span>
+                  <span className="text-[10px] opacity-70">▾</span>
+                </button>
+                {openFilterMenu === "venue" && (
+                  <div className={`absolute right-0 mt-2 w-52 p-1.5 rounded-2xl border z-40 shadow-2xl flex flex-col gap-0.5 ${
+                    isLight ? "bg-white border-slate-200 text-slate-900" : "bg-[#181B20] border-white/[0.12] text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
+                  }`}>
+                    {[
+                      { id: "ALL", label: "All Venues" },
+                      { id: "Commercial", label: "🏟️ Commercial" },
+                      { id: "Municipal", label: "🏛️ Municipal" },
+                      { id: "Prep School", label: "🎓 Prep / Academy" },
+                      { id: "College", label: "🏫 College" },
+                      { id: "Private Club", label: "🛡️ Private Club" },
+                      { id: "Outdoor", label: "❄️ Outdoor / Open" },
+                    ].map((ft) => (
+                      <button
+                        key={ft.id}
+                        type="button"
+                        onClick={() => { setFacilityTypeFilter(ft.id); setOpenFilterMenu(null); }}
+                        className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                          facilityTypeFilter === ft.id
+                            ? isLight ? "bg-slate-900 text-white" : "bg-cyan-400/20 text-cyan-200"
+                            : isLight ? "hover:bg-slate-100 text-slate-700" : "hover:bg-white/[0.07] text-zinc-300"
+                        }`}
+                      >
+                        {ft.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <button
                 type="button"
                 onClick={handleNearMePillClick}
                 disabled={locatingGps}
-                title={
-                  sortByDistance
-                    ? 'Currently sorted by closest distance (tap to sort by score)'
-                    : 'Find closest rinks using GPS'
-                }
+                title={sortByDistance ? "Currently sorted by closest distance (tap to sort by score)" : "Find closest rinks using GPS"}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-extrabold transition-all active:scale-95 border ${
                   sortByDistance
-                    ? isLight
-                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                      : 'bg-gradient-to-b from-cyan-300 to-cyan-400 text-zinc-950 border-cyan-300 shadow-[0_6px_18px_rgba(34,211,238,0.3)]'
-                    : isLight
-                    ? 'bg-white hover:bg-sky-50 text-slate-800 hover:text-sky-700 border-slate-200/90 hover:border-sky-300 shadow-sm'
-                    : 'bg-[#181B20] hover:bg-[#22262E] text-cyan-300 border-white/[0.09] hover:border-cyan-400/40 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]'
+                    ? isLight ? "bg-sky-600 text-white border-sky-600 shadow-sm" : "bg-gradient-to-b from-cyan-300 to-cyan-400 text-zinc-950 border-cyan-300 shadow-[0_6px_18px_rgba(34,211,238,0.3)]"
+                    : isLight ? "bg-white hover:bg-sky-50 text-slate-800 hover:text-sky-700 border-slate-200/90 hover:border-sky-300 shadow-sm" : "bg-[#181B20] hover:bg-[#22262E] text-cyan-300 border-white/[0.09] hover:border-cyan-400/40 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
                 }`}
               >
-                {locatingGps ? (
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                ) : (
-                  <LocateFixed className="w-4 h-4" />
-                )}
-                <span>{locatingGps ? 'Locating...' : sortByDistance ? 'Nearest' : 'Near Me'}</span>
+                {locatingGps ? <RefreshCw className="w-4 h-4 animate-spin" /> : <LocateFixed className="w-4 h-4" />}
+                <span>{locatingGps ? "Locating..." : sortByDistance ? "Nearest" : "Near Me"}</span>
               </button>
             </div>
           </div>
 
-          {/* Row 2: Single Streamlined Quick-Filter Strip */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-2 flex-wrap">
             {[
-              { id: 'ALL', label: 'All Rinks' },
-              { id: 'WATCHED', label: `⭐ Watched (${watchedIds.length})` },
-              { id: 'HOME', label: '🏠 Home' },
-              { id: 'SHOWCASE', label: '🏆 Showcase' },
+              { id: "ALL", label: "All Rinks" },
+              { id: "WATCHED", label: `⭐ Watched (${watchedIds.length})` },
+              { id: "HOME", label: "🏠 Home" },
+              { id: "SHOWCASE", label: "🏆 Showcase" },
             ].map((chip) => (
               <button
                 key={chip.id}
                 onClick={() => setQuickFilter(chip.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all active:scale-95 border ${
                   quickFilter === chip.id
-                    ? isLight
-                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                      : 'bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.12)]'
-                    : isLight
-                    ? 'bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm'
-                    : 'bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]'
+                    ? isLight ? "bg-sky-600 text-white border-sky-600 shadow-sm" : "bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.12)]"
+                    : isLight ? "bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm" : "bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]"
                 }`}
               >
                 {chip.label}
               </button>
             ))}
 
-            {/* Consolidated Streaming Selector */}
             <div className="relative shrink-0">
-              <select
-                aria-label="Filter by streaming network"
-                value={['LIVEBARN', 'BLACKBEAR', 'FLOHOCKEY'].includes(quickFilter) ? quickFilter : ''}
-                onChange={(e) => setQuickFilter(e.target.value || 'ALL')}
-                className={`appearance-none cursor-pointer rounded-full pl-3.5 pr-7 py-1.5 text-xs font-bold whitespace-nowrap transition-all border focus:outline-none ${
-                  ['LIVEBARN', 'BLACKBEAR', 'FLOHOCKEY'].includes(quickFilter)
-                    ? isLight
-                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                      : 'bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5)]'
-                    : isLight
-                    ? 'bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm'
-                    : 'bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]'
+              <button
+                type="button"
+                aria-expanded={openFilterMenu === "streaming"}
+                onClick={() => setOpenFilterMenu(openFilterMenu === "streaming" ? null : "streaming")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all active:scale-95 border ${
+                  ["LIVEBARN", "BLACKBEAR", "FLOHOCKEY"].includes(quickFilter)
+                    ? isLight ? "bg-sky-600 text-white border-sky-600 shadow-sm" : "bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5)]"
+                    : isLight ? "bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm" : "bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]"
                 }`}
               >
-                <option value="" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
-                  📺 Streaming: Any
-                </option>
-                <option value="LIVEBARN" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
-                  📺 LiveBarn
-                </option>
-                <option value="BLACKBEAR" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
-                  🐻 Black Bear TV
-                </option>
-                <option value="FLOHOCKEY" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
-                  🎥 FloHockey
-                </option>
-              </select>
-              <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] opacity-70">
-                ▾
-              </span>
+                <span>
+                  {quickFilter === "LIVEBARN" ? "📺 LiveBarn" : quickFilter === "BLACKBEAR" ? "🐻 Black Bear TV" : quickFilter === "FLOHOCKEY" ? "🎥 FloHockey" : "📺 Streaming"}
+                </span>
+                <span className="text-[10px] opacity-70">▾</span>
+              </button>
+              {openFilterMenu === "streaming" && (
+                <div className={`absolute left-0 mt-2 w-48 p-1.5 rounded-2xl border z-40 shadow-2xl flex flex-col gap-0.5 ${
+                  isLight ? "bg-white border-slate-200 text-slate-900" : "bg-[#181B20] border-white/[0.12] text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
+                }`}>
+                  {[
+                    { id: "ALL", label: "Any Streaming" },
+                    { id: "LIVEBARN", label: "📺 LiveBarn" },
+                    { id: "BLACKBEAR", label: "🐻 Black Bear TV" },
+                    { id: "FLOHOCKEY", label: "🎥 FloHockey" },
+                  ].map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => { setQuickFilter(st.id); setOpenFilterMenu(null); }}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                        (st.id === "ALL" ? !["LIVEBARN", "BLACKBEAR", "FLOHOCKEY"].includes(quickFilter) : quickFilter === st.id)
+                          ? isLight ? "bg-sky-600 text-white" : "bg-cyan-400/20 text-cyan-200"
+                          : isLight ? "hover:bg-slate-100 text-slate-700" : "hover:bg-white/[0.07] text-zinc-300"
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {[
