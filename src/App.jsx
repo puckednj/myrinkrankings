@@ -412,7 +412,10 @@ function hasOnSiteBar(rink) {
 function hasAnyHours(rink) {
   const h = rink?.amenity_hours;
   if (!h || typeof h !== 'object') return false;
-  const hasStr = (v) => typeof v === 'string' && v.trim().length > 0;
+  const hasStr = (v) =>
+    typeof v === 'string' &&
+    v.trim().length > 0 &&
+    !/^(none|no|n\/a)\b/i.test(v.trim());
   return Boolean(
     hasStr(h.building) ||
     hasStr(h.pro_shop) ||
