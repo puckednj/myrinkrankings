@@ -2783,26 +2783,35 @@ export default function App() {
                         >
                           {rink.name}
                         </h2>
-                        {Array.isArray(rink.aliases) && rink.aliases.length > 0 && (
-                          <p className={`text-[11px] mt-0.5 font-semibold ${isLight ? 'text-sky-700/90' : 'text-cyan-300/85'}`}>
-                            AKA / Formerly: {rink.aliases.join(' · ')}
-                          </p>
-                        )}
-
-                        <p
+                        <div
                           className={`text-xs mt-1 flex flex-wrap items-center gap-1.5 font-medium ${
                             isLight ? 'text-slate-500' : 'text-zinc-400'
                           }`}
                         >
-                          <MapPin
-                            className={`w-3.5 h-3.5 shrink-0 ${
-                              isLight ? 'text-slate-400' : 'text-zinc-500'
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                              `${rink.name}, ${rink.city}, ${rink.state}`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            title={`Open ${rink.name} in Maps`}
+                            className={`inline-flex items-center gap-1.5 transition-colors underline-offset-2 hover:underline ${
+                              isLight
+                                ? 'hover:text-sky-700'
+                                : 'hover:text-cyan-300'
                             }`}
-                          />
-                          <span>
-                            {rink.city}, {rink.state}
-                            {(rink.country || 'US') === 'CA' ? ' · Canada' : ''}
-                          </span>
+                          >
+                            <MapPin
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                isLight ? 'text-slate-400' : 'text-zinc-500'
+                              }`}
+                            />
+                            <span>
+                              {rink.city}, {rink.state}
+                              {(rink.country || 'US') === 'CA' ? ' · Canada' : ''}
+                            </span>
+                          </a>
                           {distanceLabel && (
                             <span
                               className={`font-mono-score text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${
@@ -2811,10 +2820,10 @@ export default function App() {
                                   : 'bg-cyan-400/12 text-cyan-300 border-cyan-400/25'
                               }`}
                             >
-                              • {distanceLabel}
+                              {distanceLabel}
                             </span>
                           )}
-                        </p>
+                        </div>
 
                         <p
                           className={`text-xs mt-0.5 flex items-center gap-1.5 font-semibold ${
@@ -2878,23 +2887,15 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Single-Row 4-Slot Neutral Telemetry Strip */}
+                  {/* Compact Inline Typographic Telemetry Strip */}
                   <div
-                    className={`mt-3.5 pt-3 border-t flex flex-wrap items-center gap-2 text-[11px] font-medium ${
-                      isLight ? 'border-slate-100' : 'border-white/[0.06]'
+                    className={`mt-3 pt-2.5 border-t flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium ${
+                      isLight
+                        ? 'border-slate-100 text-slate-600'
+                        : 'border-white/[0.06] text-zinc-300'
                     }`}
                   >
                     {(() => {
-                      const baseTag = isLight
-                        ? 'px-2.5 py-1 rounded-md bg-slate-100/90 text-slate-700 border border-slate-200/70'
-                        : 'px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300 border border-white/[0.07]';
-                      const mutedTag = isLight
-                        ? 'px-2.5 py-1 rounded-md bg-slate-50 text-slate-400 border border-slate-200/50'
-                        : 'px-2.5 py-1 rounded-md bg-white/[0.02] text-zinc-500 border-white/[0.05]';
-                      const coldAlertTag = isLight
-                        ? 'px-2.5 py-1 rounded-md bg-sky-50 text-sky-800 border border-sky-200 font-semibold'
-                        : 'px-2.5 py-1 rounded-md bg-cyan-400/12 text-cyan-300 border border-cyan-400/25 font-semibold';
-
                       const sp = rink.streaming_provider;
                       const streamIcon =
                         sp === 'Black Bear TV' ? '🐻' : sp === 'FloHockey' ? '🎥' : '📺';
@@ -2919,18 +2920,37 @@ export default function App() {
                         ? '🏋️ Off-Ice Gym'
                         : null;
 
+                      const dot = (
+                        <span className={isLight ? 'text-slate-300' : 'text-zinc-600'}>·</span>
+                      );
+
                       return (
                         <>
-                          <span className={hasStream ? baseTag : mutedTag}>
+                          <span className={!hasStream ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}>
                             {hasStream ? `${streamIcon} ${sp}` : '📺 No Stream'}
                           </span>
-                          <span className={serviceTier >= 2 ? baseTag : mutedTag}>
+                          {dot}
+                          <span className={serviceTier < 2 ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}>
                             {shopLabel}
                           </span>
-                          <span className={isCold ? coldAlertTag : baseTag}>
+                          {dot}
+                          <span
+                            className={
+                              isCold
+                                ? isLight
+                                  ? 'text-sky-700 font-semibold'
+                                  : 'text-cyan-300 font-semibold'
+                                : ''
+                            }
+                          >
                             {isCold ? `🥶 ${rink.inside_temp_rating}` : rink.inside_temp_rating}
                           </span>
-                          {amenityLabel && <span className={baseTag}>{amenityLabel}</span>}
+                          {amenityLabel && (
+                            <>
+                              {dot}
+                              <span>{amenityLabel}</span>
+                            </>
+                          )}
                         </>
                       );
                     })()}
