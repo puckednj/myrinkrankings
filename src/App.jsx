@@ -910,7 +910,6 @@ export default function App() {
         if (stateFilter !== 'ALL' && r.state !== stateFilter) return false;
         if (facilityTypeFilter !== 'ALL' && (r.facility_type || 'Commercial') !== facilityTypeFilter) return false;
         if (quickFilter === 'WATCHED' && !watchedIds.includes(r.id)) return false;
-        if (quickFilter === 'HOME' && !r.is_home_rink) return false;
         if (quickFilter === 'SHOP' && getHockeyServiceTier(r) < 2) return false;
         if (quickFilter === 'COLD' && r.cold_penalty === 0) return false;
         if (quickFilter === 'BAR' && !r.has_bar_restaurant) return false;
@@ -2549,7 +2548,6 @@ export default function App() {
               {[
                 { id: "ALL", label: "All Rinks" },
                 { id: "WATCHED", label: `⭐ Watched (${watchedIds.length})` },
-                { id: "HOME", label: "🏠 Home" },
                 { id: "SHOWCASE", label: "🏆 Showcase" },
               ].map((chip) => (
                 <button
