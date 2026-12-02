@@ -1494,8 +1494,28 @@ export default function App() {
           nearby_fallback_notes: '',
           verification_status: 'Verified by Hockey Parents',
           cold_penalty: 0,
-          latitude: pendingItem.latitude || null,
-          longitude: pendingItem.longitude || null,
+          latitude:
+            pendingItem.latitude ||
+            (
+              await geocodeRinkLocation(
+                pendingItem.name,
+                pendingItem.city,
+                pendingItem.state,
+                pendingItem.country || 'US'
+              )
+            )?.lat ||
+            null,
+          longitude:
+            pendingItem.longitude ||
+            (
+              await geocodeRinkLocation(
+                pendingItem.name,
+                pendingItem.city,
+                pendingItem.state,
+                pendingItem.country || 'US'
+              )
+            )?.lng ||
+            null,
           amenity_hours: {
             building: 'Opens ~30–45 min before first ice · Closes ~10:30 PM',
             pro_shop: 'Weekdays ~4p–8p · Weekends ~8a–5p (Varies by schedule)',
@@ -1760,12 +1780,42 @@ export default function App() {
     }
   };
 
+  const geocodeRinkLocation = async (name, city, state, country = 'US') => {
+    const queries = [
+      `${name}, ${city}, ${state}, ${country}`,
+      `${city}, ${state}, ${country}`,
+    ];
+    for (const q of queries) {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`,
+          { headers: { Accept: 'application/json' } }
+        );
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (Array.isArray(data) && data[0]?.lat && data[0]?.lon) {
+          return {
+            lat: Number(parseFloat(data[0].lat).toFixed(5)),
+            lng: Number(parseFloat(data[0].lon).toFixed(5)),
+          };
+        }
+      } catch {}
+    }
+    return null;
+  };
+
   const handleAddRinkSubmit = async (e) => {
     e.preventDefault();
     if (!newRink.name.trim() || !newRink.city.trim() || !newRink.state) return;
     setSubmittingRink(true);
     try {
       const detectedCountry = CA_PROVINCES.includes(newRink.state) ? 'CA' : 'US';
+      const geocoded = await geocodeRinkLocation(
+        newRink.name.trim(),
+        newRink.city.trim(),
+        newRink.state,
+        detectedCountry
+      );
       const { error } = await supabase.from('pending_rinks').insert([
         {
           name: newRink.name.trim(),
@@ -1775,8 +1825,8 @@ export default function App() {
           sheets: Number(newRink.sheets) || 1,
           parking_lot_size: newRink.parkingSize || 'Standard Lot',
           submitted_notes: newRink.notes.trim(),
-          latitude: userCoords?.lat || null,
-          longitude: userCoords?.lng || null,
+          latitude: geocoded?.lat ?? null,
+          longitude: geocoded?.lng ?? null,
         },
       ]);
       if (error) throw error;
