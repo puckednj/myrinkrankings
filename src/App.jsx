@@ -677,6 +677,10 @@ export default function App() {
         historyDepthRef.current -= 1;
       }
 
+      if (navTarget) {
+        setNavTarget(null);
+        return;
+      }
       if (showHoursModal) {
         setShowHoursModal(false);
         return;
@@ -708,6 +712,7 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [
+    navTarget,
     showHoursModal,
     selectedRink,
     showLiveReportsModal,
@@ -2793,7 +2798,7 @@ export default function App() {
                             onClick={(e) => {
                               e.stopPropagation();
                               setNavTarget(rink);
-                              pushModalHistory();
+                              pushModalHistory('nav');
                             }}
                             title={`Navigate to ${rink.name}`}
                             className={`inline-flex items-center gap-1.5 text-left transition-colors underline-offset-2 hover:underline ${
@@ -3657,7 +3662,7 @@ export default function App() {
                       type="button"
                       onClick={() => {
                         setNavTarget(selectedRink);
-                        pushModalHistory();
+                        pushModalHistory('nav');
                       }}
                       className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-950 font-extrabold text-[11px] shadow-md transition"
                     >
