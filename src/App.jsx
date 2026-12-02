@@ -3554,7 +3554,7 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="flex items-center gap-2.5 shrink-0">
+                <div className="flex items-center shrink-0">
                   <div
                     className={`font-mono-score px-4 py-1.5 rounded-2xl border font-extrabold text-2xl ${
                       getScoreTheme(selectedRink.live_score).badge
@@ -3563,16 +3563,6 @@ export default function App() {
                     {selectedRink.live_score}
                     <span className="text-xs font-bold opacity-70">/100</span>
                   </div>
-                  <button
-                    onClick={closeRinkSheet}
-                    className={`p-2.5 rounded-full transition ${
-                      isLight
-                        ? 'bg-slate-200/80 hover:bg-slate-300 text-slate-800'
-                        : 'bg-[#272B33] hover:bg-[#323741] text-zinc-200'
-                    }`}
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
                 </div>
               </div>
 
