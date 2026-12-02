@@ -182,8 +182,8 @@ const WAZE_CATEGORIES = [
       { id: 'ops_overflow_info', stateKey: 'parking', label: 'Overflow Lot Active — Skip Main Lot', impact: 0, type: 'info', ttlHours: 3 },
       { id: 'ops_snack_info', stateKey: 'snack_bar', label: 'Snack Bar Closed — Vending / Coffee Only', impact: 0, type: 'info', ttlHours: 3 },
       { id: 'ops_smooth', stateKey: 'schedule', label: 'Back on Schedule / Smooth Ops', impact: 1, type: 'positive', ttlHours: 3 },
-      { id: 'perm_bar_rest', label: 'Restaurant / Bar Permanently Closed', impact: -3, type: 'permanent', permKind: 'bar_rest' },
-      { id: 'perm_snack', label: 'Snack Bar / Coffee Permanently Closed', impact: -3, type: 'permanent', permKind: 'snack' },
+      { id: 'perm_bar', label: 'Bar / Lounge Permanently Closed', impact: -3, type: 'permanent', permKind: 'bar' },
+      { id: 'perm_food', label: 'Food Counter / Restaurant Permanently Closed', impact: -3, type: 'permanent', permKind: 'food' },
       { id: 'perm_gym', label: 'Off-Ice Gym / Amenity Permanently Closed', impact: -3, type: 'permanent', permKind: 'gym' },
     ],
   },
@@ -379,6 +379,36 @@ function formatMainCardSheets(rink) {
   return `${total} ${total === 1 ? 'Sheet' : 'Sheets'}`;
 }
 
+function normalizeFoodTierLabel(rink) {
+  const raw = (rink?.food_options || '').trim();
+  if (!raw) return 'Not Verified';
+  const low = raw.toLowerCase();
+  if (/sit[-\s]?down|full\s+restaurant|server/i.test(low)) return 'Full Sit-Down Restaurant';
+  if (/elevated|full\s+menu|counter.*full|ice\s+vault/i.test(low)) return 'Elevated Food Counter';
+  if (/grab\s*&\s*go|barebones|candy|chips|coffee\s+stand/i.test(low)) return 'Grab & Go / Coffee Stand';
+  if (/vending\s*(machines?)?\s*only|no\s+on-?site\s+food/i.test(low) && !/snack|concession/i.test(low)) {
+    return 'Vending Machines Only';
+  }
+  if (/snack\s*bar|concession|standard\s+rink/i.test(low)) return 'Standard Rink Snack Bar';
+  return raw;
+}
+
+function hasStaffedFood(rink) {
+  const label = normalizeFoodTierLabel(rink);
+  return !['Not Verified', 'Vending Machines Only', 'None', 'No'].includes(label);
+}
+
+function hasOnSiteBar(rink) {
+  const h = rink?.amenity_hours || {};
+  return Boolean(
+    rink?.has_bar_restaurant ||
+    (typeof h.bar === 'string' && h.bar.trim().length > 0) ||
+    (typeof h.bar_restaurant === 'string' &&
+      h.bar_restaurant.trim().length > 0 &&
+      !/^(none|no|n\/a)/i.test(h.bar_restaurant.trim()))
+  );
+}
+
 function hasAnyHours(rink) {
   const h = rink?.amenity_hours;
   if (!h || typeof h !== 'object') return false;
@@ -386,6 +416,9 @@ function hasAnyHours(rink) {
   return Boolean(
     hasStr(h.building) ||
     hasStr(h.pro_shop) ||
+    hasStr(h.restaurant) ||
+    hasStr(h.food) ||
+    hasStr(h.bar) ||
     hasStr(h.snack_bar) ||
     hasStr(h.bar_restaurant)
   );
@@ -574,8 +607,9 @@ export default function App() {
   const [adminHoursForm, setAdminHoursForm] = useState({
     building: '',
     pro_shop: '',
-    snack_bar: '',
-    bar_restaurant: '',
+    restaurant: '',
+    food: '',
+    bar: '',
   });
   const [savingHours, setSavingHours] = useState(false);
 
@@ -1417,13 +1451,11 @@ export default function App() {
         rinkUpdates.pro_shop_tier = 0;
         rinkUpdates.pro_shop_status = SHOP_TIER_STATUS_TEXT[0];
       }
-    } else if (labelLower.includes('restaurant') || labelLower.includes('bar')) {
-      rinkUpdates.hospitality_tier = 0;
+    } else if (labelLower.includes('bar') && !labelLower.includes('food')) {
       rinkUpdates.has_bar_restaurant = false;
-      rinkUpdates.food_options = 'Vending / Snack Bar Only';
-    } else if (labelLower.includes('snack')) {
+    } else if (labelLower.includes('food') || labelLower.includes('restaurant') || labelLower.includes('snack')) {
       rinkUpdates.hospitality_tier = 0;
-      rinkUpdates.food_options = 'No On-Site Food (Vending Only)';
+      rinkUpdates.food_options = 'Vending Machines Only';
     } else if (labelLower.includes('gym') || labelLower.includes('off-ice')) {
       rinkUpdates.has_off_ice = false;
       rinkUpdates.off_ice_training = 'None (Closed)';
@@ -1479,7 +1511,7 @@ export default function App() {
           sheet_temp_notes:
             pendingItem.submitted_notes || `${sheetsCount} Regulation Sheet(s)`,
           pro_shop_status: SHOP_TIER_STATUS_TEXT[2],
-          food_options: 'Basic Concession Stand / Vending Only',
+          food_options: 'Standard Rink Snack Bar',
           viewing_comfort: 'Standard Heated Lobby Viewing',
           off_ice_training: 'None',
           inside_temp_rating: 'Standard Rink Temp',
@@ -1520,8 +1552,9 @@ export default function App() {
           amenity_hours: {
             building: 'Opens ~30–45 min before first ice · Closes ~10:30 PM',
             pro_shop: 'Weekdays ~4p–8p · Weekends ~8a–5p (Varies by schedule)',
-            snack_bar: 'Open weekends & tournament hours',
-            bar_restaurant: 'Check facility details',
+            restaurant: '',
+            food: 'Open weekends & tournament hours',
+            bar: '',
             updated_at: 'Baseline',
           },
         },
@@ -1644,8 +1677,9 @@ export default function App() {
     setAdminHoursForm({
       building: existing.building || '',
       pro_shop: existing.pro_shop || '',
-      snack_bar: existing.snack_bar || '',
-      bar_restaurant: existing.bar_restaurant || '',
+      restaurant: existing.restaurant || '',
+      food: existing.food || existing.snack_bar || '',
+      bar: existing.bar || existing.bar_restaurant || '',
     });
   };
 
@@ -1663,8 +1697,9 @@ export default function App() {
       const payload = {
         building: adminHoursForm.building.trim(),
         pro_shop: adminHoursForm.pro_shop.trim(),
-        snack_bar: adminHoursForm.snack_bar.trim(),
-        bar_restaurant: adminHoursForm.bar_restaurant.trim(),
+        restaurant: adminHoursForm.restaurant.trim(),
+        food: adminHoursForm.food.trim(),
+        bar: adminHoursForm.bar.trim(),
         updated_at: monthYear,
       };
 
@@ -4266,7 +4301,7 @@ export default function App() {
                     <div>
                       <div className={rowClass}>
                         <span className={labelClass}>On-Site Pro Shop:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
+                        <span className={`${valClass} inline-flex items-center justify-end gap-1`}>
                           <span>
                             {selectedRink.pro_shop_status || 'None Reported'}
                             {getHockeyServiceTier(selectedRink) === 3 &&
@@ -4280,17 +4315,13 @@ export default function App() {
                               onClick={() => openHoursPopup('pro_shop')}
                               aria-label="View Pro Shop hours"
                               title="Pro Shop Hours"
-                              className={`w-6 h-6 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
-                                selectedRink.amenity_hours?.pro_shop?.trim()
-                                  ? isLight
-                                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
-                                    : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/30'
-                                  : isLight
-                                  ? 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200'
-                                  : 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border-cyan-400/30'
+                              className={`w-5 h-5 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
+                                isLight
+                                  ? 'bg-slate-100/90 hover:bg-slate-200/80 text-slate-500 hover:text-slate-800 border-slate-200/90'
+                                  : 'bg-white/[0.05] hover:bg-white/[0.12] text-zinc-400 hover:text-zinc-200 border-white/[0.09]'
                               }`}
                             >
-                              <Clock className="w-3 h-3" />
+                              <Clock className="w-2.5 h-2.5" />
                             </button>
                           )}
                         </span>
@@ -4302,31 +4333,51 @@ export default function App() {
                         </span>
                       </div>
                       <div className={rowClass}>
-                        <span className={labelClass}>Food &amp; Coffee:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
-                          <span>{selectedRink.food_options || 'Not Verified'}</span>
-                          {(Boolean(selectedRink.has_bar_restaurant) ||
-                            Boolean(selectedRink.amenity_hours?.snack_bar?.trim()) ||
-                            Boolean(selectedRink.amenity_hours?.bar_restaurant?.trim()) ||
-                            (selectedRink.food_options &&
-                              !/^(none|no|not verified|n\/a)/i.test(selectedRink.food_options.trim()))) && (
+                        <span className={labelClass}>Food &amp; Dining:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end gap-1`}>
+                          <span>{normalizeFoodTierLabel(selectedRink)}</span>
+                          {(hasStaffedFood(selectedRink) ||
+                            Boolean(
+                              (
+                                selectedRink.amenity_hours?.restaurant ||
+                                selectedRink.amenity_hours?.food ||
+                                selectedRink.amenity_hours?.snack_bar ||
+                                ''
+                              ).trim()
+                            )) && (
                             <button
                               type="button"
                               onClick={() => openHoursPopup('food')}
-                              aria-label="View Food and Restaurant hours"
-                              title="Food & Restaurant Hours"
-                              className={`w-6 h-6 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
-                                selectedRink.amenity_hours?.snack_bar?.trim() ||
-                                selectedRink.amenity_hours?.bar_restaurant?.trim()
-                                  ? isLight
-                                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
-                                    : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/30'
-                                  : isLight
-                                  ? 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200'
-                                  : 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border-cyan-400/30'
+                              aria-label="View Food and Dining hours"
+                              title="Food & Dining Hours"
+                              className={`w-5 h-5 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
+                                isLight
+                                  ? 'bg-slate-100/90 hover:bg-slate-200/80 text-slate-500 hover:text-slate-800 border-slate-200/90'
+                                  : 'bg-white/[0.05] hover:bg-white/[0.12] text-zinc-400 hover:text-zinc-200 border-white/[0.09]'
                               }`}
                             >
-                              <Clock className="w-3 h-3" />
+                              <Clock className="w-2.5 h-2.5" />
+                            </button>
+                          )}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Bar / Lounge:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end gap-1`}>
+                          <span>{hasOnSiteBar(selectedRink) ? 'Yes (On-Site)' : 'No'}</span>
+                          {hasOnSiteBar(selectedRink) && (
+                            <button
+                              type="button"
+                              onClick={() => openHoursPopup('bar')}
+                              aria-label="View Bar and Lounge hours"
+                              title="Bar / Lounge Hours"
+                              className={`w-5 h-5 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
+                                isLight
+                                  ? 'bg-slate-100/90 hover:bg-slate-200/80 text-slate-500 hover:text-slate-800 border-slate-200/90'
+                                  : 'bg-white/[0.05] hover:bg-white/[0.12] text-zinc-400 hover:text-zinc-200 border-white/[0.09]'
+                              }`}
+                            >
+                              <Clock className="w-2.5 h-2.5" />
                             </button>
                           )}
                         </span>
@@ -4575,7 +4626,9 @@ export default function App() {
                   {hoursFocus === 'pro_shop'
                     ? 'Pro Shop & Sharpening Hours'
                     : hoursFocus === 'food'
-                    ? 'Food, Coffee & Restaurant Hours'
+                    ? `${normalizeFoodTierLabel(selectedRink)} Hours`
+                    : hoursFocus === 'bar'
+                    ? 'Bar / Lounge Hours'
                     : 'Facility & Amenity Hours'}
                 </div>
                 <h3
@@ -4599,6 +4652,21 @@ export default function App() {
             </div>
 
             {(() => {
+              const foodLabel = normalizeFoodTierLabel(selectedRink);
+              const restaurantHoursVal = selectedRink.amenity_hours?.restaurant;
+              const foodHoursVal =
+                selectedRink.amenity_hours?.food || selectedRink.amenity_hours?.snack_bar;
+              const barHoursVal =
+                selectedRink.amenity_hours?.bar || selectedRink.amenity_hours?.bar_restaurant;
+              const hasRestaurantRow =
+                Boolean(restaurantHoursVal && restaurantHoursVal.trim()) ||
+                foodLabel === 'Full Sit-Down Restaurant';
+
+              const foodCounterTitle =
+                foodLabel !== 'Not Verified' && foodLabel !== 'Full Sit-Down Restaurant'
+                  ? `Snack Bar / Food Counter · ${foodLabel}`
+                  : 'Snack Bar / Food Counter';
+
               const allHourRows = [
                 {
                   key: 'building',
@@ -4612,17 +4680,33 @@ export default function App() {
                   value: selectedRink.amenity_hours?.pro_shop,
                   fallback: selectedRink.pro_shop_status || 'Hours not listed yet',
                 },
+                ...(hasRestaurantRow
+                  ? [
+                      {
+                        key: 'restaurant',
+                        label: 'Restaurant (Sit-Down)',
+                        value: restaurantHoursVal,
+                        fallback: 'Hours not listed yet',
+                      },
+                    ]
+                  : []),
+                ...(!hasRestaurantRow || Boolean(foodHoursVal && foodHoursVal.trim())
+                  ? [
+                      {
+                        key: 'food',
+                        label: foodCounterTitle,
+                        value: foodHoursVal,
+                        fallback: hasStaffedFood(selectedRink)
+                          ? 'Varies by game/tournament schedule'
+                          : foodLabel,
+                      },
+                    ]
+                  : []),
                 {
-                  key: 'snack_bar',
-                  label: 'Snack Bar / Coffee',
-                  value: selectedRink.amenity_hours?.snack_bar,
-                  fallback: 'Varies by game/tournament schedule',
-                },
-                {
-                  key: 'bar_restaurant',
-                  label: 'Restaurant / Bar',
-                  value: selectedRink.amenity_hours?.bar_restaurant,
-                  fallback: selectedRink.has_bar_restaurant ? 'Hours not listed yet' : 'None on-site',
+                  key: 'bar',
+                  label: 'Bar / Lounge',
+                  value: barHoursVal,
+                  fallback: hasOnSiteBar(selectedRink) ? 'Hours not listed yet' : 'None on-site',
                 },
               ];
 
@@ -4630,12 +4714,9 @@ export default function App() {
                 hoursFocus === 'pro_shop'
                   ? allHourRows.filter((r) => r.key === 'pro_shop')
                   : hoursFocus === 'food'
-                  ? allHourRows.filter(
-                      (r) =>
-                        r.key === 'snack_bar' ||
-                        (r.key === 'bar_restaurant' &&
-                          (selectedRink.has_bar_restaurant || Boolean(r.value)))
-                    )
+                  ? allHourRows.filter((r) => r.key === 'restaurant' || r.key === 'food')
+                  : hoursFocus === 'bar'
+                  ? allHourRows.filter((r) => r.key === 'bar')
                   : allHourRows;
 
               const hasFocusedContent =
@@ -4710,7 +4791,9 @@ export default function App() {
                   {hoursFocus === 'pro_shop'
                     ? 'Pro shop hours not posted yet'
                     : hoursFocus === 'food'
-                    ? 'Food & restaurant hours not posted yet'
+                    ? 'Food & dining hours not posted yet'
+                    : hoursFocus === 'bar'
+                    ? 'Bar / lounge hours not posted yet'
                     : 'Posted hours not added yet'}
                 </p>
                 <p>
@@ -4737,7 +4820,7 @@ export default function App() {
                 href={`mailto:myrinkrankings@gmail.com?subject=${encodeURIComponent(
                   `Rink Hours Update: ${selectedRink.name} (${selectedRink.city}, ${selectedRink.state})`
                 )}&body=${encodeURIComponent(
-                  `Building Doors:\nPro Shop / Sharpening:\nSnack Bar / Coffee:\nRestaurant / Bar:\n`
+                  `Building Doors:\nPro Shop / Sharpening:\nRestaurant (if separate):\nSnack Bar / Food Counter:\nBar / Lounge:\n`
                 )}`}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full font-extrabold text-xs transition ${
                   isLight
@@ -5293,13 +5376,13 @@ export default function App() {
 
                       <div>
                         <label className={`block text-[11px] font-bold mb-1 ${isLight ? 'text-slate-600' : 'text-zinc-400'}`}>
-                          Snack Bar / Coffee Counter
+                          Restaurant (If Separate from Snack Bar)
                         </label>
                         <input
                           type="text"
-                          placeholder="e.g., Sat-Sun 7:30a-5p · Closed Weeknights"
-                          value={adminHoursForm.snack_bar}
-                          onChange={(e) => setAdminHoursForm({ ...adminHoursForm, snack_bar: e.target.value })}
+                          placeholder="e.g., Wed-Sun 12p-9p (Leave blank if none)"
+                          value={adminHoursForm.restaurant}
+                          onChange={(e) => setAdminHoursForm({ ...adminHoursForm, restaurant: e.target.value })}
                           className={`w-full border rounded-xl px-3 py-2 text-xs focus:outline-none ${
                             isLight
                               ? 'bg-white border-slate-300 text-slate-900'
@@ -5310,13 +5393,30 @@ export default function App() {
 
                       <div>
                         <label className={`block text-[11px] font-bold mb-1 ${isLight ? 'text-slate-600' : 'text-zinc-400'}`}>
-                          Restaurant / Bar
+                          Snack Bar / Food Counter
                         </label>
                         <input
                           type="text"
-                          placeholder="e.g., Thu-Sun 12p-10p (or None)"
-                          value={adminHoursForm.bar_restaurant}
-                          onChange={(e) => setAdminHoursForm({ ...adminHoursForm, bar_restaurant: e.target.value })}
+                          placeholder="e.g., Sat-Sun 7:30a-5p · Weekdays 4p-9p"
+                          value={adminHoursForm.food}
+                          onChange={(e) => setAdminHoursForm({ ...adminHoursForm, food: e.target.value })}
+                          className={`w-full border rounded-xl px-3 py-2 text-xs focus:outline-none ${
+                            isLight
+                              ? 'bg-white border-slate-300 text-slate-900'
+                              : 'bg-[#181B20] border-white/[0.1] text-white'
+                          }`}
+                        />
+                      </div>
+
+                      <div>
+                        <label className={`block text-[11px] font-bold mb-1 ${isLight ? 'text-slate-600' : 'text-zinc-400'}`}>
+                          Bar / Lounge (Separate Hours)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g., Thu-Sun 4p-11p (or None)"
+                          value={adminHoursForm.bar}
+                          onChange={(e) => setAdminHoursForm({ ...adminHoursForm, bar: e.target.value })}
                           className={`w-full border rounded-xl px-3 py-2 text-xs focus:outline-none ${
                             isLight
                               ? 'bg-white border-slate-300 text-slate-900'
