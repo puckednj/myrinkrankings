@@ -2393,159 +2393,188 @@ export default function App() {
               />
             </div>
 
-            <button
-              type="button"
-              onClick={handleNearMePillClick}
-              disabled={locatingGps}
-              title={
-                sortByDistance
-                  ? 'Currently sorted by closest distance (tap to sort by score)'
-                  : 'Find closest rinks using GPS'
-              }
-              className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-extrabold transition-all active:scale-95 border ${
-                sortByDistance
-                  ? isLight
-                    ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                    : 'bg-gradient-to-b from-cyan-300 to-cyan-400 text-zinc-950 border-cyan-300 shadow-[0_6px_18px_rgba(34,211,238,0.3)]'
-                  : isLight
-                  ? 'bg-white hover:bg-sky-50 text-slate-800 hover:text-sky-700 border-slate-200/90 hover:border-sky-300 shadow-sm'
-                  : 'bg-[#181B20] hover:bg-[#22262E] text-cyan-300 border-white/[0.09] hover:border-cyan-400/40 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]'
-              }`}
-            >
-              {locatingGps ? (
-                <RefreshCw className="w-4 h-4 animate-spin" />
-              ) : (
-                <LocateFixed className="w-4 h-4" />
-              )}
-              <span>{locatingGps ? 'Locating...' : sortByDistance ? 'Nearest' : 'Near Me'}</span>
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
-              {hasCanadianRinks && (
-                <div
-                  className={`inline-flex items-center gap-1 p-1 rounded-full border shrink-0 ${
-                    isLight
-                      ? 'bg-white border-slate-200/90 shadow-sm'
-                      : 'bg-[#14161A] border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]'
-                  }`}
-                >
-                  {['ALL', 'US', 'CA'].map((c) => (
-                    <button
-                      key={c}
-                      onClick={() => {
-                        setCountryFilter(c);
-                        setStateFilter('ALL');
-                      }}
-                      className={`px-2.5 py-1.5 rounded-full text-xs font-extrabold transition-all active:scale-95 ${
-                        countryFilter === c
-                          ? isLight
-                            ? 'bg-sky-600 text-white shadow-sm'
-                            : 'bg-cyan-400 text-zinc-950'
-                          : isLight
-                          ? 'text-slate-600 hover:text-slate-950'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      {c === 'ALL' ? '🌎' : c}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <div
-                className={`inline-flex items-center gap-1 p-1 rounded-full border overflow-x-auto no-scrollbar ${
-                  isLight
-                    ? 'bg-white border-slate-200/90 shadow-sm'
-                    : 'bg-[#14161A] border-white/[0.07] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]'
-                }`}
-              >
-                {availableRegions.map((reg) => (
-                  <button
-                    key={reg}
-                    onClick={() => setStateFilter(reg)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition-all active:scale-95 ${
-                      stateFilter === reg
-                        ? isLight
-                          ? 'bg-slate-950 text-white shadow-sm'
-                          : 'bg-gradient-to-b from-cyan-300 to-cyan-400 text-zinc-950 shadow-[0_4px_12px_rgba(34,211,238,0.3)]'
-                        : isLight
-                        ? 'text-slate-600 hover:text-slate-950'
-                        : 'text-zinc-400 hover:text-white'
-                    }`}
-                  >
-                    {reg}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-              {[
-                { id: 'ALL', label: 'All Rinks' },
-                { id: 'WATCHED', label: `⭐ Watched (${watchedIds.length})` },
-                { id: 'HOME', label: '🏠 Home Rinks' },
-                { id: 'SHOWCASE', label: '🏆 NE PACK / Dev League' },
-                { id: 'LIVEBARN', label: '📺 LiveBarn' },
-                { id: 'BLACKBEAR', label: '🐻 Black Bear TV' },
-                { id: 'FLOHOCKEY', label: '🎥 FloHockey' },
-                { id: 'MULTISHEET', label: '🧊 Multi-Sheet' },
-                { id: 'SHOP', label: '🏒 Shop / Sharpening' },
-                { id: 'BAR', label: '🍔 Bar/Cafe' },
-                { id: 'OFF_ICE', label: '🏋️ Off-Ice Gym/Turf' },
-                { id: 'VERIFIED', label: '✅ Hours Verified' },
-                { id: 'COLD', label: '🥶 Cold Alert' },
-              ].map((chip) => (
-                <button
-                  key={chip.id}
-                  onClick={() => setQuickFilter(chip.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all active:scale-95 border ${
-                    quickFilter === chip.id
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+              {/* Compact State Dropdown */}
+              <div className="relative">
+                <select
+                  aria-label="Filter by state or province"
+                  value={stateFilter}
+                  onChange={(e) => setStateFilter(e.target.value)}
+                  className={`appearance-none cursor-pointer rounded-full pl-3.5 pr-8 py-3 text-xs font-extrabold transition-all border focus:outline-none ${
+                    stateFilter !== 'ALL'
                       ? isLight
-                        ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                        : 'bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.12)]'
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                        : 'bg-cyan-400/20 text-cyan-200 border-cyan-400/50'
                       : isLight
-                      ? 'bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm'
-                      : 'bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]'
+                      ? 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200/90 shadow-sm'
+                      : 'bg-[#181B20] hover:bg-[#22262E] text-zinc-200 border-white/[0.09]'
                   }`}
                 >
-                  {chip.label}
-                </button>
-              ))}
+                  {availableRegions.map((reg) => (
+                    <option
+                      key={reg}
+                      value={reg}
+                      className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}
+                    >
+                      {reg === 'ALL' ? 'State: All' : `State: ${reg}`}
+                    </option>
+                  ))}
+                </select>
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] opacity-70">
+                  ▾
+                </span>
+              </div>
+
+              {/* Compact Venue Type Dropdown */}
+              <div className="relative">
+                <select
+                  aria-label="Filter by venue type"
+                  value={facilityTypeFilter}
+                  onChange={(e) => setFacilityTypeFilter(e.target.value)}
+                  className={`appearance-none cursor-pointer rounded-full pl-3.5 pr-8 py-3 text-xs font-extrabold transition-all border focus:outline-none ${
+                    facilityTypeFilter !== 'ALL'
+                      ? isLight
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                        : 'bg-cyan-400/20 text-cyan-200 border-cyan-400/50'
+                      : isLight
+                      ? 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200/90 shadow-sm'
+                      : 'bg-[#181B20] hover:bg-[#22262E] text-zinc-200 border-white/[0.09]'
+                  }`}
+                >
+                  {[
+                    { id: 'ALL', label: 'Venue: All' },
+                    { id: 'Commercial', label: '🏟️ Commercial' },
+                    { id: 'Municipal', label: '🏛️ Municipal' },
+                    { id: 'Prep School', label: '🎓 Prep / Academy' },
+                    { id: 'College', label: '🏫 College' },
+                    { id: 'Private Club', label: '🛡️ Private Club' },
+                    { id: 'Outdoor', label: '❄️ Outdoor / Open' },
+                  ].map((ft) => (
+                    <option
+                      key={ft.id}
+                      value={ft.id}
+                      className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}
+                    >
+                      {ft.label}
+                    </option>
+                  ))}
+                </select>
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] opacity-70">
+                  ▾
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNearMePillClick}
+                disabled={locatingGps}
+                title={
+                  sortByDistance
+                    ? 'Currently sorted by closest distance (tap to sort by score)'
+                    : 'Find closest rinks using GPS'
+                }
+                className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-extrabold transition-all active:scale-95 border ${
+                  sortByDistance
+                    ? isLight
+                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                      : 'bg-gradient-to-b from-cyan-300 to-cyan-400 text-zinc-950 border-cyan-300 shadow-[0_6px_18px_rgba(34,211,238,0.3)]'
+                    : isLight
+                    ? 'bg-white hover:bg-sky-50 text-slate-800 hover:text-sky-700 border-slate-200/90 hover:border-sky-300 shadow-sm'
+                    : 'bg-[#181B20] hover:bg-[#22262E] text-cyan-300 border-white/[0.09] hover:border-cyan-400/40 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]'
+                }`}
+              >
+                {locatingGps ? (
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                ) : (
+                  <LocateFixed className="w-4 h-4" />
+                )}
+                <span>{locatingGps ? 'Locating...' : sortByDistance ? 'Nearest' : 'Near Me'}</span>
+              </button>
             </div>
           </div>
 
-          {/* Facility Type Filter Row */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {/* Row 2: Single Streamlined Quick-Filter Strip */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {[
-              { id: 'ALL', label: 'All Venues', title: 'Show all rink types' },
-              { id: 'Commercial', label: '🏟️ Commercial', title: 'Commercial & multi-rink arenas' },
-              { id: 'Municipal', label: '🏛️ Municipal', title: 'Enclosed town, city & county rinks' },
-              { id: 'Prep School', label: '🎓 Prep / Private / Academy', title: 'Prep, private, boarding school & academy rinks' },
-              { id: 'College', label: '🏫 College', title: 'University & college campus arenas' },
-              { id: 'Private Club', label: '🛡️ Private Club', title: 'Private skating & winter clubs' },
-              { id: 'Outdoor', label: '❄️ Outdoor / Open-Wall', title: 'No roof or open-wall pavilions (e.g. Mackay, Old Bridge, Warinanco)' },
-            ].map((ft) => (
+              { id: 'ALL', label: 'All Rinks' },
+              { id: 'WATCHED', label: `⭐ Watched (${watchedIds.length})` },
+              { id: 'HOME', label: '🏠 Home' },
+              { id: 'SHOWCASE', label: '🏆 Showcase' },
+            ].map((chip) => (
               <button
-                key={ft.id}
-                type="button"
-                title={ft.title}
-                onClick={() => setFacilityTypeFilter(ft.id)}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all active:scale-95 border ${
-                  facilityTypeFilter === ft.id
+                key={chip.id}
+                onClick={() => setQuickFilter(chip.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all active:scale-95 border ${
+                  quickFilter === chip.id
                     ? isLight
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                      : 'bg-cyan-400/20 text-cyan-200 border-cyan-400/50'
+                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                      : 'bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.12)]'
                     : isLight
-                    ? 'bg-slate-50 text-slate-600 hover:text-slate-900 border-slate-200/80'
-                    : 'bg-[#111317] text-zinc-400 hover:text-zinc-200 border-white/[0.06]'
+                    ? 'bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm'
+                    : 'bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]'
                 }`}
               >
-                {ft.label}
+                {chip.label}
               </button>
             ))}
-          </div>
+
+            {/* Consolidated Streaming Selector */}
+            <div className="relative shrink-0">
+              <select
+                aria-label="Filter by streaming network"
+                value={['LIVEBARN', 'BLACKBEAR', 'FLOHOCKEY'].includes(quickFilter) ? quickFilter : ''}
+                onChange={(e) => setQuickFilter(e.target.value || 'ALL')}
+                className={`appearance-none cursor-pointer rounded-full pl-3.5 pr-7 py-1.5 text-xs font-bold whitespace-nowrap transition-all border focus:outline-none ${
+                  ['LIVEBARN', 'BLACKBEAR', 'FLOHOCKEY'].includes(quickFilter)
+                    ? isLight
+                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                      : 'bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5)]'
+                    : isLight
+                    ? 'bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm'
+                    : 'bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]'
+                }`}
+              >
+                <option value="" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
+                  📺 Streaming: Any
+                </option>
+                <option value="LIVEBARN" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
+                  📺 LiveBarn
+                </option>
+                <option value="BLACKBEAR" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
+                  🐻 Black Bear TV
+                </option>
+                <option value="FLOHOCKEY" className={isLight ? 'bg-white text-slate-900' : 'bg-[#181B20] text-zinc-100'}>
+                  🎥 FloHockey
+                </option>
+              </select>
+              <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] opacity-70">
+                ▾
+              </span>
+            </div>
+
+            {[
+              { id: 'SHOP', label: '🏒 Pro Shop' },
+              { id: 'MULTISHEET', label: '🧊 Multi-Sheet' },
+              { id: 'BAR', label: '🍔 Bar/Cafe' },
+              { id: 'OFF_ICE', label: '🏋️ Off-Ice' },
+              { id: 'COLD', label: '🥶 Cold Alert' },
+            ].map((chip) => (
+              <button
+                key={chip.id}
+                onClick={() => setQuickFilter(chip.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all active:scale-95 border ${
+                  quickFilter === chip.id
+                    ? isLight
+                      ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                      : 'bg-[#262A32] text-white border-cyan-400/45 shadow-[0_4px_14px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.12)]'
+                    : isLight
+                    ? 'bg-white text-slate-600 hover:text-slate-950 border-slate-200/90 shadow-sm'
+                    : 'bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]'
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}          </div>
         </div>
 
         {/* 2026 Elevated Spatial Rink Cards */}
