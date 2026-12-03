@@ -10,6 +10,7 @@ SCRIPTS = [
     "scripts/collect_icevault.py",
     "scripts/collect_bridgewater.py",
     "scripts/collect_proskate.py",
+    "scripts/collect_nj_network.py",
 ]
 
 def main():

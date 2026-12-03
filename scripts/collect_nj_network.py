@@ -1,0 +1,171 @@
+import os, re, json, requests
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+from dotenv import load_dotenv
+from schedule_utils import classify_session_type, sanitize_title, upsert_rink_sessions
+
+load_dotenv(".env")
+load_dotenv(".env.local")
+
+SUPABASE_URL = os.getenv("SUPABASE_URL") or os.getenv("NEXT_PUBLIC_SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_SECRET_KEY")
+HEADERS = {
+    "apikey": SUPABASE_KEY,
+    "Authorization": f"Bearer {SUPABASE_KEY}",
+    "Content-Type": "application/json",
+    "Prefer": "resolution=merge-duplicates,return=minimal",
+}
+
+BOND_RINKS = [
+    ("Howell Ice Arena", "https://bondsports.co/org/325/345/schedule", ""),
+    ("Jersey Shore Arena", "https://bondsports.co/org/325/335/schedule", ""),
+    ("Ice Land Skating Center", "https://schedule.bondsports.co/schedule/ice-land-schedule", ""),
+    ("Igloo Ice Rink", "https://www.skateigloo.com/hockey", ""),
+    ("Pennsauken Skate Zone", "https://schedule.bondsports.co/schedule/pennsauken-skate-zone", ""),
+    ("SportsCare Arena", "https://schedule.bondsports.co/schedule/sportscare-arena", ""),
+]
+
+OHC_RINKS = [
+    ("Atlantic City Skate Zone", "https://openhockeycalendar.com/hockey/nj/atlantic-city", "https://www.acnj.gov"),
+    ("East Brunswick Ice Arena", "https://openhockeycalendar.com/hockey/nj/east-brunswick", "https://icearena.eastbrunswick.org"),
+    ("Flemington Ice Arena", "https://openhockeycalendar.com/hockey/nj/flemington", "https://www.flemingtonice.com"),
+    ("Union Sports Arena", "https://openhockeycalendar.com/hockey/nj/union", "https://www.unionsportsarena.com"),
+    ("Winding River Skating Center", "https://openhockeycalendar.com/hockey/nj/toms-river", "https://www.tomsrivertownship.com"),
+]
+
+KEYWORDS = ("stick", "puck", "open hockey", "open-hockey", "drop in", "drop-in", "cheap skate", "pickup")
+
+def get_rink_id(name):
+    r = requests.get(f"{SUPABASE_URL}/rest/v1/rinks?state=eq.NJ&name=ilike.*{name}*&select=id", headers=HEADERS, timeout=15)
+    r.raise_for_status()
+    rows = r.json()
+    return rows[0]["id"] if rows else None
+
+def walk_bond(node, out):
+    if isinstance(node, dict):
+        if "id" in node and "startTime" in node and "endTime" in node and "title" in node:
+            out.append(node)
+        for v in node.values():
+            walk_bond(v, out)
+    elif isinstance(node, list):
+        for x in node:
+            walk_bond(x, out)
+
+def fetch_bond(rink_name, page_url, fac_filter=""):
+    page = requests.get(page_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+    m = re.search(r'https://schedule\.bondsports\.co/schedule/[a-z0-9\-_/t=?&%]+', page.url + " " + page.text, re.I)
+    if not m:
+        return []
+    sched_url = m.group(0).rstrip("'\"<>")
+    html = requests.get(sched_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+    et = ZoneInfo("America/New_York")
+    now = datetime.now(et)
+    today, max_d = now.strftime("%Y-%m-%d"), (now + timedelta(days=14)).strftime("%Y-%m-%d")
+    dec, raw, events = json.JSONDecoder(), [], {}
+    for chunk in re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', html, re.S):
+        try:
+            txt = json.loads('"' + chunk + '"')
+        except Exception:
+            continue
+        if not any(k in txt.lower() for k in KEYWORDS):
+            continue
+        idx = 0
+        while idx < len(txt):
+            starts = [p for p in (txt.find("{", idx), txt.find("[", idx)) if p != -1]
+            if not starts:
+                break
+            pos = min(starts)
+            try:
+                obj, idx = dec.raw_decode(txt, pos)
+                walk_bond(obj, raw)
+            except json.JSONDecodeError:
+                idx = pos + 1
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    for it in raw:
+        if it.get("slotType") == "maintenance":
+            continue
+        title = str(it.get("title", "")).strip()
+        if not any(k in title.lower() for k in KEYWORDS):
+            continue
+        if fac_filter:
+            fac = str(it.get("facilityName") or it.get("locationName") or "").lower()
+            if fac and fac_filter not in fac:
+                continue
+        sid = it.get("id")
+        sdate = str(it.get("startDate", ""))[:10]
+        st, etime = str(it.get("startTime", ""))[:8], str(it.get("endTime", ""))[:8]
+        if not (sid and sdate and st and etime) or sdate < today or sdate > max_d:
+            continue
+        stype = classify_session_type(title)
+        surf = (it.get("space") or {}).get("name") or it.get("spaceName") or ""
+        fp = f"bondsports-{slug_r}-{sid}"
+        events[fp] = {
+            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(title),
+            "session_date": sdate, "start_time": st, "end_time": etime, "cost": None,
+            "cost_notes": surf or "Confirm rate at rink", "registration_required": True,
+            "availability_status": "open", "booking_url": page_url, "source_url": sched_url,
+            "is_verified": True, "last_verified_at": now.isoformat(),
+        }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
+def fetch_ohc(rink_name, ohc_url, book_url):
+    html = requests.get(ohc_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+    m = re.search(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*data-seo-events[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        return []
+    et = ZoneInfo("America/New_York")
+    now = datetime.now(et)
+    today, max_d = now.strftime("%Y-%m-%d"), (now + timedelta(days=14)).strftime("%Y-%m-%d")
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    events = {}
+    for ev in json.loads(m.group(1)):
+        raw_n = str(ev.get("name", "")).strip()
+        s_iso, e_iso = str(ev.get("startDate", "")).strip(), str(ev.get("endDate", "")).strip()
+        if not raw_n or len(s_iso) < 16 or len(e_iso) < 16:
+            continue
+        sdate = s_iso[:10]
+        if sdate < today or sdate > max_d:
+            continue
+        st = s_iso[11:19] if len(s_iso) >= 19 else s_iso[11:16] + ":00"
+        etime = e_iso[11:19] if len(e_iso) >= 19 else e_iso[11:16] + ":00"
+        clean_t = re.sub(r"\s+", " ", raw_n).strip()
+        stype = classify_session_type(clean_t)
+        offers = ev.get("offers") or {}
+        pval = offers.get("price") if isinstance(offers, dict) else None
+        cost = float(pval) if pval not in (None, "") else None
+        slug_e = re.sub(r"[^a-z0-9]+", "-", clean_t.lower()).strip("-")
+        fp = f"ohc-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
+        events[fp] = {
+            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(clean_t),
+            "session_date": sdate, "start_time": st, "end_time": etime, "cost": cost,
+            "cost_notes": f"${cost:.0f} walk-in / online" if cost is not None else "Confirm rate at rink",
+            "registration_required": False, "availability_status": "open",
+            "booking_url": book_url, "source_url": ohc_url,
+            "is_verified": True, "last_verified_at": now.isoformat(),
+        }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
+def main():
+    total = 0
+    for name, url, fac in BOND_RINKS:
+        rid = get_rink_id(name)
+        if not rid:
+            continue
+        rows = fetch_bond(name, url, fac)
+        print(f"[BOND] {name}: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
+    for name, ohc_u, book_u in OHC_RINKS:
+        rid = get_rink_id(name)
+        if not rid:
+            continue
+        rows = fetch_ohc(name, ohc_u, book_u)
+        print(f"[OHC]  {name}: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
+    print(f"\nSynced {total} total sessions across newly discovered NJ rinks!")
+
+if __name__ == "__main__":
+    main()
