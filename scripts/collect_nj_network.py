@@ -855,5 +855,10 @@ def main():
     total += discover_and_sync_unmapped_rinks(synced_names)
     print(f"\nSynced {total} total sessions across newly discovered NJ rinks!")
 
+
+def _print_run_summary(total_sessions: int, discovered_rinks: int):
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    print(f"\n[SUMMARY] {ts} | active_sessions_synced={total_sessions} | auto_discovered_rinks={discovered_rinks} | serper_credits_used=0")
+
 if __name__ == "__main__":
     main()
