@@ -33,6 +33,7 @@ ICAL_RINKS = [
 BOND_API_RINKS = [
     ("Howell Ice Arena", 345, "https://bondsports.co/org/325/345/schedule", "https://bondsports.co/org/325/345/schedule"),
     ("Jersey Shore Arena", 335, "https://bondsports.co/org/325/335/schedule", "https://bondsports.co/org/325/335/schedule"),
+    ("Skylands Ice World", 320, "https://www.skylandsiceworldnj.com/", "https://bondsports.co/activity/programs"),
     ("Pennsauken Skate Zone", 332, "https://www.pennsaukenskatezone.com/daily-weekly-schedule", "https://bondsports.co/organization/320/form/797"),
     ("Ice Vault Arena", 378, "https://www.icevault.com/stick-puck.php", "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/4843"),
 ]
