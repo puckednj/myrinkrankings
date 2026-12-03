@@ -65,7 +65,7 @@ def walk_bond(node, out):
 
 def fetch_daysmart(rink_name, company, source_url, book_url):
     from datetime import timezone
-    now = datetime.now(timezone.utc)
+    now = datetime.utcnow()
     today_str = now.strftime("%Y-%m-%d")
     end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     base = "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1"
@@ -125,7 +125,7 @@ def fetch_daysmart(rink_name, company, source_url, book_url):
 
 def fetch_ical(rink_name, ics_url, source_url, book_url):
     from datetime import timezone
-    now = datetime.now(timezone.utc)
+    now = datetime.utcnow()
     today_str = now.strftime("%Y-%m-%d")
     end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     try:
@@ -184,7 +184,7 @@ def fetch_ical(rink_name, ics_url, source_url, book_url):
 
 def fetch_bond_api(rink_name, facility_id, source_url, book_url):
     from datetime import timezone
-    now = datetime.now(timezone.utc)
+    now = datetime.utcnow()
     today = now.date()
     end = today + timedelta(days=30)
     url = f"https://api.bondsports.co/v4/facilities/{facility_id}/programs-schedule?startDate={today}&endDate={end}"
@@ -334,6 +334,89 @@ def fetch_ohc(rink_name, ohc_url, book_url):
         }
     return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
 
+FINNLY_RINKS = [
+    ("Montclair State Ice Arena", "https://msu.finnlyconnect.com/schedule/260", "https://montclairstatearena.com/public-program/", "https://msu.finnlyconnect.com/schedule/260", 22.0),
+]
+
+FULLCALENDAR_RINKS = [
+    ("Essex County Codey Arena", "https://essexcountyparks.org/calendar.json/location/65", "https://essexcountyparks.org/south-mountain/codey-arena/calendar", "https://reservations.essexcountyparks.org/", 20.0),
+]
+
+def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=None):
+    now = datetime.utcnow()
+    today = now.strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    html = requests.get(sched_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
+    m_sched = re.search(r'_onlineScheduleList\s*=\s*(\[\{.*?\}\]);', html, re.S)
+    if not m_sched:
+        return []
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    events = {}
+    for ev in json.loads(m_sched.group(1)):
+        if ev.get("Closed"):
+            continue
+        raw_t = str(ev.get("EventTypeName") or ev.get("Description") or "").strip()
+        if not any(k in raw_t.lower() for k in ("stick", "puck", "open hockey", "pickup", "shinny")):
+            continue
+        s_iso = str(ev.get("EventStartTime") or ev.get("start") or "").strip()
+        e_iso = str(ev.get("EventEndTime") or ev.get("end") or "").strip()
+        if len(s_iso) < 16 or len(e_iso) < 16:
+            continue
+        sdate = s_iso[:10]
+        if sdate < today or sdate > max_d:
+            continue
+        st = s_iso[11:19] if len(s_iso) >= 19 else s_iso[11:16] + ":00"
+        etime = e_iso[11:19] if len(e_iso) >= 19 else e_iso[11:16] + ":00"
+        fac = str(ev.get("FacilityName") or "").strip()
+        clean_t = f"{raw_t} ({fac})" if fac else raw_t
+        stype = classify_session_type(raw_t)
+        slug_e = re.sub(r"[^a-z0-9]+", "-", clean_t.lower()).strip("-")
+        fp = f"fc-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
+        events[fp] = {
+            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(clean_t),
+            "session_date": sdate, "start_time": st, "end_time": etime, "cost": default_cost,
+            "cost_notes": f"${default_cost:.0f} walk-in (goalies free)" if default_cost is not None else "Confirm rate at rink",
+            "registration_required": False, "availability_status": "open",
+            "booking_url": book_url, "source_url": src_url,
+            "is_verified": True, "last_verified_at": now.isoformat(),
+        }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
+def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None):
+    now = datetime.utcnow()
+    today = now.strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    r = requests.get(f"{feed_url}?start={today}&end={max_d}", headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+    if not r.ok:
+        return []
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    events = {}
+    for ev in r.json():
+        raw_t = str(ev.get("title") or "").strip()
+        if not any(k in raw_t.lower() for k in ("stick", "puck", "open hockey", "pickup", "shinny")):
+            continue
+        s_iso = str(ev.get("start") or "").strip()
+        e_iso = str(ev.get("end") or "").strip()
+        if len(s_iso) < 16 or len(e_iso) < 16:
+            continue
+        sdate = s_iso[:10]
+        if sdate < today or sdate > max_d:
+            continue
+        st = s_iso[11:19] if len(s_iso) >= 19 else s_iso[11:16] + ":00"
+        etime = e_iso[11:19] if len(e_iso) >= 19 else e_iso[11:16] + ":00"
+        stype = classify_session_type(raw_t)
+        slug_e = re.sub(r"[^a-z0-9]+", "-", raw_t.lower()).strip("-")
+        fp = f"fullcal-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
+        events[fp] = {
+            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(raw_t),
+            "session_date": sdate, "start_time": st, "end_time": etime, "cost": default_cost,
+            "cost_notes": f"${default_cost:.0f} / skater (goalies free)" if default_cost is not None else "Confirm rate at rink",
+            "registration_required": True, "availability_status": "open",
+            "booking_url": book_url, "source_url": src_url,
+            "is_verified": True, "last_verified_at": now.isoformat(),
+        }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
 def main():
     total = 0
     for name, comp, src_u, book_u in DAYSMART_RINKS:
@@ -378,6 +461,24 @@ def main():
             continue
         rows = fetch_ohc(name, ohc_u, book_u)
         print(f"[OHC]  {name}: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
+    for name, sched_u, src_u, book_u, cost in FINNLY_RINKS:
+        rid = get_rink_id(name)
+        if not rid:
+            continue
+        rows = fetch_finnlyconnect(name, sched_u, src_u, book_u, cost)
+        print(f"[FINNLY] {name}: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
+    for name, feed_u, src_u, book_u, cost in FULLCALENDAR_RINKS:
+        rid = get_rink_id(name)
+        if not rid:
+            continue
+        rows = fetch_fullcalendar(name, feed_u, src_u, book_u, cost)
+        print(f"[FCAL] {name}: {len(rows)} sessions")
         if rows:
             upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
             total += len(rows)
