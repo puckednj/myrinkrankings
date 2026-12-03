@@ -2,11 +2,8 @@ import subprocess
 import sys
 
 SCRIPTS = [
-    "scripts/collect_floydhall.py",
     "scripts/collect_mennen.py",
     "scripts/collect_codey.py",
-    "scripts/collect_skylands.py",
-    "scripts/collect_icevault.py",
     "scripts/collect_bridgewater.py",
     "scripts/collect_proskate.py",
     "scripts/collect_nj_network.py",
