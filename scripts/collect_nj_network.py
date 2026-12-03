@@ -547,6 +547,9 @@ FALLBACK_UNMAPPED_NJ_RINKS = [
     {"id": None, "name": "Bridgewater Sports Arena", "state": "NJ"},
     {"id": None, "name": "Mennen Sports Arena", "state": "NJ"},
     {"id": None, "name": "ProSkate Ice Arena", "state": "NJ"},
+    {"id": None, "name": "Warinanco Sports Center", "state": "NJ"},
+    {"id": None, "name": "Mercer County Skating Center", "state": "NJ"},
+    {"id": None, "name": "Ocean Ice Palace", "state": "NJ"},
 ]
 
 def _fetch_supabase_rinks() -> list[dict]:
