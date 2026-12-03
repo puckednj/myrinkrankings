@@ -15,7 +15,7 @@ headers = {
 SELECT_FIELDS = (
     "id,name,city,state,country,latitude,longitude,"
     "sheets,has_mini_rink,sheet_temp_notes,inside_temp_rating,cold_penalty,"
-    "food_options,has_bar_restaurant,pro_shop_tier,pro_shop_status,has_hockey_vending"
+    "food_options,has_bar_restaurant,nearby_fallback_notes,pro_shop_tier,pro_shop_status,has_hockey_vending"
 )
 
 
@@ -80,6 +80,9 @@ def audit_row(row: dict) -> list[str]:
             flags.append("pro_shop_tier=0 but pro_shop_status indicates full pro shop")
         if pro_tier >= 2 and "no pro shop" in pro_status:
             flags.append(f"pro_shop_tier={pro_tier} but pro_shop_status says no pro shop")
+    nearby_notes = row.get("nearby_fallback_notes") or ""
+    if "<" in nearby_notes or "<" in food_options:
+        flags.append("raw '<' character found in nearby_fallback_notes or food_options")
 
     return flags
 
