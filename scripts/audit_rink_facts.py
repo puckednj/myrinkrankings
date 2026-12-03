@@ -69,6 +69,18 @@ def audit_row(row: dict) -> list[str]:
     if re.search(r"\b(restaurant|bar|pub|grill)\b", low_notes) and not has_bar_rest:
         flags.append("notes mention restaurant/bar/pub/grill but has_bar_restaurant is False")
 
+    pro_tier = row.get("pro_shop_tier")
+    pro_status = (row.get("pro_shop_status") or "").strip().lower()
+    has_vending = bool(row.get("has_hockey_vending"))
+
+    if isinstance(pro_tier, int):
+        if pro_tier == 1 and not has_vending:
+            flags.append("pro_shop_tier=1 (vending) but has_hockey_vending is False")
+        if pro_tier == 0 and "full pro shop" in pro_status:
+            flags.append("pro_shop_tier=0 but pro_shop_status indicates full pro shop")
+        if pro_tier >= 2 and "no pro shop" in pro_status:
+            flags.append(f"pro_shop_tier={pro_tier} but pro_shop_status says no pro shop")
+
     return flags
 
 

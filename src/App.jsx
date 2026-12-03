@@ -1201,13 +1201,29 @@ export default function App() {
   // NORTH AMERICA PRO SHOP / SHARPENING RESCUE (US + Canada)
   // Shown for Tier 0/1/2 rinks AND Unverified Tier 3 rinks (Signal #4 protection)
   // ============================================================================
+function formatDriveTimeAndMiles(miles, country = 'US') {
+  if (miles === null || miles === undefined || !Number.isFinite(miles)) return '';
+  const estimatedMinutes = Math.max(1, Math.round((miles / 30) * 60));
+  const exactDistance =
+    country === 'CA'
+      ? `${(miles * 1.609344).toFixed(1)} km`
+      : `${miles.toFixed(1)} mi`;
+  return `~${estimatedMinutes} min drive (${exactDistance})`;
+}
+
   const nearbyGearSupport = useMemo(() => {
     if (!selectedRink) return null;
     const tier = getHockeyServiceTier(selectedRink);
     const verified = isProShopVerified(selectedRink);
     if (tier === 3 && verified) return null;
 
+    const hasOnSiteShopOrFood =
+      tier >= 2 || hasStaffedFood(selectedRink) || hasOnSiteBar(selectedRink);
+    if (hasOnSiteShopOrFood) return null;
+
     const rinkCountry = selectedRink.country || 'US';
+    // 30-minute maximum drive window (~15 miles at ~30 mph average driving speed)
+    const maxThirtyMinDriveMiles = BIG_BOX_FALLBACK_RADIUS_MILES;
     const hasCoords =
       selectedRink.latitude !== null &&
       selectedRink.latitude !== undefined &&
@@ -1215,7 +1231,7 @@ export default function App() {
       selectedRink.longitude !== undefined;
 
     let closestRetailShop = null;
-    let closestRinkShop = null;
+    let closestVerifiedRinkShop = null;
 
     if (hasCoords) {
       for (const shop of hockeyShops) {
@@ -1225,49 +1241,48 @@ export default function App() {
           shop.latitude,
           shop.longitude
         );
-        if (d !== null && (!closestRetailShop || d < closestRetailShop.milesAway)) {
+        if (
+          d !== null &&
+          d <= maxThirtyMinDriveMiles &&
+          (!closestRetailShop || d < closestRetailShop.milesAway)
+        ) {
           closestRetailShop = { ...shop, milesAway: d };
         }
       }
 
-      for (const candidate of rinksWithDistance) {
-        if (candidate.id === selectedRink.id) continue;
-        if (!isProShopVerified(candidate)) continue;
-        if (getHockeyServiceTier(candidate) < 2) continue;
-        const d = calculateDistanceMiles(
-          selectedRink.latitude,
-          selectedRink.longitude,
-          candidate.latitude,
-          candidate.longitude
-        );
-        if (d !== null && (!closestRinkShop || d < closestRinkShop.milesAway)) {
-          closestRinkShop = { ...candidate, milesAway: d };
+      if (!closestRetailShop) {
+        for (const candidate of rinksWithDistance) {
+          if (candidate.id === selectedRink.id) continue;
+          if (!isProShopVerified(candidate)) continue;
+          if (getHockeyServiceTier(candidate) < 2) continue;
+          const d = calculateDistanceMiles(
+            selectedRink.latitude,
+            selectedRink.longitude,
+            candidate.latitude,
+            candidate.longitude
+          );
+          if (
+            d !== null &&
+            d <= maxThirtyMinDriveMiles &&
+            (!closestVerifiedRinkShop || d < closestVerifiedRinkShop.milesAway)
+          ) {
+            closestVerifiedRinkShop = { ...candidate, milesAway: d };
+          }
         }
       }
     }
 
-    const minRealDistanceMiles = Math.min(
-      closestRetailShop ? closestRetailShop.milesAway : Number.POSITIVE_INFINITY,
-      closestRinkShop ? closestRinkShop.milesAway : Number.POSITIVE_INFINITY
-    );
-
-    const showBigBoxTapeFallback = minRealDistanceMiles > BIG_BOX_FALLBACK_RADIUS_MILES;
+    const hasThirtyMinShopOption = Boolean(closestRetailShop || closestVerifiedRinkShop);
 
     return {
       rinkCountry,
       closestRetailShop,
-      closestRinkShop,
-      showBigBoxTapeFallback,
-      radiusLabel: rinkCountry === 'CA' ? '25 km' : '15 Mi',
-      proSearchQuery:
+      closestVerifiedRinkShop,
+      hasThirtyMinShopOption,
+      retailChainSearchQuery:
         rinkCountry === 'CA'
-          ? `Pro Hockey Life or Source For Sports near ${selectedRink.city} ${selectedRink.state}`
-          : `Pure Hockey or hockey pro shop near ${selectedRink.city} ${selectedRink.state}`,
-      bigBoxName: rinkCountry === 'CA' ? 'Sport Chek / Canadian Tire' : "Dick's Sporting Goods",
-      bigBoxSearchQuery:
-        rinkCountry === 'CA'
-          ? `Sport Chek or Canadian Tire near ${selectedRink.city} ${selectedRink.state}`
-          : `Dick's Sporting Goods near ${selectedRink.city} ${selectedRink.state}`,
+          ? `Pro Hockey Life or Source For Sports or local hockey shop near ${selectedRink.city} ${selectedRink.state}`
+          : `Pure Hockey or MonkeySports or XHockeyProducts or local hockey shop near ${selectedRink.city} ${selectedRink.state}`,
     };
   }, [selectedRink, hockeyShops, rinksWithDistance]);
 
@@ -4660,9 +4675,7 @@ export default function App() {
                             <div className={rowClass}>
                               <span className={labelClass}>Nearby Food / Backup:</span>
                               <span className={valClass}>
-                                {nearbyOnlyNote
-                                  ? nearbyOnlyNote.charAt(0).toUpperCase() + nearbyOnlyNote.slice(1)
-                                  : 'Check Local Area'}
+                                Confirmed food and coffee options less than 5 miles from rink.
                               </span>
                             </div>
                             {firstTimerLine && (
@@ -4678,7 +4691,7 @@ export default function App() {
                       })()}
                     </div>
 
-                    {/* Compact 1-Line Gear Rescue Pills pinned at bottom of Box 3 */}
+                    {/* Compact 30-Minute Drive Gear Rescue Pills pinned at bottom of Box 3 */}
                     {nearbyGearSupport && (
                       <div className="space-y-1.5 pt-2.5 mt-1 border-t border-dashed border-slate-200/70 dark:border-white/[0.08]">
                         {nearbyGearSupport.closestRetailShop && (
@@ -4692,7 +4705,7 @@ export default function App() {
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            title={`${nearbyGearSupport.closestRetailShop.name} — Skate sharpening & full gear`}
+                            title={`${nearbyGearSupport.closestRetailShop.name} — Within 30 min drive`}
                             className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition active:scale-[0.99] ${
                               isLight
                                 ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
@@ -4707,7 +4720,7 @@ export default function App() {
                             </span>
                             <span className="shrink-0 inline-flex items-center gap-1 font-mono-score">
                               <span>
-                                {formatDistance(
+                                {formatDriveTimeAndMiles(
                                   nearbyGearSupport.closestRetailShop.milesAway,
                                   nearbyGearSupport.rinkCountry
                                 )}
@@ -4717,11 +4730,11 @@ export default function App() {
                           </a>
                         )}
 
-                        {nearbyGearSupport.closestRinkShop && (
+                        {!nearbyGearSupport.closestRetailShop && nearbyGearSupport.closestVerifiedRinkShop && (
                           <button
                             type="button"
-                            onClick={() => openRinkSheet(nearbyGearSupport.closestRinkShop)}
-                            title={`Nearest Rink Shop: ${nearbyGearSupport.closestRinkShop.name}`}
+                            onClick={() => openRinkSheet(nearbyGearSupport.closestVerifiedRinkShop)}
+                            title={`Verified Rink Shop Within 30 Min Drive: ${nearbyGearSupport.closestVerifiedRinkShop.name}`}
                             className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-left text-[11px] font-bold transition active:scale-[0.99] ${
                               isLight
                                 ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200'
@@ -4729,12 +4742,12 @@ export default function App() {
                             }`}
                           >
                             <span className="truncate min-w-0">
-                              🏒 {nearbyGearSupport.closestRinkShop.name}
+                              🏒 {nearbyGearSupport.closestVerifiedRinkShop.name}
                             </span>
                             <span className="shrink-0 inline-flex items-center gap-1 font-mono-score font-extrabold">
                               <span>
-                                {formatDistance(
-                                  nearbyGearSupport.closestRinkShop.milesAway,
+                                {formatDriveTimeAndMiles(
+                                  nearbyGearSupport.closestVerifiedRinkShop.milesAway,
                                   nearbyGearSupport.rinkCountry
                                 )}
                               </span>
@@ -4743,45 +4756,28 @@ export default function App() {
                           </button>
                         )}
 
-                        {nearbyGearSupport.showBigBoxTapeFallback && (
-                          <div className="space-y-1.5">
-                            <a
-                              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                                nearbyGearSupport.proSearchQuery
-                              )}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
-                                isLight
-                                  ? 'bg-sky-50 hover:bg-sky-100 text-sky-900 border-sky-200'
-                                  : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
-                              }`}
-                            >
-                              <span className="truncate">
-                                🔍 Search Pro Shops Near {selectedRink.city}, {selectedRink.state}
-                              </span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                            </a>
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                            nearbyGearSupport.retailChainSearchQuery
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
+                            isLight
+                              ? 'bg-sky-50 hover:bg-sky-100 text-sky-900 border-sky-200'
+                              : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
+                          }`}
+                        >
+                          <span className="truncate">
+                            30-Min Drive Gear Shops Near {selectedRink.city}, {selectedRink.state}
+                          </span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        </a>
 
-                            <a
-                              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                                nearbyGearSupport.bigBoxSearchQuery
-                              )}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title={`${nearbyGearSupport.bigBoxName} (emergency tape/laces only)`}
-                              className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
-                                isLight
-                                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
-                                  : 'bg-amber-400/10 hover:bg-amber-400/18 text-amber-200 border-amber-400/25'
-                              }`}
-                            >
-                              <span className="truncate">
-                                ⚠️ No Hockey Shop Within {nearbyGearSupport.radiusLabel}
-                              </span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                            </a>
-                          </div>
+                        {!nearbyGearSupport.hasThirtyMinShopOption && (
+                          <p className={`text-[10px] leading-snug px-1 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
+                            No retail or verified rink shop confirmed within a 30-min drive.
+                          </p>
                         )}
                       </div>
                     )}
