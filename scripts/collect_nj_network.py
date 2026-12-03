@@ -22,6 +22,10 @@ BOND_RINKS = [
     ("SportsCare Arena", "https://schedule.bondsports.co/schedule/sportscare-arena", ""),
 ]
 
+ICAL_RINKS = [
+    ("Atlantic City Skate Zone", "https://calendar.google.com/calendar/ical/atlanticcityicerink%40gmail.com/public/basic.ics", "https://www.acnj.gov/pages/skate-zone", "https://www.acnj.gov/pages/skate-zone"),
+]
+
 BOND_API_RINKS = [
     ("Howell Ice Arena", 345, "https://bondsports.co/org/325/345/schedule", "https://bondsports.co/org/325/345/schedule"),
     ("Jersey Shore Arena", 335, "https://bondsports.co/org/325/335/schedule", "https://bondsports.co/org/325/335/schedule"),
@@ -53,6 +57,65 @@ def walk_bond(node, out):
     elif isinstance(node, list):
         for x in node:
             walk_bond(x, out)
+
+def fetch_ical(rink_name, ics_url, source_url, book_url):
+    from datetime import timezone
+    now = datetime.now(timezone.utc)
+    today_str = now.strftime("%Y-%m-%d")
+    end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    try:
+        raw = requests.get(ics_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+    except Exception:
+        return []
+    raw = re.sub(r"\r?\n[ \t]", "", raw)
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    events = {}
+    for block in raw.split("BEGIN:VEVENT")[1:]:
+        body = block.split("END:VEVENT")[0]
+        m_sum = re.search(r"^SUMMARY(?:;[^:]*)?:(.*)$", body, re.M)
+        m_dt1 = re.search(r"^DTSTART(?:;[^:]*)?:(\d{8})(?:T(\d{6}))?", body, re.M)
+        m_dt2 = re.search(r"^DTEND(?:;[^:]*)?:(\d{8})(?:T(\d{6}))?", body, re.M)
+        if not (m_sum and m_dt1 and m_dt1.group(2)):
+            continue
+        raw_title = m_sum.group(1).strip().replace("\\,", ",")
+        stype = classify_session_type(raw_title) if "classify_session_type" in globals() else (
+            "stick_and_puck" if any(k in raw_title.lower() for k in ("stick", "puck")) else (
+                "open_hockey" if any(k in raw_title.lower() for k in ("open hockey", "pickup", "shinny")) else None
+            )
+        )
+        if not stype:
+            continue
+        d1, t1 = m_dt1.group(1), m_dt1.group(2)
+        sdate = f"{d1[:4]}-{d1[4:6]}-{d1[6:8]}"
+        if not (today_str <= sdate <= end_str):
+            continue
+        st = f"{t1[:2]}:{t1[2:4]}:{t1[4:6]}"
+        if m_dt2 and m_dt2.group(2):
+            t2 = m_dt2.group(2)
+            etime = f"{t2[:2]}:{t2[2:4]}:{t2[4:6]}"
+        else:
+            etime = f"{(int(t1[:2])+1)%24:02d}:{t1[2:4]}:{t1[4:6]}"
+        title = sanitize_title(raw_title) if "sanitize_title" in globals() else raw_title
+        slug_e = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:32]
+        fp = f"ical-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
+        events[fp] = {
+            "unique_fingerprint": fp,
+            "session_type": stype,
+            "title": title,
+            "session_date": sdate,
+            "start_time": st,
+            "end_time": etime,
+            "cost": None,
+            "cost_notes": "Confirm rate at rink",
+            "registration_required": False,
+            "availability_status": "open",
+            "booking_url": book_url,
+            "source_url": source_url,
+            "is_verified": True,
+            "last_verified_at": now.isoformat(),
+        }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
 
 def fetch_bond_api(rink_name, facility_id, source_url, book_url):
     from datetime import timezone
@@ -208,6 +271,15 @@ def fetch_ohc(rink_name, ohc_url, book_url):
 
 def main():
     total = 0
+    for name, ics_u, src_u, book_u in ICAL_RINKS:
+        rid = get_rink_id(name)
+        if not rid:
+            continue
+        rows = fetch_ical(name, ics_u, src_u, book_u)
+        print(f"[ICAL] {name}: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
     for name, fid, src_u, book_u in BOND_API_RINKS:
         rid = get_rink_id(name)
         if not rid:
