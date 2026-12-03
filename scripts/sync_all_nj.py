@@ -5,7 +5,6 @@ SCRIPTS = [
     "scripts/collect_floydhall.py",
     "scripts/collect_mennen.py",
     "scripts/collect_codey.py",
-    "scripts/collect_icehouse.py",
     "scripts/collect_skylands.py",
     "scripts/collect_icevault.py",
     "scripts/collect_bridgewater.py",
