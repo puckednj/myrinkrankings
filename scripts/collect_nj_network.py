@@ -24,6 +24,7 @@ BOND_RINKS = [
 
 DAYSMART_RINKS = [
     ("Flyers Training Center", "flyers", "https://www.flyerstrainingcenter.com/", "https://member.daysmartrecreation.com/#/online/flyers/event-registration"),
+    ("Hollydell Ice Arena", "hollydell", "https://www.hollydellicearena.com/", "https://member.daysmartrecreation.com/#/online/hollydell/event-registration"),
 ]
 
 ICAL_RINKS = [
