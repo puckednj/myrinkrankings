@@ -1232,6 +1232,7 @@ export default function App() {
 
       for (const candidate of rinksWithDistance) {
         if (candidate.id === selectedRink.id) continue;
+        if (!isProShopVerified(candidate)) continue;
         if (getHockeyServiceTier(candidate) < 2) continue;
         const d = calculateDistanceMiles(
           selectedRink.latitude,
@@ -4555,7 +4556,12 @@ export default function App() {
                         <span className={labelClass}>On-Site Pro Shop:</span>
                         <span className={`${valClass} inline-flex items-center justify-end gap-1`}>
                           <span>
-                            {selectedRink.pro_shop_status || 'None Reported'}
+                            {(getHockeyServiceTier(selectedRink) >= 3
+                              ? (selectedRink.pro_shop_status || 'Full Pro Shop').replace(
+                                  /\s*&\s*skate\s+sharpening/i,
+                                  ''
+                                )
+                              : selectedRink.pro_shop_status) || 'None Reported'}
                             {getHockeyServiceTier(selectedRink) === 3 &&
                               !isProShopVerified(selectedRink) &&
                               ' (Unverified)'}
@@ -4634,14 +4640,42 @@ export default function App() {
                           )}
                         </span>
                       </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Nearby Food / Backup:</span>
-                        <span className={valClass}>
-                          {cleanedFoodNote
-                            ? cleanedFoodNote.charAt(0).toUpperCase() + cleanedFoodNote.slice(1)
-                            : 'Check Local Area'}
-                        </span>
-                      </div>
+                      {(() => {
+                        const rawNote = String(cleanedFoodNote || '').trim();
+                        const hasFirstTimerCue = /first[-\s]?timer|beginner|new\s+to\s+hockey|rental/i.test(rawNote);
+                        const hasNoOnSiteAmenities =
+                          getHockeyServiceTier(selectedRink) === 0 &&
+                          !selectedRink.has_hockey_vending &&
+                          !hasStaffedFood(selectedRink) &&
+                          !hasOnSiteBar(selectedRink);
+                        const firstTimerLine = hasFirstTimerCue
+                          ? rawNote
+                          : hasNoOnSiteAmenities
+                          ? 'First-timer tip: Confirm skate rentals, gear, and concessions ahead of arrival.'
+                          : null;
+                        const nearbyOnlyNote = hasFirstTimerCue ? null : rawNote;
+
+                        return (
+                          <>
+                            <div className={rowClass}>
+                              <span className={labelClass}>Nearby Food / Backup:</span>
+                              <span className={valClass}>
+                                {nearbyOnlyNote
+                                  ? nearbyOnlyNote.charAt(0).toUpperCase() + nearbyOnlyNote.slice(1)
+                                  : 'Check Local Area'}
+                              </span>
+                            </div>
+                            {firstTimerLine && (
+                              <div className={rowClass}>
+                                <span className={labelClass}>First-Timer Tip:</span>
+                                <span className={valClass}>
+                                  {firstTimerLine.charAt(0).toUpperCase() + firstTimerLine.slice(1)}
+                                </span>
+                              </div>
+                            )}
+                          </>
+                        );
+                      })()}
                     </div>
 
                     {/* Compact 1-Line Gear Rescue Pills pinned at bottom of Box 3 */}
