@@ -473,6 +473,9 @@ export default function App() {
   const [hockeyShops, setHockeyShops] = useState([]);
   const [sessions, setSessions] = useState([]);
   const [expandRinkSessions, setExpandRinkSessions] = useState(false);
+  const [sessionDayFilter, setSessionDayFilter] = useState('ALL');
+  const [sessionTypeFilter, setSessionTypeFilter] = useState('ALL');
+  const [flaggedSessionIds, setFlaggedSessionIds] = useState({});
   const [alerts, setAlerts] = useState([]);
   const [pendingRinks, setPendingRinks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -860,6 +863,38 @@ export default function App() {
     return `${h}:${mStr} ${ampm}`;
   };
 
+  const formatSessionFreshness = (isoStr) => {
+    if (!isoStr) return 'Live 14-Day Feed';
+    const diffMs = Date.now() - new Date(isoStr).getTime();
+    if (Number.isNaN(diffMs) || diffMs < 0) return 'Verified just now';
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 60) return `Verified ${Math.max(1, mins)}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `Verified ${hrs}h ago`;
+    return `Verified ${Math.floor(hrs / 24)}d ago`;
+  };
+
+  const handleFlagSessionChange = async (e, rink, session) => {
+    e.stopPropagation();
+    const key = String(session.id || session.unique_fingerprint);
+    if (flaggedSessionIds[key]) return;
+    setFlaggedSessionIds((prev) => ({ ...prev, [key]: 'saving' }));
+    try {
+      const dayLabel = formatSessionDayLabel(session.session_date);
+      const timeLabel = formatSessionTime12h(session.start_time);
+      const message = `Schedule Change Reported: ${session.title} (${dayLabel} at ${timeLabel}) may be changed or canceled.`;
+      const { error } = await supabase.from('rink_alerts').insert([
+        { rink_id: rink.id, category: 'schedule', message, score_impact: 0, status: 'active' },
+      ]);
+      if (error) throw error;
+      setFlaggedSessionIds((prev) => ({ ...prev, [key]: 'done' }));
+      fetchData();
+    } catch (err) {
+      console.error('Failed to report schedule change:', err);
+      setFlaggedSessionIds((prev) => ({ ...prev, [key]: 'error' }));
+    }
+  };
+
   const formatSessionDayLabel = (dateStr) => {
     if (!dateStr) return '';
     const today = getLocalTodayStr();
@@ -1042,13 +1077,23 @@ export default function App() {
 
   const sessionsByRinkId = useMemo(() => {
     const map = new Map();
+    const todayStr = getLocalTodayStr();
+    const tomDate = new Date();
+    tomDate.setDate(tomDate.getDate() + 1);
+    const tomorrowStr = `${tomDate.getFullYear()}-${String(tomDate.getMonth() + 1).padStart(2, '0')}-${String(tomDate.getDate()).padStart(2, '0')}`;
     for (const s of sessions) {
+      if (quickFilter === 'STICK_PUCK') {
+        if (sessionDayFilter === 'TODAY' && s.session_date !== todayStr) continue;
+        if (sessionDayFilter === 'TOMORROW' && s.session_date !== tomorrowStr) continue;
+        if (sessionTypeFilter === 'STICK_PUCK' && s.session_type !== 'Stick & Puck') continue;
+        if (sessionTypeFilter === 'OPEN_HOCKEY' && s.session_type !== 'Open Hockey') continue;
+      }
       const key = String(s.rink_id);
       if (!map.has(key)) map.set(key, []);
       map.get(key).push(s);
     }
     return map;
-  }, [sessions]);
+  }, [sessions, quickFilter, sessionDayFilter, sessionTypeFilter]);
 
   const filteredRinks = useMemo(() => {
     return rinksWithDistance
@@ -2924,6 +2969,55 @@ export default function App() {
                 ))}
               </div>
             )}
+            {quickFilter === 'STICK_PUCK' && (
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 mt-1.5 border-t border-white/[0.06]">
+                {[
+                  { id: 'ALL', label: 'All 14 Days' },
+                  { id: 'TODAY', label: 'Today' },
+                  { id: 'TOMORROW', label: 'Tomorrow' },
+                ].map((dChip) => (
+                  <button
+                    key={dChip.id}
+                    type="button"
+                    onClick={() => setSessionDayFilter(dChip.id)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 border transition ${
+                      sessionDayFilter === dChip.id
+                        ? isLight
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-emerald-400/20 text-emerald-200 border-emerald-400/45'
+                        : isLight
+                        ? 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        : 'bg-[#1A1D24] text-zinc-400 border-white/[0.08] hover:text-zinc-200'
+                    }`}
+                  >
+                    {dChip.label}
+                  </button>
+                ))}
+                <span className="opacity-30 px-0.5 text-xs">|</span>
+                {[
+                  { id: 'ALL', label: 'All Ice' },
+                  { id: 'STICK_PUCK', label: 'Stick & Puck' },
+                  { id: 'OPEN_HOCKEY', label: 'Open Hockey' },
+                ].map((tChip) => (
+                  <button
+                    key={tChip.id}
+                    type="button"
+                    onClick={() => setSessionTypeFilter(tChip.id)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 border transition ${
+                      sessionTypeFilter === tChip.id
+                        ? isLight
+                          ? 'bg-sky-600 text-white border-sky-600'
+                          : 'bg-cyan-400/20 text-cyan-200 border-cyan-400/45'
+                        : isLight
+                        ? 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        : 'bg-[#1A1D24] text-zinc-400 border-white/[0.08] hover:text-zinc-200'
+                    }`}
+                  >
+                    {tChip.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -3717,9 +3811,13 @@ export default function App() {
 
             {/* UPCOMING STICK & PUCK / OPEN HOCKEY SCHEDULE */}
             {(() => {
-              const modalSessions = sessionsByRinkId.get(String(selectedRink.id)) || [];
+              const modalSessions = sessions.filter((s) => String(s.rink_id) === String(selectedRink.id));
               if (modalSessions.length === 0) return null;
               const visibleSessions = expandRinkSessions ? modalSessions : modalSessions.slice(0, 5);
+              const latestVerified = modalSessions.reduce((latest, cur) => {
+                if (!cur.last_verified_at) return latest;
+                return !latest || cur.last_verified_at > latest ? cur.last_verified_at : latest;
+              }, null);
               return (
                 <div
                   className={`mx-4 sm:mx-6 mt-3 rounded-2xl border p-3.5 ${
@@ -3746,9 +3844,22 @@ export default function App() {
                           : 'bg-emerald-400/15 text-emerald-200'
                       }`}
                     >
-                      Live 14-Day Feed
+                      {formatSessionFreshness(latestVerified)}
                     </span>
                   </div>
+
+                  {selectedRinkAlerts.length > 0 && (
+                    <div
+                      className={`mb-2.5 px-3 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 ${
+                        isLight
+                          ? 'bg-amber-50 border-amber-300 text-amber-900'
+                          : 'bg-amber-500/10 border-amber-400/35 text-amber-200'
+                      }`}
+                    >
+                      <span>⚠️</span>
+                      <span>Active Rink Alert: {selectedRinkAlerts[0].message}</span>
+                    </div>
+                  )}
 
                   <div className="space-y-2">
                     {visibleSessions.map((s) => (
@@ -3793,21 +3904,46 @@ export default function App() {
                           </p>
                         </div>
 
-                        {(s.booking_url || s.source_url) && (
-                          <a
-                            href={s.booking_url || s.source_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className={`shrink-0 text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
-                              isLight
-                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
-                                : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
-                            }`}
-                          >
-                            Details
-                          </a>
-                        )}
+                        <div className="shrink-0 flex items-center gap-1.5">
+                          {(() => {
+                            const fKey = String(s.id || s.unique_fingerprint);
+                            const fState = flaggedSessionIds[fKey];
+                            return (
+                              <button
+                                type="button"
+                                onClick={(e) => handleFlagSessionChange(e, selectedRink, s)}
+                                disabled={fState === 'saving' || fState === 'done'}
+                                title="Report if this session was canceled or moved"
+                                className={`text-[10px] font-extrabold px-2 py-1.5 rounded-lg border transition active:scale-95 ${
+                                  fState === 'done'
+                                    ? isLight
+                                      ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                      : 'bg-amber-400/20 text-amber-200 border-amber-400/40'
+                                    : isLight
+                                    ? 'bg-slate-50 hover:bg-amber-50 text-slate-600 hover:text-amber-800 border-slate-200'
+                                    : 'bg-white/[0.04] hover:bg-amber-400/15 text-zinc-400 hover:text-amber-200 border-white/[0.08]'
+                                }`}
+                              >
+                                {fState === 'done' ? 'Flagged' : fState === 'saving' ? '...' : 'Flag'}
+                              </button>
+                            );
+                          })()}
+                          {(s.booking_url || s.source_url) && (
+                            <a
+                              href={s.booking_url || s.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
+                                isLight
+                                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                                  : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
+                              }`}
+                            >
+                              Details
+                            </a>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>

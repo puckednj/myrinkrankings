@@ -4,6 +4,7 @@ import requests
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
+from schedule_utils import classify_session_type, sanitize_title, upsert_rink_sessions
 
 load_dotenv('.env')
 load_dotenv('.env.local')
@@ -111,28 +112,7 @@ def sync_to_supabase():
     sessions = fetch_codey_events()
     print(f"Found {len(sessions)} upcoming open sessions for Richard J. Codey Arena (EventID=23 / ActivityID=218).")
 
-    del_resp = requests.delete(
-        f"{SUPABASE_URL}/rest/v1/sessions?rink_id=eq.{rink_id}",
-        headers=HEADERS,
-        timeout=15
-    )
-    del_resp.raise_for_status()
-
-    if not sessions:
-        print("  -> No open Stick & Puck / Open Hockey slots currently listed (currently Sold Out on Essex County Parks portal).")
-        return
-
-    for s in sessions:
-        s['rink_id'] = rink_id
-
-    upsert_resp = requests.post(
-        f"{SUPABASE_URL}/rest/v1/sessions?on_conflict=unique_fingerprint",
-        headers=HEADERS,
-        json=sessions,
-        timeout=20
-    )
-    upsert_resp.raise_for_status()
-    print("Successfully synced Richard J. Codey Arena live schedule to Supabase!")
+    upsert_rink_sessions(SUPABASE_URL, HEADERS, rink_id, sessions, 'Codey')
 
 if __name__ == '__main__':
     sync_to_supabase()

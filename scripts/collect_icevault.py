@@ -5,6 +5,7 @@ import requests
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
+from schedule_utils import classify_session_type, sanitize_title, upsert_rink_sessions
 
 load_dotenv('.env')
 load_dotenv('.env.local')
@@ -136,27 +137,7 @@ def sync_to_supabase():
     if not sessions:
         return
 
-    del_resp = requests.delete(
-        f"{SUPABASE_URL}/rest/v1/sessions?rink_id=eq.{rink_id}",
-        headers=HEADERS,
-        timeout=15
-    )
-    del_resp.raise_for_status()
-
-    for s in sessions:
-        s['rink_id'] = rink_id
-
-    upsert_resp = requests.post(
-        f"{SUPABASE_URL}/rest/v1/sessions?on_conflict=unique_fingerprint",
-        headers=HEADERS,
-        json=sessions,
-        timeout=20
-    )
-    if not upsert_resp.ok:
-        print("Supabase error:", upsert_resp.status_code, upsert_resp.text)
-        upsert_resp.raise_for_status()
-
-    print("Successfully synced Ice Vault Arena live schedule to Supabase!")
+    upsert_rink_sessions(SUPABASE_URL, HEADERS, rink_id, sessions, 'Icevault')
 
 if __name__ == '__main__':
     sync_to_supabase()
