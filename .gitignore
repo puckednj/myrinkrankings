@@ -12,3 +12,4 @@ needs-review.csv
 *.mjs
 *.csv
 .backups/
+__pycache__/
