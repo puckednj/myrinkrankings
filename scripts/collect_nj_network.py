@@ -22,6 +22,10 @@ BOND_RINKS = [
     ("SportsCare Arena", "https://schedule.bondsports.co/schedule/sportscare-arena", ""),
 ]
 
+DAYSMART_RINKS = [
+    ("Flyers Training Center", "flyers", "https://www.flyerstrainingcenter.com/", "https://member.daysmartrecreation.com/#/online/flyers/event-registration"),
+]
+
 ICAL_RINKS = [
     ("Atlantic City Skate Zone", "https://calendar.google.com/calendar/ical/atlanticcityicerink%40gmail.com/public/basic.ics", "https://www.acnj.gov/pages/skate-zone", "https://www.acnj.gov/pages/skate-zone"),
 ]
@@ -57,6 +61,66 @@ def walk_bond(node, out):
     elif isinstance(node, list):
         for x in node:
             walk_bond(x, out)
+
+def fetch_daysmart(rink_name, company, source_url, book_url):
+    from datetime import timezone
+    now = datetime.now(timezone.utc)
+    today_str = now.strftime("%Y-%m-%d")
+    end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    base = "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1"
+    hdr = {"Accept": "application/vnd.api+json", "User-Agent": "Mozilla/5.0"}
+    try:
+        etypes = requests.get(f"{base}/event-types?company={company}&page[size]=100", headers=hdr, timeout=15).json().get("data", [])
+        et_map = {x["id"]: x.get("attributes", {}).get("name", "") for x in etypes}
+        evs = requests.get(
+            f"{base}/events?company={company}&page[size]=500&filter[start__gte]={today_str}&filter[start__lte]={end_str}&include=homeTeam,eventType,resource",
+            headers=hdr, timeout=20
+        ).json()
+    except Exception:
+        return []
+    inc = {(x["type"], x["id"]): x.get("attributes", {}).get("name", "") for x in evs.get("included", [])}
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    events = {}
+    for e in evs.get("data", []):
+        attrs = e.get("attributes", {})
+        rel = e.get("relationships", {})
+        et_name = et_map.get((rel.get("eventType", {}).get("data") or {}).get("id"), "")
+        if "locker room" in et_name.lower():
+            continue
+        team_name = inc.get(("teams", (rel.get("homeTeam", {}).get("data") or {}).get("id")), "")
+        res_name = inc.get(("resources", (rel.get("resource", {}).get("data") or {}).get("id")), "")
+        raw_title = " - ".join(x for x in [team_name, et_name, attrs.get("desc")] if x)
+        if not any(k in raw_title.lower() for k in ("stick", "puck", "open hockey", "open shoot", "pickup", "shinny")):
+            continue
+        stype = "stick_and_puck" if any(k in raw_title.lower() for k in ("stick", "puck", "shoot")) else "open_hockey"
+        s_iso = str(attrs.get("start", ""))
+        e_iso = str(attrs.get("end", ""))
+        if "T" not in s_iso or "T" not in e_iso:
+            continue
+        sdate, st = s_iso.split("T")[0], s_iso.split("T")[1][:8]
+        etime = e_iso.split("T")[1][:8]
+        clean_t = team_name or et_name or raw_title
+        title = sanitize_title(clean_t) if "sanitize_title" in globals() else clean_t.strip()
+        slug_e = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:32]
+        fp = f"ds-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
+        events[fp] = {
+            "unique_fingerprint": fp,
+            "session_type": stype,
+            "title": title,
+            "session_date": sdate,
+            "start_time": st,
+            "end_time": etime,
+            "cost": None,
+            "cost_notes": res_name if res_name else "Confirm rate at rink",
+            "registration_required": True,
+            "availability_status": "open",
+            "booking_url": book_url,
+            "source_url": source_url,
+            "is_verified": True,
+            "last_verified_at": now.isoformat(),
+        }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
 
 def fetch_ical(rink_name, ics_url, source_url, book_url):
     from datetime import timezone
@@ -271,6 +335,15 @@ def fetch_ohc(rink_name, ohc_url, book_url):
 
 def main():
     total = 0
+    for name, comp, src_u, book_u in DAYSMART_RINKS:
+        rid = get_rink_id(name)
+        if not rid:
+            continue
+        rows = fetch_daysmart(name, comp, src_u, book_u)
+        print(f"[DASH] {name}: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
     for name, ics_u, src_u, book_u in ICAL_RINKS:
         rid = get_rink_id(name)
         if not rid:
