@@ -3136,17 +3136,17 @@ export default function App() {
                           if (!rinkSessions || rinkSessions.length === 0) return null;
                           const nextS = rinkSessions[0];
                           return (
-                            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                            <div className="mt-1 flex flex-wrap items-center gap-1">
                               <span
-                                className={`inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
+                                className={`inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${
                                   isLight
-                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                    : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+                                    ? 'bg-emerald-50/80 text-emerald-800 border-emerald-200/80'
+                                    : 'bg-emerald-500/10 text-emerald-300/90 border-emerald-400/20'
                                 }`}
                               >
                                 <span>🏒 {nextS.session_type}</span>
-                                <span className="opacity-75">·</span>
-                                <span>
+                                <span className="opacity-60">·</span>
+                                <span className="opacity-90">
                                   {formatSessionDayLabel(nextS.session_date)} {formatSessionTime12h(nextS.start_time)}
                                 </span>
                               </span>
@@ -3808,164 +3808,6 @@ export default function App() {
                 </div>
               )}
             </div>
-
-            {/* UPCOMING STICK & PUCK / OPEN HOCKEY SCHEDULE */}
-            {(() => {
-              const modalSessions = sessions.filter((s) => String(s.rink_id) === String(selectedRink.id));
-              if (modalSessions.length === 0) return null;
-              const visibleSessions = expandRinkSessions ? modalSessions : modalSessions.slice(0, 5);
-              const latestVerified = modalSessions.reduce((latest, cur) => {
-                if (!cur.last_verified_at) return latest;
-                return !latest || cur.last_verified_at > latest ? cur.last_verified_at : latest;
-              }, null);
-              return (
-                <div
-                  className={`mx-4 sm:mx-6 mt-3 rounded-2xl border p-3.5 ${
-                    isLight
-                      ? 'bg-emerald-50/70 border-emerald-200/90'
-                      : 'bg-[#121C19] border-emerald-400/25'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm">🏒</span>
-                      <h3
-                        className={`text-xs font-extrabold uppercase tracking-wider ${
-                          isLight ? 'text-emerald-900' : 'text-emerald-300'
-                        }`}
-                      >
-                        Stick &amp; Puck / Open Ice ({modalSessions.length})
-                      </h3>
-                    </div>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isLight
-                          ? 'bg-white text-emerald-700 border border-emerald-200'
-                          : 'bg-emerald-400/15 text-emerald-200'
-                      }`}
-                    >
-                      {formatSessionFreshness(latestVerified)}
-                    </span>
-                  </div>
-
-                  {selectedRinkAlerts.length > 0 && (
-                    <div
-                      className={`mb-2.5 px-3 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 ${
-                        isLight
-                          ? 'bg-amber-50 border-amber-300 text-amber-900'
-                          : 'bg-amber-500/10 border-amber-400/35 text-amber-200'
-                      }`}
-                    >
-                      <span>⚠️</span>
-                      <span>Active Rink Alert: {selectedRinkAlerts[0].message}</span>
-                    </div>
-                  )}
-
-                  <div className="space-y-2">
-                    {visibleSessions.map((s) => (
-                      <div
-                        key={s.id || s.unique_fingerprint}
-                        className={`flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 border ${
-                          isLight
-                            ? 'bg-white border-emerald-200/70'
-                            : 'bg-[#0E1312] border-white/[0.07]'
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
-                                String(s.session_type).toLowerCase().includes('stick')
-                                  ? isLight
-                                    ? 'bg-sky-100 text-sky-800'
-                                    : 'bg-cyan-400/15 text-cyan-200'
-                                  : isLight
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-emerald-400/15 text-emerald-300'
-                              }`}
-                            >
-                              {s.session_type}
-                            </span>
-                            <span
-                              className={`text-xs font-extrabold ${
-                                isLight ? 'text-slate-900' : 'text-zinc-100'
-                              }`}
-                            >
-                              {formatSessionDayLabel(s.session_date)} · {formatSessionTime12h(s.start_time)} – {formatSessionTime12h(s.end_time)}
-                            </span>
-                          </div>
-                          <p
-                            className={`text-[11px] mt-0.5 truncate ${
-                              isLight ? 'text-slate-600' : 'text-zinc-400'
-                            }`}
-                          >
-                            {s.title}
-                            {s.cost_notes ? ` · ${s.cost_notes}` : ''}
-                          </p>
-                        </div>
-
-                        <div className="shrink-0 flex items-center gap-1.5">
-                          {(() => {
-                            const fKey = String(s.id || s.unique_fingerprint);
-                            const fState = flaggedSessionIds[fKey];
-                            return (
-                              <button
-                                type="button"
-                                onClick={(e) => handleFlagSessionChange(e, selectedRink, s)}
-                                disabled={fState === 'saving' || fState === 'done'}
-                                title="Report if this session was canceled or moved"
-                                className={`text-[10px] font-extrabold px-2 py-1.5 rounded-lg border transition active:scale-95 ${
-                                  fState === 'done'
-                                    ? isLight
-                                      ? 'bg-amber-100 text-amber-900 border-amber-300'
-                                      : 'bg-amber-400/20 text-amber-200 border-amber-400/40'
-                                    : isLight
-                                    ? 'bg-slate-50 hover:bg-amber-50 text-slate-600 hover:text-amber-800 border-slate-200'
-                                    : 'bg-white/[0.04] hover:bg-amber-400/15 text-zinc-400 hover:text-amber-200 border-white/[0.08]'
-                                }`}
-                              >
-                                {fState === 'done' ? 'Flagged' : fState === 'saving' ? '...' : 'Flag'}
-                              </button>
-                            );
-                          })()}
-                          {(s.booking_url || s.source_url) && (
-                            <a
-                              href={s.booking_url || s.source_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
-                                isLight
-                                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
-                                  : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
-                              }`}
-                            >
-                              Details
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {modalSessions.length > 5 && (
-                    <button
-                      type="button"
-                      onClick={() => setExpandRinkSessions((prev) => !prev)}
-                      className={`mt-2.5 w-full text-center text-xs font-extrabold py-1.5 rounded-xl border transition ${
-                        isLight
-                          ? 'bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200'
-                          : 'bg-white/[0.04] hover:bg-white/[0.08] text-emerald-300 border-white/[0.08]'
-                      }`}
-                    >
-                      {expandRinkSessions
-                        ? 'Show Fewer Sessions'
-                        : `Show All ${modalSessions.length} Upcoming Sessions`}
-                    </button>
-                  )}
-                </div>
-              );
-            })()}
 
             {/* COLLAPSIBLE LIVE STATUS STRIP */}
             {selectedRinkAlerts.length > 0 && (() => {
@@ -4837,6 +4679,165 @@ export default function App() {
                 </div>
               );
             })()}
+
+            {/* UPCOMING STICK & PUCK / OPEN HOCKEY SCHEDULE */}
+            {(() => {
+              const modalSessions = sessions.filter((s) => String(s.rink_id) === String(selectedRink.id));
+              if (modalSessions.length === 0) return null;
+              const visibleSessions = expandRinkSessions ? modalSessions : modalSessions.slice(0, 2);
+              const latestVerified = modalSessions.reduce((latest, cur) => {
+                if (!cur.last_verified_at) return latest;
+                return !latest || cur.last_verified_at > latest ? cur.last_verified_at : latest;
+              }, null);
+              return (
+                <div
+                  className={`rounded-2xl border p-3.5 space-y-2.5 ${
+                    isLight
+                      ? 'bg-emerald-50/70 border-emerald-200/90'
+                      : 'bg-[#121C19] border-emerald-400/25'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm">🏒</span>
+                      <h3
+                        className={`text-xs font-extrabold uppercase tracking-wider ${
+                          isLight ? 'text-emerald-900' : 'text-emerald-300'
+                        }`}
+                      >
+                        Stick &amp; Puck / Open Ice ({modalSessions.length})
+                      </h3>
+                    </div>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        isLight
+                          ? 'bg-white text-emerald-700 border border-emerald-200'
+                          : 'bg-emerald-400/15 text-emerald-200'
+                      }`}
+                    >
+                      {formatSessionFreshness(latestVerified)}
+                    </span>
+                  </div>
+
+                  {selectedRinkAlerts.length > 0 && (
+                    <div
+                      className={`mb-2.5 px-3 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 ${
+                        isLight
+                          ? 'bg-amber-50 border-amber-300 text-amber-900'
+                          : 'bg-amber-500/10 border-amber-400/35 text-amber-200'
+                      }`}
+                    >
+                      <span>⚠️</span>
+                      <span>Active Rink Alert: {selectedRinkAlerts[0].message}</span>
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    {visibleSessions.map((s) => (
+                      <div
+                        key={s.id || s.unique_fingerprint}
+                        className={`flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 border ${
+                          isLight
+                            ? 'bg-white border-emerald-200/70'
+                            : 'bg-[#0E1312] border-white/[0.07]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
+                                String(s.session_type).toLowerCase().includes('stick')
+                                  ? isLight
+                                    ? 'bg-sky-100 text-sky-800'
+                                    : 'bg-cyan-400/15 text-cyan-200'
+                                  : isLight
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-emerald-400/15 text-emerald-300'
+                              }`}
+                            >
+                              {s.session_type}
+                            </span>
+                            <span
+                              className={`text-xs font-extrabold ${
+                                isLight ? 'text-slate-900' : 'text-zinc-100'
+                              }`}
+                            >
+                              {formatSessionDayLabel(s.session_date)} · {formatSessionTime12h(s.start_time)} – {formatSessionTime12h(s.end_time)}
+                            </span>
+                          </div>
+                          <p
+                            className={`text-[11px] mt-0.5 truncate ${
+                              isLight ? 'text-slate-600' : 'text-zinc-400'
+                            }`}
+                          >
+                            {s.title}
+                            {s.cost_notes ? ` · ${s.cost_notes}` : ''}
+                          </p>
+                        </div>
+
+                        <div className="shrink-0 flex items-center gap-1.5">
+                          {(() => {
+                            const fKey = String(s.id || s.unique_fingerprint);
+                            const fState = flaggedSessionIds[fKey];
+                            return (
+                              <button
+                                type="button"
+                                onClick={(e) => handleFlagSessionChange(e, selectedRink, s)}
+                                disabled={fState === 'saving' || fState === 'done'}
+                                title="Report if this session was canceled or moved"
+                                className={`text-[10px] font-extrabold px-2 py-1.5 rounded-lg border transition active:scale-95 ${
+                                  fState === 'done'
+                                    ? isLight
+                                      ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                      : 'bg-amber-400/20 text-amber-200 border-amber-400/40'
+                                    : isLight
+                                    ? 'bg-slate-50 hover:bg-amber-50 text-slate-600 hover:text-amber-800 border-slate-200'
+                                    : 'bg-white/[0.04] hover:bg-amber-400/15 text-zinc-400 hover:text-amber-200 border-white/[0.08]'
+                                }`}
+                              >
+                                {fState === 'done' ? 'Flagged' : fState === 'saving' ? '...' : 'Flag'}
+                              </button>
+                            );
+                          })()}
+                          {(s.booking_url || s.source_url) && (
+                            <a
+                              href={s.booking_url || s.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
+                                isLight
+                                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                                  : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
+                              }`}
+                            >
+                              Details
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {modalSessions.length > 2 && (
+                    <button
+                      type="button"
+                      onClick={() => setExpandRinkSessions((prev) => !prev)}
+                      className={`mt-2.5 w-full text-center text-xs font-extrabold py-1.5 rounded-xl border transition ${
+                        isLight
+                          ? 'bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-white/[0.04] hover:bg-white/[0.08] text-emerald-300 border-white/[0.08]'
+                      }`}
+                    >
+                      {expandRinkSessions
+                        ? 'Show Fewer Sessions'
+                        : `Show All ${modalSessions.length} Upcoming Sessions`}
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
+
 
             {/* Smart Contextual Gear Recommendations */}
             <div className="space-y-2.5">
