@@ -465,6 +465,63 @@ function formatTimeAgo(isoString) {
   return `${Math.floor(hrs / 24)}d ago`;
 }
 
+class DetailSheetErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('[RinkDetailErrorBoundary]', {
+      rinkId: this.props.rinkId,
+      rinkName: this.props.rinkName,
+      error,
+      componentStack: info?.componentStack,
+    });
+  }
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.rinkId !== this.props.rinkId && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div
+          onClick={this.props.onClose}
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl border border-rose-400/40 bg-zinc-950 text-zinc-100 p-5 space-y-3 shadow-2xl"
+          >
+            <div className="text-sm font-extrabold text-rose-300">
+              Rink Detail Render Error — {this.props.rinkName || 'Unknown Rink'} (ID: {this.props.rinkId ?? 'n/a'})
+            </div>
+            <p className="text-xs text-zinc-300 break-words font-mono bg-black/50 p-2.5 rounded-lg border border-white/10">
+              {String(this.state.error?.message || this.state.error)}
+            </p>
+            <button
+              type="button"
+              onClick={this.props.onClose}
+              className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const [rinks, setRinks] = useState([]);
   const [hockeyShops, setHockeyShops] = useState([]);
@@ -1217,9 +1274,8 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
     const verified = isProShopVerified(selectedRink);
     if (tier === 3 && verified) return null;
 
-    const hasOnSiteShopOrFood =
-      tier >= 2 || hasStaffedFood(selectedRink) || hasOnSiteBar(selectedRink);
-    if (hasOnSiteShopOrFood) return null;
+    const hasOnSiteShop = tier >= 2;
+    if (hasOnSiteShop) return null;
 
     const rinkCountry = selectedRink.country || 'US';
     // 30-minute maximum drive window (~15 miles at ~30 mph average driving speed)
@@ -3707,6 +3763,11 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
       {/* 2026 SPATIAL BENTO RINK DETAIL SHEET + WAZE SUBMENU REPORTING         */}
       {/* ===================================================================== */}
       {selectedRink && (
+        <DetailSheetErrorBoundary
+          rinkId={selectedRink.id}
+          rinkName={selectedRink.name}
+          onClose={closeRinkSheet}
+        >
         <div
           onClick={closeRinkSheet}
           className="fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
@@ -5059,6 +5120,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
             </div>
           </div>
         </div>
+        </DetailSheetErrorBoundary>
       )}
 
       {/* ===================================================================== */}
