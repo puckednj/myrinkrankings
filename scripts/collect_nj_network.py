@@ -65,7 +65,7 @@ def walk_bond(node, out):
 
 def fetch_daysmart(rink_name, company, source_url, book_url):
     from datetime import timezone
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     today_str = now.strftime("%Y-%m-%d")
     end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     base = "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1"
@@ -125,7 +125,7 @@ def fetch_daysmart(rink_name, company, source_url, book_url):
 
 def fetch_ical(rink_name, ics_url, source_url, book_url):
     from datetime import timezone
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     today_str = now.strftime("%Y-%m-%d")
     end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     try:
@@ -184,7 +184,7 @@ def fetch_ical(rink_name, ics_url, source_url, book_url):
 
 def fetch_bond_api(rink_name, facility_id, source_url, book_url):
     from datetime import timezone
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     today = now.date()
     end = today + timedelta(days=30)
     url = f"https://api.bondsports.co/v4/facilities/{facility_id}/programs-schedule?startDate={today}&endDate={end}"
@@ -343,7 +343,7 @@ FULLCALENDAR_RINKS = [
 ]
 
 def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=None):
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     html = requests.get(sched_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
@@ -383,7 +383,7 @@ def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=No
     return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
 
 def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None):
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     r = requests.get(f"{feed_url}?start={today}&end={max_d}", headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
@@ -431,7 +431,7 @@ BROWSER_HDRS = {
 }
 
 def fetch_twinoaks():
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     events = {}
@@ -494,7 +494,7 @@ def fetch_twinoaks():
     return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
 
 def fetch_redbank():
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     rba_url = "https://redbankarmory.com/open-hockey/"
     r = requests.get(rba_url, headers=BROWSER_HDRS, timeout=15)
     if not r.ok:
