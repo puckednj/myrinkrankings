@@ -339,7 +339,7 @@ FINNLY_RINKS = [
 ]
 
 FULLCALENDAR_RINKS = [
-    ("Essex County Codey Arena", "https://essexcountyparks.org/calendar.json/location/65", "https://essexcountyparks.org/south-mountain/codey-arena/calendar", "https://reservations.essexcountyparks.org/", 20.0),
+    ("Essex County Richard J. Codey Arena", "https://essexcountyparks.org/calendar.json/location/65", "https://essexcountyparks.org/south-mountain/codey-arena/calendar", "https://reservations.essexcountyparks.org/", 20.0),
 ]
 
 def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=None):
