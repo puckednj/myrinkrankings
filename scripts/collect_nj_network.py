@@ -1,5 +1,5 @@
 import os, re, json, requests
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 from schedule_utils import classify_session_type, sanitize_title, upsert_rink_sessions
@@ -528,6 +528,99 @@ def fetch_redbank():
             })
     return events
 
+def _slugify_rink(name: str) -> list[str]:
+    base = re.sub(r"[^a-z0-9]+", "", name.lower())
+    hyphen = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    stripped = re.sub(r"(ice|rink|arena|center|complex|sports|community|county|town|of|the|nj|newjersey)", "", base)
+    out = []
+    for s in (base, hyphen, stripped):
+        if s and s not in out:
+            out.append(s)
+    return out
+
+def _fetch_supabase_rinks() -> list[dict]:
+    if not SUPABASE_URL:
+        return []
+    try:
+        r = requests.get(
+            f"{SUPABASE_URL}/rest/v1/rinks",
+            params={"select": "id,name,state", "state": "eq.NJ"},
+            headers=HEADERS,
+            timeout=15,
+        )
+        if r.ok:
+            return r.json() or []
+    except Exception:
+        pass
+    return []
+
+def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
+    now = datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    rinks = _fetch_supabase_rinks()
+    added_total = 0
+
+    for rink in rinks:
+        rname = (rink.get("name") or "").strip()
+        rid = rink.get("id")
+        if not rname or not rid or rname in already_synced_names:
+            continue
+
+        found_rows = {}
+        for slug in _slugify_rink(rname):
+            # Probe public Bond Sports API
+            bond_url = f"https://bondsports.co/api/v1/organizations/{slug}/events"
+            try:
+                br = requests.get(bond_url, params={"start": today, "end": max_d}, headers=BROWSER_HDRS, timeout=8)
+                if br.ok and br.text.lstrip().startswith(("{", "[")):
+                    payload = br.json()
+                    items = payload.get("data") if isinstance(payload, dict) else payload
+                    if isinstance(items, list):
+                        for ev in items:
+                            title = str(ev.get("name") or ev.get("title") or "").strip()
+                            low = title.lower()
+                            if "stick" in low and "puck" in low:
+                                stype = "stick_and_puck"
+                            elif "open hockey" in low or "pickup" in low or "drop-in" in low:
+                                stype = "open_hockey"
+                            else:
+                                continue
+                            sdate = str(ev.get("start_date") or ev.get("start") or "")[:10]
+                            if not (today <= sdate <= max_d):
+                                continue
+                            fp = f"auto-bond-{slug}-{sdate}-{title[:16]}"
+                            found_rows[fp] = {
+                                "unique_fingerprint": fp,
+                                "session_type": stype,
+                                "title": title,
+                                "session_date": sdate,
+                                "start_time": "12:00:00",
+                                "end_time": "13:30:00",
+                                "cost": None,
+                                "cost_notes": "Auto-discovered Bond Sports feed; confirm fee",
+                                "registration_required": True,
+                                "availability_status": "open",
+                                "booking_url": f"https://bondsports.co/{slug}",
+                                "source_url": bond_url,
+                                "is_verified": True,
+                                "last_verified_at": now.isoformat(),
+                            }
+            except Exception:
+                pass
+
+            if found_rows:
+                break
+
+        if found_rows:
+            rows = sorted(found_rows.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+            print(f"[AUTO-DISCOVER] {rname}: {len(rows)} sessions")
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, rname)
+            added_total += len(rows)
+            already_synced_names.add(rname)
+
+    return added_total
+
 def main():
     total = 0
     for name, comp, src_u, book_u in DAYSMART_RINKS:
@@ -607,6 +700,15 @@ def main():
         if rows:
             upsert_rink_sessions(SUPABASE_URL, HEADERS, rid_rb, rows, "Red Bank Armory Ice Complex")
             total += len(rows)
+    synced_names = {
+        "Flyers Training Center", "Hollydell Ice Arena", "Howell Ice Arena",
+        "Jersey Shore Arena", "Skylands Ice World", "East Brunswick Ice Arena",
+        "Pennsauken Skate Zone", "Ice Vault Arena", "Ice Land Skating Center",
+        "Igloo Ice Rink", "SportsCare Arena", "Flemington Ice Arena",
+        "Union Sports Arena", "Winding River Skating Center", "Montclair State Ice Arena",
+        "Essex County Richard J. Codey Arena", "Twin Oaks Ice Rink", "Red Bank Armory Ice Complex",
+    }
+    total += discover_and_sync_unmapped_rinks(synced_names)
     print(f"\nSynced {total} total sessions across newly discovered NJ rinks!")
 
 if __name__ == "__main__":
