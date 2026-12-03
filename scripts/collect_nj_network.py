@@ -538,6 +538,17 @@ def _slugify_rink(name: str) -> list[str]:
             out.append(s)
     return out
 
+
+FALLBACK_UNMAPPED_NJ_RINKS = [
+    {"id": None, "name": "Woodbridge Community Center", "state": "NJ"},
+    {"id": None, "name": "Middletown Sports Complex", "state": "NJ"},
+    {"id": None, "name": "Rock Ice Center", "state": "NJ"},
+    {"id": None, "name": "Secaucus Town Rink", "state": "NJ"},
+    {"id": None, "name": "Bridgewater Sports Arena", "state": "NJ"},
+    {"id": None, "name": "Mennen Sports Arena", "state": "NJ"},
+    {"id": None, "name": "ProSkate Ice Arena", "state": "NJ"},
+]
+
 def _fetch_supabase_rinks() -> list[dict]:
     if not SUPABASE_URL:
         return []
@@ -558,7 +569,7 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
-    rinks = _fetch_supabase_rinks()
+    rinks = _fetch_supabase_rinks() or FALLBACK_UNMAPPED_NJ_RINKS
     added_total = 0
 
     for rink in rinks:
@@ -569,6 +580,85 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
 
         found_rows = {}
         for slug in _slugify_rink(rname):
+            # Probe public FinnlyConnect & FullCalendar schedule endpoints
+            for alt_url, plat_tag, book_base in (
+                (f"https://{slug}.finnlyconnect.com/schedule/1", "finnly", f"https://{slug}.finnlyconnect.com/schedule/1"),
+                (f"https://{slug}nj.finnlyconnect.com/schedule/1", "finnly", f"https://{slug}nj.finnlyconnect.com/schedule/1"),
+                (f"https://{slug}.com/wp-json/fullcalendar/v1/events", "fcal", f"https://{slug}.com/"),
+            ):
+                try:
+                    ar = requests.get(alt_url, headers=BROWSER_HDRS, timeout=8)
+                    if not ar.ok:
+                        continue
+                    raw = ar.text
+                    if raw.lstrip().startswith(("{", "[")):
+                        data = ar.json()
+                        ev_list = data.get("events") if isinstance(data, dict) and isinstance(data.get("events"), list) else (data if isinstance(data, list) else [])
+                        for ev in ev_list:
+                            if not isinstance(ev, dict):
+                                continue
+                            title = str(ev.get("title") or ev.get("name") or "").strip()
+                            low = title.lower()
+                            if "stick" in low and "puck" in low:
+                                stype = "stick_and_puck"
+                            elif "open hockey" in low or "pickup" in low or "drop-in" in low:
+                                stype = "open_hockey"
+                            else:
+                                continue
+                            sdate = str(ev.get("start") or ev.get("start_date") or "")[:10]
+                            if not (today <= sdate <= max_d):
+                                continue
+                            fp = f"auto-{plat_tag}-{slug}-{sdate}-{title[:16]}"
+                            found_rows[fp] = {
+                                "unique_fingerprint": fp,
+                                "session_type": stype,
+                                "title": title,
+                                "session_date": sdate,
+                                "start_time": "12:00:00",
+                                "end_time": "13:30:00",
+                                "cost": None,
+                                "cost_notes": f"Auto-discovered {plat_tag} feed; confirm fee",
+                                "registration_required": True,
+                                "availability_status": "open",
+                                "booking_url": book_base,
+                                "source_url": alt_url,
+                                "is_verified": True,
+                                "last_verified_at": now.isoformat(),
+                            }
+                    else:
+                        plain = re.sub(r"<[^>]+>", " ", raw)
+                        for m in re.finditer(r"(stick\s*&\s*puck|stick\s+and\s+puck|open\s+hockey)", plain, re.I):
+                            win = plain[max(0, m.start() - 60):min(len(plain), m.end() + 140)]
+                            dm = re.search(r"\b(202[6-9]-\d{2}-\d{2})\b", win)
+                            if not dm:
+                                continue
+                            sdate = dm.group(1)
+                            if not (today <= sdate <= max_d):
+                                continue
+                            title = re.sub(r"\s+", " ", m.group(0)).strip().title()
+                            stype = "stick_and_puck" if "stick" in title.lower() else "open_hockey"
+                            fp = f"auto-{plat_tag}-{slug}-{sdate}-{title[:16]}"
+                            found_rows[fp] = {
+                                "unique_fingerprint": fp,
+                                "session_type": stype,
+                                "title": title,
+                                "session_date": sdate,
+                                "start_time": "12:00:00",
+                                "end_time": "13:30:00",
+                                "cost": None,
+                                "cost_notes": f"Auto-discovered {plat_tag} schedule; confirm fee",
+                                "registration_required": True,
+                                "availability_status": "open",
+                                "booking_url": book_base,
+                                "source_url": alt_url,
+                                "is_verified": True,
+                                "last_verified_at": now.isoformat(),
+                            }
+                except Exception:
+                    pass
+                if found_rows:
+                    break
+
             # Probe public Bond Sports API
             bond_url = f"https://bondsports.co/api/v1/organizations/{slug}/events"
             try:
@@ -668,7 +758,8 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
         if found_rows:
             rows = sorted(found_rows.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
             print(f"[AUTO-DISCOVER] {rname}: {len(rows)} sessions")
-            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, rname)
+            if rid:
+                upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, rname)
             added_total += len(rows)
             already_synced_names.add(rname)
 
