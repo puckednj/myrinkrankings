@@ -28,18 +28,16 @@ DAYSMART_RINKS = [
 ]
 
 ICAL_RINKS = [
-    ("Atlantic City Skate Zone", "https://calendar.google.com/calendar/ical/atlanticcityicerink%40gmail.com/public/basic.ics", "https://www.acnj.gov/pages/skate-zone", "https://www.acnj.gov/pages/skate-zone"),
 ]
 
 BOND_API_RINKS = [
     ("Howell Ice Arena", 345, "https://bondsports.co/org/325/345/schedule", "https://bondsports.co/org/325/345/schedule"),
     ("Jersey Shore Arena", 335, "https://bondsports.co/org/325/335/schedule", "https://bondsports.co/org/325/335/schedule"),
     ("Pennsauken Skate Zone", 332, "https://www.pennsaukenskatezone.com/daily-weekly-schedule", "https://bondsports.co/organization/320/form/797"),
+    ("Ice Vault Arena", 378, "https://www.icevault.com/stick-puck.php", "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/4843"),
 ]
 
 OHC_RINKS = [
-    ("Atlantic City Skate Zone", "https://openhockeycalendar.com/hockey/nj/atlantic-city", "https://www.acnj.gov"),
-    ("East Brunswick Ice Arena", "https://openhockeycalendar.com/hockey/nj/east-brunswick", "https://icearena.eastbrunswick.org"),
     ("Flemington Ice Arena", "https://openhockeycalendar.com/hockey/nj/flemington", "https://www.flemingtonice.com"),
     ("Union Sports Arena", "https://openhockeycalendar.com/hockey/nj/union", "https://www.unionsportsarena.com"),
     ("Winding River Skating Center", "https://openhockeycalendar.com/hockey/nj/toms-river", "https://www.tomsrivertownship.com"),
