@@ -92,7 +92,7 @@ const SHOP_CHAINS = [
 const SHOP_TIER_POINTS = { 0: 0, 1: 1, 2: 3, 3: 6 };
 const SHOP_TIER_STATUS_TEXT = {
   0: 'No Pro Shop / No Sharpening',
-  1: 'Equipment Vending (Tape, Laces & Essentials)',
+  1: 'Hockey Gear Vending (Tape, Laces & Essentials)',
   2: 'Sharpening & Essentials (No Full Gear)',
   3: 'Full Pro Shop (Gear, Sticks & Sharpening)',
 };
@@ -384,7 +384,7 @@ function normalizeFoodTierLabel(rink) {
   if (/elevated|full\s+menu|counter.*full|ice\s+vault/i.test(low)) return 'Elevated Food Counter';
   if (/grab\s*&\s*go|barebones|candy|chips|coffee\s+stand/i.test(low)) return 'Grab & Go / Coffee Stand';
   if (/vending\s*(machines?)?\s*only|no\s+on-?site\s+food/i.test(low) && !/snack|concession/i.test(low)) {
-    return 'Vending Machines Only';
+    return 'Snack & Drink Vending Only';
   }
   if (/snack\s*bar|concession|standard\s+rink/i.test(low)) return 'Standard Rink Snack Bar';
   return raw;

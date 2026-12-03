@@ -83,6 +83,18 @@ def audit_row(row: dict) -> list[str]:
     nearby_notes = row.get("nearby_fallback_notes") or ""
     if "<" in nearby_notes or "<" in food_options:
         flags.append("raw '<' character found in nearby_fallback_notes or food_options")
+    pro_status_low = (row.get("pro_shop_status") or "").lower()
+    food_low = food_options.lower()
+    nearby_low = nearby_notes.lower()
+    gear_terms = ("tape", "laces", "wax", "gear", "hockey", "equipment")
+    snack_terms = ("snack", "drink", "beverage", "soda", "coffee", "food")
+
+    if row.get("pro_shop_tier") == 1 and not any(t in f"{pro_status_low} {nearby_low}" for t in gear_terms):
+        flags.append("tier 1 vending missing explicit hockey gear wording")
+
+    has_snack_context = any(t in f"{food_low} {nearby_low}" for t in snack_terms) or "vending machines only" in food_low
+    if "vending" in food_low and not has_snack_context:
+        flags.append("food_options mentions vending without snack/drink/food context")
 
     return flags
 
