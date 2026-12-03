@@ -336,6 +336,7 @@ def fetch_ohc(rink_name, ohc_url, book_url):
 
 FINNLY_RINKS = [
     ("Montclair State Ice Arena", "https://msu.finnlyconnect.com/schedule/260", "https://montclairstatearena.com/public-program/", "https://msu.finnlyconnect.com/schedule/260", 22.0),
+    ("Ice House of New Jersey", "https://icehousenj.finnlyconnect.com/schedule/1", "https://www.icehousenj.com/public-skating", "https://icehousenj.finnlyconnect.com/schedule/1", None),
 ]
 
 FULLCALENDAR_RINKS = [
