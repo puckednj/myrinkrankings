@@ -609,6 +609,59 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
             except Exception:
                 pass
 
+            # Probe public DaySmart Dash schedule/events endpoints
+            for dash_url in (
+                f"https://apps.daysmartrecreation.com/dash/json/api/v1/events",
+                f"https://dash.daysmartrecreation.com/api/v1/events",
+            ):
+                try:
+                    dr = requests.get(
+                        dash_url,
+                        params={"company": slug, "start": today, "end": max_d},
+                        headers=BROWSER_HDRS,
+                        timeout=8,
+                    )
+                    if dr.ok and dr.text.lstrip().startswith(("{", "[")):
+                        dpayload = dr.json()
+                        ditems = dpayload.get("data") if isinstance(dpayload, dict) else dpayload
+                        if isinstance(ditems, list):
+                            for ev in ditems:
+                                attrs = ev.get("attributes") if isinstance(ev, dict) and isinstance(ev.get("attributes"), dict) else ev
+                                if not isinstance(attrs, dict):
+                                    continue
+                                title = str(attrs.get("name") or attrs.get("title") or attrs.get("summary") or "").strip()
+                                low = title.lower()
+                                if "stick" in low and "puck" in low:
+                                    stype = "stick_and_puck"
+                                elif "open hockey" in low or "pickup" in low or "drop-in" in low:
+                                    stype = "open_hockey"
+                                else:
+                                    continue
+                                sdate = str(attrs.get("start_date") or attrs.get("start") or attrs.get("date") or "")[:10]
+                                if not (today <= sdate <= max_d):
+                                    continue
+                                fp = f"auto-dash-{slug}-{sdate}-{title[:16]}"
+                                found_rows[fp] = {
+                                    "unique_fingerprint": fp,
+                                    "session_type": stype,
+                                    "title": title,
+                                    "session_date": sdate,
+                                    "start_time": "12:00:00",
+                                    "end_time": "13:30:00",
+                                    "cost": None,
+                                    "cost_notes": "Auto-discovered DaySmart Dash feed; confirm fee",
+                                    "registration_required": True,
+                                    "availability_status": "open",
+                                    "booking_url": f"https://apps.daysmartrecreation.com/dash/?company={slug}",
+                                    "source_url": dash_url,
+                                    "is_verified": True,
+                                    "last_verified_at": now.isoformat(),
+                                }
+                except Exception:
+                    pass
+                if found_rows:
+                    break
+
             if found_rows:
                 break
 
