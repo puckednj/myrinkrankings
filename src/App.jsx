@@ -688,7 +688,7 @@ export default function App() {
             }
           }
         },
-        { enableHighAccuracy: false, timeout: 9000, maximumAge: 180000 }
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
       );
     },
     [showToast]
