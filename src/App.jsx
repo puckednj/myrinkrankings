@@ -4675,7 +4675,28 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                             <div className={rowClass}>
                               <span className={labelClass}>Nearby Food / Backup:</span>
                               <span className={valClass}>
-                                Confirmed food and coffee options less than 5 miles from rink.
+                                {(() => {
+                                  const raw = String(selectedRink.nearby_fallback_notes || '').trim();
+                                  if (!raw) return 'Check local area for nearby food and coffee.';
+                                  const withoutFirstTimer = raw
+                                    .replace(/(?:1st[-\s]?timer|first[-\s]?timer)\s*tip\s*:\s*[^.]*\.?/gi, '')
+                                    .replace(/\s{2,}/g, ' ')
+                                    .replace(/^[;,.\s]+|[;,.\s]+$/g, '');
+                                  if (!withoutFirstTimer) {
+                                    return 'Check local area for nearby food and coffee.';
+                                  }
+                                  const offSiteOnly = withoutFirstTimer
+                                    .split(';')
+                                    .map((part) => part.trim())
+                                    .filter(
+                                      (part) =>
+                                        part &&
+                                        !/^(on-?site|full pro shop|pro shop on-?site|basic counter only)\b/i.test(part)
+                                    )
+                                    .join('; ');
+                                  const chosen = (offSiteOnly || withoutFirstTimer).replace(/<\s*5/g, 'under 5');
+                                  return chosen.charAt(0).toUpperCase() + chosen.slice(1);
+                                })()}
                               </span>
                             </div>
                             {firstTimerLine && (
