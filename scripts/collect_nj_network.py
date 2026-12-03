@@ -17,12 +17,15 @@ HEADERS = {
 }
 
 BOND_RINKS = [
-    ("Howell Ice Arena", "https://bondsports.co/org/325/345/schedule", ""),
-    ("Jersey Shore Arena", "https://bondsports.co/org/325/335/schedule", ""),
     ("Ice Land Skating Center", "https://schedule.bondsports.co/schedule/ice-land-schedule", ""),
     ("Igloo Ice Rink", "https://www.skateigloo.com/hockey", ""),
-    ("Pennsauken Skate Zone", "https://schedule.bondsports.co/schedule/pennsauken-skate-zone", ""),
     ("SportsCare Arena", "https://schedule.bondsports.co/schedule/sportscare-arena", ""),
+]
+
+BOND_API_RINKS = [
+    ("Howell Ice Arena", 345, "https://bondsports.co/org/325/345/schedule", "https://bondsports.co/org/325/345/schedule"),
+    ("Jersey Shore Arena", 335, "https://bondsports.co/org/325/335/schedule", "https://bondsports.co/org/325/335/schedule"),
+    ("Pennsauken Skate Zone", 332, "https://www.pennsaukenskatezone.com/daily-weekly-schedule", "https://bondsports.co/organization/320/form/797"),
 ]
 
 OHC_RINKS = [
@@ -50,6 +53,64 @@ def walk_bond(node, out):
     elif isinstance(node, list):
         for x in node:
             walk_bond(x, out)
+
+def fetch_bond_api(rink_name, facility_id, source_url, book_url):
+    from datetime import timezone
+    now = datetime.now(timezone.utc)
+    today = now.date()
+    end = today + timedelta(days=30)
+    url = f"https://api.bondsports.co/v4/facilities/{facility_id}/programs-schedule?startDate={today}&endDate={end}"
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+        raw_events = r.json().get("data", []) if r.ok else []
+    except Exception:
+        return []
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    events = {}
+    for ev in raw_events:
+        raw_title = " - ".join(
+            x for x in [ev.get("programName"), ev.get("sessionName"), ev.get("eventName")] if x
+        )
+        stype = classify_session_type(raw_title) if "classify_session_type" in globals() else (
+            "stick_and_puck" if any(k in raw_title.lower() for k in ("stick", "puck")) else (
+                "open_hockey" if any(k in raw_title.lower() for k in ("open hockey", "pickup", "shinny")) else None
+            )
+        )
+        if not stype:
+            continue
+        sdate = str(ev.get("eventStartDate", "")).replace("/", "-")
+        st = str(ev.get("eventStartTime", ""))
+        etime = str(ev.get("eventEndTime", ""))
+        if not (sdate and st and etime):
+            continue
+        clean_t = ev.get("sessionName") or ev.get("eventName") or raw_title
+        title = sanitize_title(clean_t) if "sanitize_title" in globals() else clean_t.strip()
+        slug_e = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:32]
+        fp = f"bondapi-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
+        spaces = [s.get("name") for s in (ev.get("spaces") or []) if isinstance(s, dict) and s.get("name")]
+        note_parts = []
+        if spaces:
+            note_parts.append(", ".join(spaces))
+        if ev.get("maxParticipants"):
+            note_parts.append(f"Cap {ev['maxParticipants']}")
+        events[fp] = {
+            "unique_fingerprint": fp,
+            "session_type": stype,
+            "title": title,
+            "session_date": sdate,
+            "start_time": st,
+            "end_time": etime,
+            "cost": None,
+            "cost_notes": " | ".join(note_parts) if note_parts else "Confirm rate at rink",
+            "registration_required": True,
+            "availability_status": "open" if ev.get("status") == "available" else "check_rink",
+            "booking_url": book_url,
+            "source_url": source_url,
+            "is_verified": True,
+            "last_verified_at": now.isoformat(),
+        }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
 
 def fetch_bond(rink_name, page_url, fac_filter=""):
     page = requests.get(page_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
@@ -147,6 +208,15 @@ def fetch_ohc(rink_name, ohc_url, book_url):
 
 def main():
     total = 0
+    for name, fid, src_u, book_u in BOND_API_RINKS:
+        rid = get_rink_id(name)
+        if not rid:
+            continue
+        rows = fetch_bond_api(name, fid, src_u, book_u)
+        print(f"[BOND-API] {name}: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
     for name, url, fac in BOND_RINKS:
         rid = get_rink_id(name)
         if not rid:
