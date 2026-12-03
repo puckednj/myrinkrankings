@@ -417,6 +417,117 @@ def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None
         }
     return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
 
+MONTH_MAP = {
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6,
+    "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+}
+
+BROWSER_HDRS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+def fetch_twinoaks():
+    now = datetime.utcnow()
+    today = now.strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    events = {}
+
+    # 1. Recurring Adult Open Hockey (Thursdays 12-2pm)
+    oh_url = "https://twinoaksicerink.com/adulthockey_openhockey.html"
+    r_oh = requests.get(oh_url, headers=BROWSER_HDRS, timeout=15)
+    if r_oh.ok:
+        active_oh = re.sub(r"<!--.*?-->", " ", r_oh.text, flags=re.S)
+        clean_oh = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", active_oh)).strip()
+        if "thursdays from 12-2pm" in clean_oh.lower():
+            for d_off in range(31):
+                dt = now + timedelta(days=d_off)
+                if dt.weekday() == 3:  # Thursday
+                    sdate = dt.strftime("%Y-%m-%d")
+                    fp = f"twinoaks-adult-oh-{sdate}-12:00"
+                    events[fp] = {
+                        "unique_fingerprint": fp, "session_type": "open_hockey",
+                        "title": "Adult Open Hockey", "session_date": sdate,
+                        "start_time": "12:00:00", "end_time": "14:00:00", "cost": 15.0,
+                        "cost_notes": "$15 / player (max 4 goalies free, no pre-registration)",
+                        "registration_required": False, "availability_status": "open",
+                        "booking_url": oh_url, "source_url": oh_url,
+                        "is_verified": True, "last_verified_at": now.isoformat(),
+                    }
+
+    # 2. Dated Stick & Puck / Youth Open Hockey sessions
+    for page_u, stype, label, default_cost in [
+        ("https://twinoaksicerink.com/youth_stickandpuck.html", "stick_and_puck", "Stick and Puck", 25.0),
+        ("https://twinoaksicerink.com/youth_openhockey.html", "open_hockey", "Youth Open Hockey", 25.0),
+    ]:
+        rp = requests.get(page_u, headers=BROWSER_HDRS, timeout=15)
+        if not rp.ok:
+            continue
+        active_p = re.sub(r"<!--.*?-->", " ", rp.text, flags=re.S)
+        clean_p = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", active_p)).strip()
+        for m in re.finditer(r"\b(Jan|Feb|Mar|Apr|April|May|Jun|June|Jul|July|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\s+(\d{1,2}:\d{2})\s*(am|pm)\s*-\s*(\d{1,2}:\d{2})\s*(am|pm)", clean_p, re.I):
+            mon = MONTH_MAP[m.group(1).lower()]
+            day = int(m.group(2))
+            yr = now.year if mon >= now.month else now.year + 1
+            sdate = f"{yr:04d}-{mon:02d}-{day:02d}"
+            if sdate < today or sdate > max_d:
+                continue
+            def _to24(tstr, ap):
+                hh, mm = map(int, tstr.split(":"))
+                if ap.lower() == "pm" and hh != 12:
+                    hh += 12
+                elif ap.lower() == "am" and hh == 12:
+                    hh = 0
+                return f"{hh:02d}:{mm:02d}:00"
+            st, et = _to24(m.group(3), m.group(4)), _to24(m.group(5), m.group(6))
+            fp = f"twinoaks-{stype}-{sdate}-{st[:5]}"
+            events[fp] = {
+                "unique_fingerprint": fp, "session_type": stype, "title": label,
+                "session_date": sdate, "start_time": st, "end_time": et, "cost": default_cost,
+                "cost_notes": f"${default_cost:.0f} / session", "registration_required": True,
+                "availability_status": "open", "booking_url": page_u, "source_url": page_u,
+                "is_verified": True, "last_verified_at": now.isoformat(),
+            }
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+
+def fetch_redbank():
+    now = datetime.utcnow()
+    rba_url = "https://redbankarmory.com/open-hockey/"
+    r = requests.get(rba_url, headers=BROWSER_HDRS, timeout=15)
+    if not r.ok:
+        return []
+    clean = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", r.text, flags=re.S | re.I))).strip()
+    if "wednesday" not in clean.lower() or "12:00pm" not in clean.lower():
+        return []
+    blackouts = set()
+    m_bo = re.search(r"No open hockey on the following dates:(.*?)(?:learn and grow|FOR GENERAL INQUIRIES|$)", clean, re.I)
+    if m_bo:
+        for bm in re.finditer(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})\b", m_bo.group(1), re.I):
+            bmon = MONTH_MAP[bm.group(1).lower()]
+            bday = int(bm.group(2))
+            byr = now.year if bmon >= now.month else now.year + 1
+            blackouts.add(f"{byr:04d}-{bmon:02d}-{bday:02d}")
+    events = []
+    for d_off in range(31):
+        dt = now + timedelta(days=d_off)
+        if dt.weekday() == 2:  # Wednesday
+            sdate = dt.strftime("%Y-%m-%d")
+            if sdate in blackouts:
+                continue
+            fp = f"redbank-open-hockey-{sdate}-12:00"
+            events.append({
+                "unique_fingerprint": fp, "session_type": "open_hockey",
+                "title": "Adult Open Hockey (Rink 1)", "session_date": sdate,
+                "start_time": "12:00:00", "end_time": "13:30:00", "cost": None,
+                "cost_notes": "Confirm drop-in fee at rink", "registration_required": False,
+                "availability_status": "open", "booking_url": rba_url, "source_url": rba_url,
+                "is_verified": True, "last_verified_at": now.isoformat(),
+            })
+    return events
+
 def main():
     total = 0
     for name, comp, src_u, book_u in DAYSMART_RINKS:
@@ -481,6 +592,20 @@ def main():
         print(f"[FCAL] {name}: {len(rows)} sessions")
         if rows:
             upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, name)
+            total += len(rows)
+    rid_to = get_rink_id("Twin Oaks Ice Rink")
+    if rid_to:
+        rows = fetch_twinoaks()
+        print(f"[HTML] Twin Oaks Ice Rink: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid_to, rows, "Twin Oaks Ice Rink")
+            total += len(rows)
+    rid_rb = get_rink_id("Red Bank Armory Ice Complex")
+    if rid_rb:
+        rows = fetch_redbank()
+        print(f"[HTML] Red Bank Armory Ice Complex: {len(rows)} sessions")
+        if rows:
+            upsert_rink_sessions(SUPABASE_URL, HEADERS, rid_rb, rows, "Red Bank Armory Ice Complex")
             total += len(rows)
     print(f"\nSynced {total} total sessions across newly discovered NJ rinks!")
 
