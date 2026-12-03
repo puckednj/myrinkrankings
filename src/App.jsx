@@ -37,7 +37,13 @@ import {
   LocateFixed,
   Store,
   Phone,
-  Globe
+  Globe,
+  Trophy,
+  Utensils,
+  Dumbbell,
+  Wrench,
+  Ticket,
+  GraduationCap
 } from 'lucide-react';
 
 // ============================================================================
@@ -86,9 +92,9 @@ const SHOP_CHAINS = [
 const SHOP_TIER_POINTS = { 0: 0, 1: 1, 2: 3, 3: 6 };
 const SHOP_TIER_STATUS_TEXT = {
   0: 'No Pro Shop / No Sharpening',
-  1: 'No Pro Shop (24/7 Vending Only)',
-  2: 'Sharpening & Essentials Only (Tape, Laces — No Full Gear)',
-  3: 'Full Pro Shop & Skate Sharpening',
+  1: 'Equipment Vending (Tape, Laces & Essentials)',
+  2: 'Sharpening & Essentials (No Full Gear)',
+  3: 'Full Pro Shop (Gear, Sticks & Sharpening)',
 };
 
 // ============================================================================
@@ -314,16 +320,16 @@ function getHockeyServiceTier(rink) {
     return Number(rink.pro_shop_tier);
   }
   const status = (rink?.pro_shop_status || '').toLowerCase();
+  if (status.includes('full pro shop') || (status.includes('gear') && status.includes('sharpening') && !status.includes('no full gear'))) {
+    return 3;
+  }
   if (
     status.includes('sharpening & essentials') ||
-    (status.includes('sharpening') && !status.includes('no sharpening') && status.includes('no pro shop'))
+    (status.includes('sharpening') && !status.includes('no sharpening'))
   ) {
     return 2;
   }
-  if (status !== '' && !status.includes('no pro shop') && !status.includes('vending only')) {
-    return 3;
-  }
-  if (rink?.has_hockey_vending || status.includes('vending')) {
+  if (rink?.has_hockey_vending || status.includes('vending') || status.includes('essentials only')) {
     return 1;
   }
   return 0;
@@ -351,32 +357,23 @@ function getBlendedConditionRating(rink) {
 
 // Format regulation + mini/studio rink counts and total ice sheets in the building
 function formatMainCardSheets(rink) {
-  const notes = (rink.sheet_temp_notes || '').toLowerCase();
-  let miniCount = 0;
+  const totalSheets = Math.max(1, Number(rink?.sheets) || 1);
+  const notes = (rink?.sheet_temp_notes || '').toLowerCase();
+  const hasMiniSignal =
+    Boolean(rink?.has_mini_rink) ||
+    /\b(mini|studio|pond|gaudreau)\b/.test(notes);
 
-  const miniMatch = notes.match(/(?:\+|incl\.?)\s*(\d+)\s*(?:studio\/|mini\/)*(?:mini|studio)/);
-  if (miniMatch) {
-    miniCount = Number(miniMatch[1]);
-  } else if (rink?.has_mini_rink || notes.includes('gaudreau') || notes.includes('mini') || notes.includes('studio')) {
-    miniCount = 1;
-  }
-
-  if (miniCount > 0) {
-    const explicitRegMatch = notes.match(/(\d+)\s*regulation/);
-    const rawSheets = Number(rink.sheets) || 1;
-    const regCount = explicitRegMatch
-      ? Number(explicitRegMatch[1])
-      : notes.includes('ice sheets (') && rawSheets > miniCount
-        ? rawSheets - miniCount
-        : rawSheets;
-    const total = regCount + miniCount;
+  if (hasMiniSignal && totalSheets > 1) {
+    const miniMatch = notes.match(/(?:\+|incl\.?|and)?\s*(\d+)\s*(?:studio\/|mini\/)*(?:mini|studio|pond)/);
+    const parsedMini = miniMatch ? Number(miniMatch[1]) : 1;
+    const miniCount = Math.min(totalSheets - 1, Math.max(1, parsedMini));
+    const regCount = Math.max(1, totalSheets - miniCount);
     const regLabel = `${regCount} ${regCount === 1 ? 'Sheet' : 'Sheets'}`;
     const miniLabel = `${miniCount} ${miniCount === 1 ? 'Mini Rink' : 'Mini Rinks'}`;
-    return `${regLabel} + ${miniLabel} (${total} Total)`;
+    return `${regLabel} + ${miniLabel} (${totalSheets} Total)`;
   }
 
-  const total = Number(rink.sheets) || 1;
-  return `${total} ${total === 1 ? 'Sheet' : 'Sheets'}`;
+  return `${totalSheets} ${totalSheets === 1 ? 'Sheet' : 'Sheets'}`;
 }
 
 function normalizeFoodTierLabel(rink) {
@@ -1100,18 +1097,46 @@ export default function App() {
       .filter((r) => {
         if (countryFilter !== 'ALL' && (r.country || 'US') !== countryFilter) return false;
         if (stateFilter !== 'ALL' && r.state !== stateFilter) return false;
-        if (facilityTypeFilter !== 'ALL' && (r.facility_type || 'Commercial') !== facilityTypeFilter) return false;
+        if (facilityTypeFilter !== 'ALL') {
+          const ft = String(r.facility_type || 'Commercial').trim();
+          if (facilityTypeFilter === 'Outdoor') {
+            const notesBlob = [
+              r.facility_type,
+              r.inside_temp_rating,
+              r.sheet_temp_notes,
+              r.viewing_comfort,
+              r.parking_bag_drop,
+              r.nearby_fallback_notes,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+            const explicitIndoor = /\b(fully\s+)?indoor\b|\benclosed\b|\bheated\s+indoor\b/.test(notesBlob) && !/outdoor/.test(notesBlob);
+            const isOutdoor =
+              /^outdoor$/i.test(ft) ||
+              /\boutdoor\b|\bopen[ -]air\b|\bno roof\b|\bopen wall|\bmissing wall|\bwall missing\b|\bexposed to wind\b/.test(notesBlob);
+            if (explicitIndoor || !isOutdoor) return false;
+          } else if (ft !== facilityTypeFilter) {
+            return false;
+          }
+        }
         if (quickFilter === 'WATCHED' && !watchedIds.includes(r.id)) return false;
         if (quickFilter === 'SHOP' && getHockeyServiceTier(r) < 2) return false;
-        if (quickFilter === 'COLD' && r.cold_penalty === 0) return false;
+        if (quickFilter === 'COLD') {
+          const tempBlob = `${r.inside_temp_rating || ''} ${r.sheet_temp_notes || ''}`.toLowerCase();
+          const hasColdSignal =
+            Number(r.cold_penalty || 0) < 0 ||
+            /\bcold\b|\bicebox\b|\bfreezing\b|\bfrigid\b|\bexposed to wind\b/.test(tempBlob);
+          if (!hasColdSignal) return false;
+        }
         if (quickFilter === 'BAR' && !r.has_bar_restaurant) return false;
         if (quickFilter === 'OFF_ICE' && !hasDedicatedOffIce(r)) return false;
         if (quickFilter === 'VERIFIED' && !Boolean(r.amenity_hours?.updated_at)) return false;
-        if (quickFilter === 'LIVEBARN' && r.streaming_provider !== 'LiveBarn') return false;
-        if (quickFilter === 'BLACKBEAR' && r.streaming_provider !== 'Black Bear TV') return false;
-        if (quickFilter === 'FLOHOCKEY' && r.streaming_provider !== 'FloHockey') return false;
+        if (quickFilter === 'LIVEBARN' && !/livebarn/i.test(String(r.streaming_provider || ''))) return false;
+        if (quickFilter === 'BLACKBEAR' && !/black\s*bear/i.test(String(r.streaming_provider || ''))) return false;
+        if (quickFilter === 'FLOHOCKEY' && !/flohockey/i.test(String(r.streaming_provider || ''))) return false;
         if (quickFilter === 'MULTISHEET' && (Number(r.sheets) || 1) < 2) return false;
-                if (quickFilter === 'SHOWCASE' && !isNePackRink(r) && !isDevLeagueRink(r)) return false;
+        if (quickFilter === 'SHOWCASE' && !isNePackRink(r) && !isDevLeagueRink(r)) return false;
         if (quickFilter === 'STICK_PUCK' && !(sessionsByRinkId.get(String(r.id))?.length > 0)) return false;
         if (searchQuery.trim() !== '') {
           const q = searchQuery.toLowerCase();
@@ -1601,8 +1626,8 @@ export default function App() {
           city: pendingItem.city,
           state: pendingItem.state || 'NJ',
           country: detectedCountry,
-          sheets: sheetsCount,
-          has_mini_rink: false,
+          sheets: Math.min(12, Math.max(1, sheetsCount)),
+          has_mini_rink: /\b(mini|studio|pond|gaudreau)\b/i.test(pendingItem.submitted_notes || ''),
           corner_padded_mats: false,
           corner_mats_confirmations: 0,
           condition_tier: 3,
@@ -1736,13 +1761,19 @@ export default function App() {
       const tierPtDelta = (SHOP_TIER_POINTS[newTier] ?? 0) - (SHOP_TIER_POINTS[oldTier] ?? 0);
       const nowIso = new Date().toISOString();
 
+      const normalizedSheets = Math.min(12, Math.max(1, Number(adminSheetsCount) || 1));
+      const trimmedNotes = adminSheetNotesText.trim();
       const updatePayload = {
-        sheets: Math.max(1, Number(adminSheetsCount) || 1),
-        sheet_temp_notes: adminSheetNotesText.trim(),
+        sheets: normalizedSheets,
+        sheet_temp_notes: trimmedNotes,
         parking_lot_size: adminParkingSize,
         pro_shop_verified_at: nowIso,
         updated_at: nowIso,
       };
+
+      if (/\b(mini|studio|pond|gaudreau)\b/i.test(trimmedNotes) && normalizedSheets > 1) {
+        updatePayload.has_mini_rink = true;
+      }
 
       if (targetRink && oldTier !== newTier) {
         updatePayload.pro_shop_tier = newTier;
@@ -1960,7 +1991,7 @@ export default function App() {
           city: newRink.city.trim(),
           state: newRink.state,
           country: detectedCountry,
-          sheets: Number(newRink.sheets) || 1,
+          sheets: Math.min(12, Math.max(1, Number(newRink.sheets) || 1)),
           parking_lot_size: newRink.parkingSize || 'Standard Lot',
           submitted_notes: newRink.notes.trim(),
           latitude: geocoded?.lat ?? null,
@@ -2753,12 +2784,12 @@ export default function App() {
                 >
                   {[
                     { id: "ALL", label: "All Venues" },
-                    { id: "Commercial", label: "🏟️ Commercial" },
-                    { id: "Municipal", label: "🏛️ Municipal" },
-                    { id: "Prep School", label: "🎓 Prep / Academy" },
-                    { id: "College", label: "🏫 College" },
-                    { id: "Private Club", label: "🛡️ Private Club" },
-                    { id: "Outdoor", label: "❄️ Outdoor / Open" },
+                    { id: "Commercial", label: "Commercial" },
+                    { id: "Municipal", label: "Municipal" },
+                    { id: "Prep School", label: "Prep / Academy" },
+                    { id: "College", label: "College" },
+                    { id: "Private Club", label: "Private Club" },
+                    { id: "Outdoor", label: "Outdoor / Open" },
                   ].map((ft) => (
                     <button
                       key={ft.id}
@@ -2793,10 +2824,10 @@ export default function App() {
               className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
             >
               {[
-                { id: "ALL", label: "All Rinks" },
-                { id: "STICK_PUCK", label: `🏒 Stick & Puck (${sessionsByRinkId.size})` },
-                { id: "WATCHED", label: `⭐ Watched (${watchedIds.length})` },
-                { id: "SHOWCASE", label: "🏆 Showcase" },
+                { id: "ALL", label: "All Rinks", Icon: null },
+                { id: "STICK_PUCK", label: `Stick & Puck (${sessionsByRinkId.size})`, Icon: Snowflake },
+                { id: "WATCHED", label: `Watched (${watchedIds.length})`, Icon: Star },
+                { id: "SHOWCASE", label: "Showcase", Icon: Trophy },
               ].map((chip) => (
                 <button
                   key={chip.id}
@@ -2811,7 +2842,10 @@ export default function App() {
                       : "bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]"
                   }`}
                 >
-                  {chip.label}
+                  <span className="inline-flex items-center gap-1.5">
+                    {chip.Icon && <chip.Icon className="w-3.5 h-3.5 shrink-0" />}
+                    <span>{chip.label}</span>
+                  </span>
                 </button>
               ))}
 
@@ -2839,14 +2873,17 @@ export default function App() {
                     : "bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]"
                 }`}
               >
-                <span>
-                  {quickFilter === "LIVEBARN"
-                    ? "📺 LiveBarn"
-                    : quickFilter === "BLACKBEAR"
-                    ? "🐻 Black Bear TV"
-                    : quickFilter === "FLOHOCKEY"
-                    ? "🎥 FloHockey"
-                    : "📺 Streaming"}
+                <span className="inline-flex items-center gap-1.5">
+                  <Tv className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {quickFilter === "LIVEBARN"
+                      ? "LiveBarn"
+                      : quickFilter === "BLACKBEAR"
+                      ? "Black Bear TV"
+                      : quickFilter === "FLOHOCKEY"
+                      ? "FloHockey"
+                      : "Streaming"}
+                  </span>
                 </span>
                 <span className="text-[10px] opacity-70">▾</span>
               </button>
@@ -2875,18 +2912,33 @@ export default function App() {
                     : "bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]"
                 }`}
               >
-                <span>
-                  {quickFilter === "SHOP"
-                    ? "🏒 Pro Shop"
-                    : quickFilter === "MULTISHEET"
-                    ? "🧊 Multi-Sheet"
-                    : quickFilter === "BAR"
-                    ? "🍔 Bar/Cafe"
-                    : quickFilter === "OFF_ICE"
-                    ? "🏋️ Off-Ice"
-                    : quickFilter === "COLD"
-                    ? "🥶 Cold Alert"
-                    : "🧊 Amenities"}
+                <span className="inline-flex items-center gap-1.5">
+                  {quickFilter === "SHOP" ? (
+                    <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                  ) : quickFilter === "MULTISHEET" ? (
+                    <Layers className="w-3.5 h-3.5 shrink-0" />
+                  ) : quickFilter === "BAR" ? (
+                    <Utensils className="w-3.5 h-3.5 shrink-0" />
+                  ) : quickFilter === "OFF_ICE" ? (
+                    <Dumbbell className="w-3.5 h-3.5 shrink-0" />
+                  ) : quickFilter === "COLD" ? (
+                    <ThermometerSnowflake className="w-3.5 h-3.5 shrink-0" />
+                  ) : (
+                    <Layers className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  <span>
+                    {quickFilter === "SHOP"
+                      ? "Pro Shop"
+                      : quickFilter === "MULTISHEET"
+                      ? "Multi-Sheet"
+                      : quickFilter === "BAR"
+                      ? "Bar/Cafe"
+                      : quickFilter === "OFF_ICE"
+                      ? "Off-Ice"
+                      : quickFilter === "COLD"
+                      ? "Cold Alert"
+                      : "Amenities"}
+                  </span>
                 </span>
                 <span className="text-[10px] opacity-70">▾</span>
               </button>
@@ -2903,9 +2955,9 @@ export default function App() {
               >
                 {[
                   { id: "ALL", label: "Any Streaming" },
-                  { id: "LIVEBARN", label: "📺 LiveBarn" },
-                  { id: "BLACKBEAR", label: "🐻 Black Bear TV" },
-                  { id: "FLOHOCKEY", label: "🎥 FloHockey" },
+                  { id: "LIVEBARN", label: "LiveBarn" },
+                  { id: "BLACKBEAR", label: "Black Bear TV" },
+                  { id: "FLOHOCKEY", label: "FloHockey" },
                 ].map((st) => (
                   <button
                     key={st.id}
@@ -2941,11 +2993,11 @@ export default function App() {
               >
                 {[
                   { id: "ALL", label: "All Amenities" },
-                  { id: "SHOP", label: "🏒 Pro Shop" },
-                  { id: "MULTISHEET", label: "🧊 Multi-Sheet" },
-                  { id: "BAR", label: "🍔 Bar/Cafe" },
-                  { id: "OFF_ICE", label: "🏋️ Off-Ice" },
-                  { id: "COLD", label: "🥶 Cold Alert" },
+                  { id: "SHOP", label: "Pro Shop" },
+                  { id: "MULTISHEET", label: "Multi-Sheet" },
+                  { id: "BAR", label: "Bar/Cafe" },
+                  { id: "OFF_ICE", label: "Off-Ice" },
+                  { id: "COLD", label: "Cold Alert" },
                 ].map((am) => (
                   <button
                     key={am.id}
@@ -3217,15 +3269,20 @@ export default function App() {
                         sp === 'Black Bear TV' ? '🐻' : sp === 'FloHockey' ? '🎥' : '📺';
                       const hasStream = sp && sp !== 'None' && sp !== 'Unverified';
 
+                      const shopStatusText = String(rink.pro_shop_status || '').toLowerCase();
+                      const isEssentialsOnly =
+                        /essentials\s*only|front\s*desk/i.test(shopStatusText) && !rink.has_hockey_vending;
                       const shopLabel =
                         serviceTier === 3
                           ? shopVerified
-                            ? '🏒 Full Pro Shop'
-                            : '🏒 Pro Shop'
+                            ? 'Full Pro Shop'
+                            : 'Pro Shop'
                           : serviceTier === 2
-                          ? '🔧 Sharpening'
+                          ? 'Sharpening & Essentials'
                           : serviceTier === 1
-                          ? '🪙 Gear Vending'
+                          ? isEssentialsOnly
+                            ? 'Essentials Only'
+                            : 'Equipment Vending'
                           : 'No Pro Shop';
 
                       const isCold = Number(rink.cold_penalty || 0) < 0;
@@ -3233,21 +3290,24 @@ export default function App() {
                         .replace(/^[\s🥶❄️🧊]+/, '')
                         .replace(/\s*\([+-]?\d+\s*pts?\)/gi, '')
                         .trim();
+                      const baseTemp = rawTemp.split(/\s*[—–-]\s*|\s+exposed\s+to\s+wind/i)[0].trim();
                       const shortTemp = /warm/i.test(rawTemp)
                         ? 'Warm Viewing'
                         : /moderate|comfortable|mall climate/i.test(rawTemp)
                         ? 'Comfortable'
                         : /freezing|icebox/i.test(rawTemp)
                         ? 'Icebox Cold'
+                        : /cold|frigid|brisk|arctic|proper\s*barn/i.test(rawTemp)
+                        ? 'Cold'
                         : /standard/i.test(rawTemp)
                         ? 'Standard Temp'
-                        : rawTemp || 'Comfortable';
-                      const showColdIcon = isCold || /proper\s*barn/i.test(shortTemp);
+                        : (baseTemp || 'Comfortable').slice(0, 22);
+                      const showColdMood = isCold || /proper\s*barn/i.test(shortTemp);
 
                       const amenityLabel = rink.has_bar_restaurant
-                        ? '🍔 Bar / Cafe'
+                        ? 'Bar / Cafe'
                         : hasDedicatedOffIce(rink)
-                        ? '🏋️ Off-Ice'
+                        ? 'Off-Ice'
                         : null;
 
                       const dot = (
@@ -3256,16 +3316,24 @@ export default function App() {
 
                       return (
                         <>
-                          <span className={`shrink-0 ${!hasStream ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}`}>
-                            {hasStream ? `${streamIcon} ${sp}` : '📺 No Stream'}
+                          <span className={`inline-flex items-center gap-1 shrink-0 ${!hasStream ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}`}>
+                            <Tv className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                            <span>{hasStream ? sp : 'No Stream'}</span>
                           </span>
                           {dot}
-                          <span className={`shrink-0 ${serviceTier < 2 ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}`}>
-                            {shopLabel}
+                          <span className={`inline-flex items-center gap-1 shrink-0 ${serviceTier < 2 ? (isLight ? 'text-slate-400' : 'text-zinc-500') : ''}`}>
+                            {serviceTier >= 3 ? (
+                              <ShoppingBag className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                            ) : serviceTier === 2 ? (
+                              <Wrench className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                            ) : serviceTier === 1 ? (
+                              <Ticket className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                            ) : null}
+                            <span>{shopLabel}</span>
                           </span>
                           {dot}
                           <span
-                            className={`shrink-0 ${
+                            className={`inline-flex items-center gap-1 shrink-0 ${
                               isCold
                                 ? isLight
                                   ? 'text-sky-700 font-semibold'
@@ -3273,12 +3341,20 @@ export default function App() {
                                 : ''
                             }`}
                           >
-                            {showColdIcon ? `🥶 ${shortTemp}` : shortTemp}
+                            {showColdMood && <span aria-hidden="true">🥶</span>}
+                            <span>{shortTemp}</span>
                           </span>
                           {amenityLabel && (
                             <>
                               {dot}
-                              <span className="shrink-0">{amenityLabel}</span>
+                              <span className="inline-flex items-center gap-1 shrink-0">
+                                {rink.has_bar_restaurant ? (
+                                  <Utensils className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                                ) : (
+                                  <Dumbbell className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                                )}
+                                <span>{amenityLabel}</span>
+                              </span>
                             </>
                           )}
                         </>
@@ -5532,8 +5608,8 @@ export default function App() {
                           }`}
                         >
                           <option value={3}>Tier 3 — Full Pro Shop (Gear, Sticks, Skates + Sharpening)</option>
-                          <option value={2}>Tier 2 — Skeleton Shop (Sharpening, Tape & Laces Only)</option>
-                          <option value={1}>Tier 1 — 24/7 Gear Vending Machine Only</option>
+                          <option value={2}>Tier 2 — Sharpening &amp; Essentials (No Full Gear)</option>
+                          <option value={1}>Tier 1 — Equipment Vending / Essentials Only</option>
                           <option value={0}>Tier 0 — No Pro Shop / No Sharpening</option>
                         </select>
                       </div>

@@ -1,0 +1,97 @@
+import os
+import re
+import requests
+from dotenv import load_dotenv
+
+load_dotenv(".env")
+
+url = os.environ["SUPABASE_URL"].rstrip("/")
+key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ["SUPABASE_ANON_KEY"]
+headers = {
+    "apikey": key,
+    "Authorization": f"Bearer {key}",
+}
+
+SELECT_FIELDS = (
+    "id,name,city,state,country,latitude,longitude,"
+    "sheets,has_mini_rink,sheet_temp_notes,inside_temp_rating,cold_penalty,"
+    "food_options,has_bar_restaurant,pro_shop_tier,pro_shop_status,has_hockey_vending"
+)
+
+
+def audit_row(row: dict) -> list[str]:
+    flags = []
+    name = (row.get("name") or "").strip()
+    city = (row.get("city") or "").strip()
+    state = (row.get("state") or "").strip()
+
+    if not name or not city or not state:
+        flags.append("missing name, city, or state")
+
+    lat = row.get("latitude")
+    lon = row.get("longitude")
+    if lat is not None and lon is not None:
+        if not (-90 <= float(lat) <= 90) or not (-180 <= float(lon) <= 180):
+            flags.append(f"out-of-range coordinates ({lat}, {lon})")
+
+    sheets = row.get("sheets")
+    mini = bool(row.get("has_mini_rink"))
+    notes = row.get("sheet_temp_notes") or ""
+    low_notes = notes.lower()
+
+    if not isinstance(sheets, int) or sheets < 1 or sheets > 12:
+        flags.append(f"unexpected sheets count: {sheets}")
+
+    mentions_mini = bool(re.search(r"\b(mini|studio|pond|gaudreau)\b", low_notes))
+    if mentions_mini and not mini:
+        flags.append("notes mention mini/studio/pond but has_mini_rink is False")
+
+    if not mentions_mini:
+        for match in re.finditer(r"\b(\d+)\s+(?:nhl|regulation|full|ice)?\s*sheets?\b", low_notes):
+            count = int(match.group(1))
+            context_window = low_notes[max(0, match.start() - 25): min(len(low_notes), match.end() + 35)]
+            if any(w in context_window for w in ("down", "maintenance", "closed", "reopening", "out of service")):
+                continue
+            if isinstance(sheets, int) and count != sheets:
+                flags.append(f"notes say '{count} sheet(s)' vs sheets={sheets}")
+
+    temp_rating = (row.get("inside_temp_rating") or "").lower()
+    cold_penalty = row.get("cold_penalty")
+    if "icebox" in low_notes and "icebox" not in temp_rating:
+        flags.append("notes mention icebox but inside_temp_rating does not reflect icebox")
+    if cold_penalty is not None and isinstance(cold_penalty, (int, float)) and cold_penalty > 0:
+        flags.append(f"unexpected positive cold_penalty: {cold_penalty}")
+
+    food_options = (row.get("food_options") or "").strip()
+    has_bar_rest = bool(row.get("has_bar_restaurant"))
+    if has_bar_rest and not food_options:
+        flags.append("has_bar_restaurant is True but food_options is empty")
+    if re.search(r"\b(restaurant|bar|pub|grill)\b", low_notes) and not has_bar_rest:
+        flags.append("notes mention restaurant/bar/pub/grill but has_bar_restaurant is False")
+
+    return flags
+
+
+def main():
+    resp = requests.get(
+        f"{url}/rest/v1/rinks?select={SELECT_FIELDS}&order=id.asc",
+        headers=headers,
+        timeout=20,
+    )
+    resp.raise_for_status()
+    rows = resp.json()
+
+    flagged_rows = 0
+    total_flags = 0
+    for row in rows:
+        row_flags = audit_row(row)
+        if row_flags:
+            flagged_rows += 1
+            total_flags += len(row_flags)
+            print(f"[FLAG] id={row['id']} | {row.get('name')} ({row.get('city')}, {row.get('state')}) -> {'; '.join(row_flags)}")
+
+    print(f"Audited {len(rows)} rinks. Flagged rinks: {flagged_rows} (total checks flagged: {total_flags})")
+
+
+if __name__ == "__main__":
+    main()
