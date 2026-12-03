@@ -4734,7 +4734,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         return (
                           <>
                             <div className={rowClass}>
-                              <span className={labelClass}>Nearby Food / Backup:</span>
+                              <span className={labelClass}>Nearby / Backup:</span>
                               <span className={valClass}>
                                 {(() => {
                                   const raw = String(selectedRink.nearby_fallback_notes || '').trim();
@@ -4773,96 +4773,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       })()}
                     </div>
 
-                    {/* Compact 30-Minute Drive Gear Rescue Pills pinned at bottom of Box 3 */}
-                    {nearbyGearSupport && (
-                      <div className="space-y-1.5 pt-2.5 mt-1 border-t border-dashed border-slate-200/70 dark:border-white/[0.08]">
-                        {nearbyGearSupport.closestRetailShop && (
-                          <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                              `${nearbyGearSupport.closestRetailShop.name} ${
-                                nearbyGearSupport.closestRetailShop.address || ''
-                              } ${nearbyGearSupport.closestRetailShop.city} ${
-                                nearbyGearSupport.closestRetailShop.state
-                              }`
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={`${nearbyGearSupport.closestRetailShop.name} — Within 30 min drive`}
-                            className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition active:scale-[0.99] ${
-                              isLight
-                                ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
-                                : 'bg-emerald-400/12 hover:bg-emerald-400/20 text-emerald-200 border-emerald-400/30'
-                            }`}
-                          >
-                            <span className="flex items-center gap-1.5 min-w-0">
-                              <Store className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                              <span className="truncate">
-                                {nearbyGearSupport.closestRetailShop.name.replace(/\s+[—-]\s+.*$/, '')}
-                              </span>
-                            </span>
-                            <span className="shrink-0 inline-flex items-center gap-1 font-mono-score">
-                              <span>
-                                {formatDriveTimeAndMiles(
-                                  nearbyGearSupport.closestRetailShop.milesAway,
-                                  nearbyGearSupport.rinkCountry
-                                )}
-                              </span>
-                              <ExternalLink className="w-3 h-3 opacity-85" />
-                            </span>
-                          </a>
-                        )}
-
-                        {!nearbyGearSupport.closestRetailShop && nearbyGearSupport.closestVerifiedRinkShop && (
-                          <button
-                            type="button"
-                            onClick={() => openRinkSheet(nearbyGearSupport.closestVerifiedRinkShop)}
-                            title={`Verified Rink Shop Within 30 Min Drive: ${nearbyGearSupport.closestVerifiedRinkShop.name}`}
-                            className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-left text-[11px] font-bold transition active:scale-[0.99] ${
-                              isLight
-                                ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200'
-                                : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
-                            }`}
-                          >
-                            <span className="truncate min-w-0">
-                              🏒 {nearbyGearSupport.closestVerifiedRinkShop.name}
-                            </span>
-                            <span className="shrink-0 inline-flex items-center gap-1 font-mono-score font-extrabold">
-                              <span>
-                                {formatDriveTimeAndMiles(
-                                  nearbyGearSupport.closestVerifiedRinkShop.milesAway,
-                                  nearbyGearSupport.rinkCountry
-                                )}
-                              </span>
-                              <ChevronRight className="w-3.5 h-3.5 opacity-85" />
-                            </span>
-                          </button>
-                        )}
-
-                        <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                            nearbyGearSupport.retailChainSearchQuery
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-full border text-[11px] font-extrabold transition ${
-                            isLight
-                              ? 'bg-sky-50 hover:bg-sky-100 text-sky-900 border-sky-200'
-                              : 'bg-cyan-400/10 hover:bg-cyan-400/18 text-cyan-200 border-cyan-400/25'
-                          }`}
-                        >
-                          <span className="truncate">
-                            30-Min Drive Gear Shops Near {selectedRink.city}, {selectedRink.state}
-                          </span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
-
-                        {!nearbyGearSupport.hasThirtyMinShopOption && (
-                          <p className={`text-[10px] leading-snug px-1 ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                            No retail or verified rink shop confirmed within a 30-min drive.
-                          </p>
-                        )}
-                      </div>
-                    )}
                   </div>
                 </div>
               );
