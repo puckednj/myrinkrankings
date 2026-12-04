@@ -356,10 +356,25 @@ function getBlendedConditionRating(rink) {
   return (seed * 5 + sum) / (5 + count);
 }
 
-// Format sheet count consistently between main feed cards and rink detail views
+// Report regulation sheets (including Olympic) separately from mini/studio rinks consistently across feed & detail views
 function formatMainCardSheets(rink) {
-  const totalSheets = Math.max(1, Number(rink?.sheets) || 1);
-  return `${totalSheets} ${totalSheets === 1 ? 'Sheet' : 'Sheets'}`;
+  const regCount = Math.max(1, Number(rink?.sheets) || 1);
+  const notes = (rink?.sheet_temp_notes || '').toLowerCase();
+  const hasMiniSignal =
+    Boolean(rink?.has_mini_rink) ||
+    /\b(mini|studio|pond|gaudreau|puddle)\b/.test(notes);
+
+  const regLabel = `${regCount} ${regCount === 1 ? 'Sheet' : 'Sheets'}`;
+  if (!hasMiniSignal) {
+    return regLabel;
+  }
+
+  const miniMatch = notes.match(
+    /(?:\+|incl\.?|plus|and)?\s*(\d+)\s*(?:studio\/|mini\/|training\/)*(?:mini|studio|pond|puddle)/
+  );
+  const miniCount = miniMatch ? Math.max(1, Number(miniMatch[1])) : 1;
+  const miniLabel = miniCount === 1 ? 'Mini' : 'Minis';
+  return `${regLabel} · ${miniCount} ${miniLabel}`;
 }
 
 function normalizeFoodTierLabel(rink) {
