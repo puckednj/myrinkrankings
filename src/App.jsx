@@ -4847,17 +4847,24 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                                   if (!withoutFirstTimer) {
                                     return 'Check local area for nearby food and coffee.';
                                   }
-                                  const offSiteOnly = withoutFirstTimer
-                                    .split(';')
-                                    .map((part) => part.trim())
-                                    .filter(
-                                      (part) =>
-                                        part &&
-                                        !/^(on-?site|full pro shop|pro shop on-?site|basic counter only)\b/i.test(part) &&
-                                        !/\b(?:gear|sharpening|pro\s*shop)\b/i.test(part)
-                                    )
-                                    .join('; ');
-                                  const baseText = (offSiteOnly || withoutFirstTimer)
+                                  const hasOnSiteFoodOrBar =
+                                    hasStaffedFood(selectedRink) || hasOnSiteBar(selectedRink);
+                                  const stripOnSiteAndGear = (str) =>
+                                    str
+                                      .split(/[;.]/)
+                                      .map((part) => part.trim())
+                                      .filter(
+                                        (part) =>
+                                          part &&
+                                          !/\bon-?site\b/i.test(part) &&
+                                          !/\boverlooking\s+rinks?\b/i.test(part) &&
+                                          !/^(?:full\s+pro\s+shop|pro\s+shop\s+on-?site|basic\s+counter\s+only)\b/i.test(part) &&
+                                          !/\b(?:gear|sharpening|pro\s*shop)\b/i.test(part)
+                                      )
+                                      .join('; ');
+                                  const offSiteOnly = stripOnSiteAndGear(withoutFirstTimer);
+                                  const sourceText = offSiteOnly || (hasOnSiteFoodOrBar ? 'Food & coffee' : withoutFirstTimer);
+                                  const baseText = sourceText
                                     .replace(/(?:under\s+5|<\s*5)\s*mins?\s*away/gi, '~1–2 mins away')
                                     .replace(/<\s*5/g, '~1–2')
                                     .replace(/^(?:local\s+)?(food\s*&\s*coffee)/i, 'Food & coffee')
