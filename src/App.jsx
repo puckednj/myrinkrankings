@@ -4835,7 +4835,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         return (
                           <>
                             <div className={rowClass}>
-                              <span className={labelClass}>Nearby / Backup:</span>
+                              <span className={labelClass}>Surrounding Area:</span>
                               <span className={valClass}>
                                 {(() => {
                                   const raw = String(selectedRink.nearby_fallback_notes || '').trim();
