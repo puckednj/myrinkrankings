@@ -4069,7 +4069,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-end gap-2 shrink-0">
+                <div className="flex flex-col items-end justify-between self-stretch shrink-0">
                   <div
                     className={`font-mono-score px-4 py-1.5 rounded-2xl border font-extrabold text-2xl ${
                       getScoreTheme(selectedRink.live_score).badge
@@ -4081,7 +4081,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   <button
                     type="button"
                     onClick={(e) => toggleWatchRink(e, selectedRink)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border transition active:scale-95 ${
+                    className={`h-10 inline-flex items-center gap-1.5 px-3 rounded-full text-[11px] font-bold border transition active:scale-95 whitespace-nowrap shrink-0 ${
                       watchedIds.includes(selectedRink.id)
                         ? isLight
                           ? 'bg-amber-100 text-amber-900 border-amber-300'
