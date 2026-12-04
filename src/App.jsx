@@ -4704,6 +4704,63 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           )}
                         </span>
                       </div>
+                      {nearbyGearSupport && nearbyGearSupport.hasThirtyMinShopOption && (() => {
+                        const backupItems = [];
+                        if (nearbyGearSupport.closestRetailShop) {
+                          backupItems.push({
+                            key: `retail-${nearbyGearSupport.closestRetailShop.id || nearbyGearSupport.closestRetailShop.name}`,
+                            label: nearbyGearSupport.closestRetailShop.name,
+                            milesAway: nearbyGearSupport.closestRetailShop.milesAway,
+                            target: nearbyGearSupport.closestRetailShop,
+                          });
+                        }
+                        if (nearbyGearSupport.closestVerifiedRinkShop) {
+                          const rShop = nearbyGearSupport.closestVerifiedRinkShop;
+                          const hasVerifiedShopOrSharpening =
+                            isProShopVerified(rShop) &&
+                            (getHockeyServiceTier(rShop) >= 2 || Boolean(rShop.has_skate_sharpening));
+                          if (hasVerifiedShopOrSharpening) {
+                            backupItems.push({
+                              key: `rink-${rShop.id || rShop.name}`,
+                              label: rShop.name,
+                              milesAway: rShop.milesAway,
+                              target: rShop,
+                            });
+                          }
+                        }
+                        if (backupItems.length === 0) return null;
+
+                        return (
+                          <div className="py-1.5 flex flex-wrap items-center justify-end gap-1.5">
+                            {backupItems.map((item) => {
+                              const driveSummary = formatDriveTimeAndMiles(
+                                item.milesAway,
+                                nearbyGearSupport.rinkCountry
+                              );
+                              return (
+                                <button
+                                  key={item.key}
+                                  type="button"
+                                  onClick={() => openBackupDestinationNav(item.target)}
+                                  className={`max-w-full text-left text-[11px] font-semibold leading-snug line-clamp-2 sm:whitespace-nowrap px-2.5 py-1 rounded-xl border transition active:scale-[0.98] ${
+                                    isLight
+                                      ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200/90'
+                                      : 'bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-200 border-cyan-400/25'
+                                  }`}
+                                >
+                                  <span>{item.label}</span>
+                                  {driveSummary ? (
+                                    <span className={isLight ? 'text-sky-700/85' : 'text-cyan-300/80'}>
+                                      {' · '}
+                                      {driveSummary}
+                                    </span>
+                                  ) : null}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        );
+                      })()}
                       <div className={rowClass}>
                         <span className={labelClass}>24/7 Gear Vending:</span>
                         <span className={valClass}>
@@ -4799,67 +4856,10 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                                         !/^(on-?site|full pro shop|pro shop on-?site|basic counter only)\b/i.test(part)
                                     )
                                     .join('; ');
-                                  const chosen = (offSiteOnly || withoutFirstTimer).replace(/<\s*5/g, 'under 5');
+                                  const chosen = (offSiteOnly || withoutFirstTimer).replace(/(?:under\s+5|<\s*5)\s*mins?\s*away/gi, '~1–2 mins away').replace(/<\s*5/g, '~1–2');
                                   return chosen.charAt(0).toUpperCase() + chosen.slice(1);
                                 })()}
                               </span>
-                              {nearbyGearSupport && nearbyGearSupport.hasThirtyMinShopOption && (() => {
-                                const backupItems = [];
-                                if (nearbyGearSupport.closestRetailShop) {
-                                  backupItems.push({
-                                    key: `retail-${nearbyGearSupport.closestRetailShop.id || nearbyGearSupport.closestRetailShop.name}`,
-                                    label: nearbyGearSupport.closestRetailShop.name,
-                                    milesAway: nearbyGearSupport.closestRetailShop.milesAway,
-                                    target: nearbyGearSupport.closestRetailShop,
-                                  });
-                                }
-                                if (nearbyGearSupport.closestVerifiedRinkShop) {
-                                  const rShop = nearbyGearSupport.closestVerifiedRinkShop;
-                                  const hasVerifiedShopOrSharpening =
-                                    isProShopVerified(rShop) &&
-                                    (getHockeyServiceTier(rShop) >= 2 || Boolean(rShop.has_skate_sharpening));
-                                  if (hasVerifiedShopOrSharpening) {
-                                    backupItems.push({
-                                      key: `rink-${rShop.id || rShop.name}`,
-                                      label: rShop.name,
-                                      milesAway: rShop.milesAway,
-                                      target: rShop,
-                                    });
-                                  }
-                                }
-                                if (backupItems.length === 0) return null;
-
-                                return (
-                                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                    {backupItems.map((item) => {
-                                      const driveSummary = formatDriveTimeAndMiles(
-                                        item.milesAway,
-                                        nearbyGearSupport.rinkCountry
-                                      );
-                                      return (
-                                        <button
-                                          key={item.key}
-                                          type="button"
-                                          onClick={() => openBackupDestinationNav(item.target)}
-                                          className={`text-left text-[11px] font-semibold leading-snug line-clamp-2 px-2.5 py-1 rounded-xl border transition active:scale-[0.98] ${
-                                            isLight
-                                              ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200/90'
-                                              : 'bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-200 border-cyan-400/25'
-                                          }`}
-                                        >
-                                          <span>{item.label}</span>
-                                          {driveSummary ? (
-                                            <span className={isLight ? 'text-sky-700/85' : 'text-cyan-300/80'}>
-                                              {' · '}
-                                              {driveSummary}
-                                            </span>
-                                          ) : null}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                );
-                              })()}
                             </div>
                             {firstTimerLine && (
                               <div className={rowClass}>
