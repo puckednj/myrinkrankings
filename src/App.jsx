@@ -455,8 +455,8 @@ function formatRinkOverviewNote(rink) {
     : `${setting}.`;
 
   const tip = hasMini || sheets > 1
-    ? 'First-timer tip: check your exact rink or sheet assignment before walking toward the locker rooms.'
-    : 'First-timer tip: plan a few extra minutes on arrival to confirm your locker room and ice time.';
+    ? ''
+    : '';
 
   return `${lead} ${tip}`;
 }
@@ -778,6 +778,7 @@ export default function App() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
   const [showHoursModal, setShowHoursModal] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [hoursFocus, setHoursFocus] = useState('all');
   const [activeCategory, setActiveCategory] = useState(null);
   const [expandRinkAlerts, setExpandRinkAlerts] = useState(false);
@@ -956,6 +957,7 @@ export default function App() {
       }
       if (showHoursModal) {
         setShowHoursModal(false);
+    setLightboxOpen(false);
         return;
       }
       if (selectedRink) {
@@ -2390,6 +2392,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
     setShowLiveReportsModal(false);
     setSelectedRink(rink);
     setShowHoursModal(false);
+    setLightboxOpen(false);
     setActiveCategory(null);
     setExpandRinkAlerts(false);
     setExpandRinkSessions(false);
@@ -2399,6 +2402,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
   const closeRinkSheet = () => {
     setSelectedRink(null);
     setShowHoursModal(false);
+    setLightboxOpen(false);
     setActiveCategory(null);
     setExpandRinkAlerts(false);
     setExpandRinkSessions(false);
@@ -2432,6 +2436,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
 
   const closeHoursPopup = () => {
     setShowHoursModal(false);
+    setLightboxOpen(false);
     popModalHistory();
   };
 
@@ -4000,6 +4005,19 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       AKA / Formerly: {selectedRink.aliases.join(' · ')}
                     </p>
                   )}
+                  {selectedRink.address && (
+                    <button
+                      type="button"
+                      onClick={() => openRinkNavigation(selectedRink, true)}
+                      title={`Navigate to ${selectedRink.address}`}
+                      className={`text-left text-xs font-semibold underline-offset-2 hover:underline flex items-center gap-1.5 mt-1 transition ${
+                        isLight ? 'text-sky-700 hover:text-sky-900' : 'text-cyan-300 hover:text-cyan-200'
+                      }`}
+                    >
+                      <MapPin className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{selectedRink.address}</span>
+                    </button>
+                  )}
                   <p
                     className={`text-xs font-medium mt-0.5 ${
                       isLight ? 'text-slate-500' : 'text-zinc-400'
@@ -4018,67 +4036,38 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           selectedRink.longitude
                         ),
                         selectedRink.country || 'US'
-                      )} away`}{' '}
-                    • Baseline {selectedRink.baseline_score}/100
+                      )} away`}
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 mt-2.5">
-                    {selectedRink.phone ? (
+                  <div className="flex flex-nowrap items-center gap-3.5 mt-3">
+                    {selectedRink.phone && (
                       <a
                         href={`tel:${selectedRink.phone.replace(/[^+\d]/g, '')}`}
                         aria-label={`Call ${selectedRink.name}: ${selectedRink.phone}`}
                         title={`Call: ${selectedRink.phone}`}
-                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
+                        className={`w-10 h-10 rounded-full inline-flex items-center justify-center border transition active:scale-95 shrink-0 ${
                           isLight
                             ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 shadow-xs'
                             : 'bg-emerald-400/15 hover:bg-emerald-400/25 text-emerald-300 border-emerald-400/35'
                         }`}
                       >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>Phone</span>
+                        <Phone className="w-4 h-4" />
                       </a>
-                    ) : (
-                      <span
-                        title="Phone number not listed yet"
-                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-bold border opacity-55 cursor-not-allowed ${
-                          isLight
-                            ? 'bg-slate-100 text-slate-500 border-slate-200'
-                            : 'bg-[#1D2027] text-zinc-400 border-white/[0.08]'
-                        }`}
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>Phone</span>
-                      </span>
                     )}
-
-                    {selectedRink.email ? (
+                    {selectedRink.email && (
                       <a
                         href={`mailto:${selectedRink.email.trim()}`}
                         aria-label={`Email ${selectedRink.name}: ${selectedRink.email.trim()}`}
                         title={`Email: ${selectedRink.email.trim()}`}
-                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
+                        className={`w-10 h-10 rounded-full inline-flex items-center justify-center border transition active:scale-95 shrink-0 ${
                           isLight
                             ? 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-300 shadow-xs'
                             : 'bg-sky-400/15 hover:bg-sky-400/25 text-sky-300 border-sky-400/35'
                         }`}
                       >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Email</span>
+                        <Mail className="w-4 h-4" />
                       </a>
-                    ) : (
-                      <span
-                        title="Email address not listed yet"
-                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-bold border opacity-55 cursor-not-allowed ${
-                          isLight
-                            ? 'bg-slate-100 text-slate-500 border-slate-200'
-                            : 'bg-[#1D2027] text-zinc-400 border-white/[0.08]'
-                        }`}
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Email</span>
-                      </span>
                     )}
-
-                    {selectedRink.website ? (
+                    {selectedRink.website && (
                       <a
                         href={
                           /^https?:\/\//i.test(selectedRink.website.trim())
@@ -4089,33 +4078,21 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         rel="noopener noreferrer"
                         aria-label={`Visit website for ${selectedRink.name}`}
                         title={`Website: ${selectedRink.website.trim()}`}
-                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
+                        className={`w-10 h-10 rounded-full inline-flex items-center justify-center border transition active:scale-95 shrink-0 ${
                           isLight
                             ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-300 shadow-xs'
                             : 'bg-indigo-400/15 hover:bg-indigo-400/25 text-indigo-300 border-indigo-400/35'
                         }`}
                       >
-                        <Globe className="w-3.5 h-3.5" />
-                        <span>Web</span>
+                        <Globe className="w-4 h-4" />
                       </a>
-                    ) : (
-                      <span
-                        title="Website not listed yet"
-                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-bold border opacity-55 cursor-not-allowed ${
-                          isLight
-                            ? 'bg-slate-100 text-slate-500 border-slate-200'
-                            : 'bg-[#1D2027] text-zinc-400 border-white/[0.08]'
-                        }`}
-                      >
-                        <Globe className="w-3.5 h-3.5" />
-                        <span>Web</span>
-                      </span>
                     )}
-
                     <button
                       type="button"
                       onClick={() => openHoursPopup('all')}
-                      className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
+                      aria-label={`View hours for ${selectedRink.name}`}
+                      title="Hours"
+                      className={`w-10 h-10 rounded-full inline-flex items-center justify-center border transition active:scale-95 shrink-0 ${
                         hasAnyHours(selectedRink)
                           ? isLight
                             ? 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-300 shadow-xs'
@@ -4125,13 +4102,12 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           : 'bg-[#252932] hover:bg-[#2F3440] text-zinc-300 border-white/[0.1]'
                       }`}
                     >
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>Hours</span>
+                      <Clock className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
 
-                <div className="flex items-center shrink-0">
+                <div className="flex flex-col items-end gap-2 shrink-0">
                   <div
                     className={`font-mono-score px-4 py-1.5 rounded-2xl border font-extrabold text-2xl ${
                       getScoreTheme(selectedRink.live_score).badge
@@ -4140,10 +4116,28 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                     {selectedRink.live_score}
                     <span className="text-xs font-bold opacity-70">/100</span>
                   </div>
+                  {selectedRink.exterior_image_url && (
+                    <button
+                      type="button"
+                      onClick={() => setLightboxOpen(true)}
+                      aria-label={`Enlarge exterior photo for ${selectedRink.name}`}
+                      title="Click to view larger photo"
+                      className={`w-28 h-20 rounded-xl overflow-hidden border transition hover:scale-[1.02] active:scale-95 ${
+                        isLight ? 'border-slate-200 bg-slate-100' : 'border-white/[0.12] bg-[#0F1114]'
+                      }`}
+                    >
+                      <img
+                        src={selectedRink.exterior_image_url}
+                        alt={`${selectedRink.name} preview`}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </button>
+                  )}
                 </div>
               </div>
 
-              <div className="pt-0.5 space-y-1.5">
+              <div className="pt-1">
                 <p
                   className={`min-w-0 text-xs font-bold inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border leading-snug ${
                     isLight
@@ -4152,14 +4146,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5 shrink-0" />
-                  <span>{formatDetailSheetNames(selectedRink)}</span>
-                </p>
-                <p
-                  className={`text-xs leading-relaxed ${
-                    isLight ? 'text-slate-600' : 'text-zinc-300'
-                  }`}
-                >
-                  {formatRinkOverviewNote(selectedRink)}
+                  <span>{formatMainCardSheets(selectedRink)}</span>
                 </p>
               </div>
             </div>
@@ -4306,35 +4293,19 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
               }`}
             >
               {selectedRink.exterior_image_url ? (
-                <div className="relative h-44 sm:h-56 w-full">
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label={`View full photo of ${selectedRink.name}`}
+                  className="block relative h-44 sm:h-56 w-full text-left cursor-zoom-in"
+                >
                   <img
                     src={selectedRink.exterior_image_url}
-                    alt={`${selectedRink.name} exterior entrance`}
+                    alt={`${selectedRink.name} exterior`}
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/60 text-cyan-300 backdrop-blur-md border border-white/15">
-                        Building Exterior · Entrance View
-                      </span>
-                      {selectedRink.address && (
-                        <p className="text-xs text-white/90 font-medium mt-1 truncate">
-                          {selectedRink.address}
-                        </p>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => openRinkNavigation(selectedRink, true)}
-                      className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-950 font-extrabold text-[11px] shadow-md transition"
-                    >
-                      <MapPin className="w-3.5 h-3.5 text-sky-600" />
-                      <span>Navigate / Maps</span>
-                    </button>
-                  </div>
-                </div>
+                </button>
               ) : (
                 <div className="p-3.5 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -4986,7 +4957,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         const firstTimerLine = hasFirstTimerCue
                           ? rawNote
                           : hasNoOnSiteAmenities
-                          ? 'First-timer tip: Confirm skate rentals, gear, and concessions ahead of arrival.'
+                          ? ''
                           : null;
                         const nearbyOnlyNote = hasFirstTimerCue ? null : rawNote;
 
@@ -5310,7 +5281,34 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
       )}
 
       {/* ===================================================================== */}
-      {/* FACILITY & AMENITY HOURS POPUP MODAL                                  */}
+            {/* EXTERIOR PHOTO LIGHTBOX */}
+      {selectedRink && lightboxOpen && selectedRink.exterior_image_url && (
+        <div
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-4xl w-full max-h-[88vh] flex items-center justify-center"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close full photo"
+              className="absolute top-3 right-3 z-10 p-2.5 rounded-full bg-black/75 hover:bg-black text-white border border-white/15 transition"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <img
+              src={selectedRink.exterior_image_url}
+              alt={`${selectedRink.name} full view`}
+              className="max-h-[85vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+            />
+          </div>
+        </div>
+      )}
+
+{/* FACILITY & AMENITY HOURS POPUP MODAL                                  */}
       {/* ===================================================================== */}
       {selectedRink && showHoursModal && (
         <div
