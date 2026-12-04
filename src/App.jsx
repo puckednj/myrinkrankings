@@ -627,6 +627,22 @@ class DetailSheetErrorBoundary extends React.Component {
   }
 }
 
+function formatRinkDisplayAddress(rink) {
+  if (!rink) return "";
+  const rawAddr = (rink.address || "").trim();
+  const city = (rink.city || "").trim();
+  const state = (rink.state || "").trim().toUpperCase();
+  if (!rawAddr) {
+    return [city, state].filter(Boolean).join(", ");
+  }
+  const hasCity = city && rawAddr.toLowerCase().includes(city.toLowerCase());
+  const hasState = state && new RegExp(`\\b${state}\\b`, "i").test(rawAddr);
+  const parts = [rawAddr];
+  if (!hasCity && city) parts.push(city);
+  if (!hasState && state) parts.push(state);
+  return parts.join(", ");
+}
+
 export default function App() {
   const [rinks, setRinks] = useState([]);
   const [hockeyShops, setHockeyShops] = useState([]);
@@ -3992,7 +4008,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       }`}
                     >
                       <MapPin className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">{selectedRink.address}</span>
+                      <span className="truncate">{formatRinkDisplayAddress(selectedRink)}</span>
                     </button>
                   )}
                   <div className="flex flex-nowrap items-center gap-3.5 mt-3">
