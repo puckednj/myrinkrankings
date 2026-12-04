@@ -357,6 +357,94 @@ function getBlendedConditionRating(rink) {
 }
 
 // Report regulation sheets (including Olympic) separately from mini/studio rinks consistently across feed & detail views
+// Extract individual regulation & mini sheet names for the detail pill, defaulting to Rink 1, Rink 2, etc.
+function formatDetailSheetNames(rink) {
+  const regCount = Math.max(1, Number(rink?.sheets) || 1);
+  const rawNotes = String(rink?.sheet_temp_notes || '');
+  const lowNotes = rawNotes.toLowerCase();
+  const hasMini =
+    Boolean(rink?.has_mini_rink) ||
+    /\b(mini|studio|pond|gaudreau|puddle)\b/.test(lowNotes);
+
+  const parenMatches = [...rawNotes.matchAll(/\(([^)]+)\)/g)].map((m) => m[1].trim());
+  const extractedNames = [];
+
+  for (const group of parenMatches) {
+    const lowGroup = group.toLowerCase();
+    if (/mites|skills|standard|temps?/.test(lowGroup) && !/rink|sheet|pond|gaudreau|puddle|studio/.test(lowGroup)) {
+      continue;
+    }
+    const parts = group
+      .split(/\s*(?:&|,|\+|\band\b)\s*/i)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const part of parts) {
+      if (!extractedNames.some((existing) => existing.toLowerCase() === part.toLowerCase())) {
+        extractedNames.push(part);
+      }
+    }
+  }
+
+  // Check for standalone named mini rink like "Gaudreau mini rink" or "Hatfield Ice Mini Rink"
+  const standaloneMiniMatch = rawNotes.match(
+    /\b([A-Z][A-Za-z0-9'’\-]+(?:\s+[A-Z][A-Za-z0-9'’\-]+){0,3}\s+(?:Mini\s+Rink|Pond|Puddle|Studio))\b/
+  );
+  if (standaloneMiniMatch) {
+    const candidate = standaloneMiniMatch[1].trim();
+    if (!extractedNames.some((existing) => existing.toLowerCase() === candidate.toLowerCase())) {
+      extractedNames.push(candidate);
+    }
+  }
+
+  if (extractedNames.length > 0) {
+    return extractedNames.join(' · ');
+  }
+
+  const defaultRinks = Array.from({ length: regCount }, (_, idx) => `Rink ${idx + 1}`);
+  if (hasMini) {
+    const miniMatch = lowNotes.match(
+      /(?:\+|incl\.?|plus|and)?\s*(\d+)\s*(?:studio\/|mini\/|training\/)*(?:mini|studio|pond|puddle)/
+    );
+    const miniCount = miniMatch ? Math.max(1, Number(miniMatch[1])) : 1;
+    const miniLabels =
+      miniCount === 1
+        ? ['Mini Rink']
+        : Array.from({ length: miniCount }, (_, idx) => `Mini Rink ${idx + 1}`);
+    return [...defaultRinks, ...miniLabels].join(' · ');
+  }
+
+  return defaultRinks.join(' · ');
+}
+
+// Concise, non-duplicative rink context + optional first-timer orientation under the sheet-names pill
+function formatRinkOverviewNote(rink) {
+  const bits = [];
+  const facilityType = String(rink?.facility_type || '').trim();
+  const sheets = Math.max(1, Number(rink?.sheets) || 1);
+  const notesLow = String(rink?.sheet_temp_notes || '').toLowerCase();
+  const offIceLow = String(rink?.off_ice_training || '').toLowerCase();
+
+  if (facilityType && facilityType.toLowerCase() !== 'commercial') {
+    bits.push(`${facilityType} ice facility`);
+  } else if (sheets > 1) {
+    bits.push(`Multi-sheet ice facility`);
+  } else {
+    bits.push(`Single-sheet ice facility`);
+  }
+
+  if (/roller\s+hockey/.test(`${notesLow} ${offIceLow}`)) {
+    bits.push('includes an indoor roller hockey rink with boards and glass');
+  }
+
+  const firstSentence = bits.join(' that ') .replace(/^Multi-sheet ice facility that /, 'Multi-sheet facility that ').replace(/^Single-sheet ice facility that /, 'Single-sheet facility that ');
+  const tip =
+    sheets > 1 || rink?.has_mini_rink
+      ? 'First-timer tip: double-check your assigned sheet or rink name before heading to the locker rooms.'
+      : 'First-timer tip: arrive a few minutes early to confirm your locker room and ice assignment.';
+
+  return `${firstSentence.charAt(0).toUpperCase() + firstSentence.slice(1)}. ${tip}`;
+}
+
 function formatMainCardSheets(rink) {
   const regCount = Math.max(1, Number(rink?.sheets) || 1);
   const notes = (rink?.sheet_temp_notes || '').toLowerCase();
@@ -3990,20 +4078,25 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                 </div>
               </div>
 
-              {selectedRink.sheet_temp_notes && (
-                <div className="pt-0.5">
-                  <p
-                    className={`min-w-0 text-xs font-bold inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border leading-snug ${
-                      isLight
-                        ? 'bg-sky-50 text-sky-900 border-sky-200'
-                        : 'bg-cyan-400/10 text-cyan-200 border-cyan-400/25'
-                    }`}
-                  >
-                    <Layers className="w-3.5 h-3.5 shrink-0" />
-                    <span>{selectedRink.sheet_temp_notes.replace(/\s*•\s*(?:2nd\s+)?Home\s+Rink\b/gi, '').replace(/^(?:2nd\s+)?Home\s+Rink\s*•\s*/gi, '')}</span>
-                  </p>
-                </div>
-              )}
+              <div className="pt-0.5 space-y-1.5">
+                <p
+                  className={`min-w-0 text-xs font-bold inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border leading-snug ${
+                    isLight
+                      ? 'bg-sky-50 text-sky-900 border-sky-200'
+                      : 'bg-cyan-400/10 text-cyan-200 border-cyan-400/25'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5 shrink-0" />
+                  <span>{formatDetailSheetNames(selectedRink)}</span>
+                </p>
+                <p
+                  className={`text-xs leading-relaxed ${
+                    isLight ? 'text-slate-600' : 'text-zinc-300'
+                  }`}
+                >
+                  {formatRinkOverviewNote(selectedRink)}
+                </p>
+              </div>
             </div>
 
             {/* COLLAPSIBLE LIVE STATUS STRIP */}
