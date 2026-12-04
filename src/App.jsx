@@ -630,6 +630,49 @@ export default function App() {
     setNavTarget(rinkObj);
     pushModalHistory('nav');
   };
+
+  const openBackupDestinationNav = (destObj) => {
+    if (!destObj) return;
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+    const isAndroid = /Android/i.test(ua);
+    const isApple = /iPhone|iPad|iPod|Macintosh/i.test(ua);
+
+    let chosenApp = preferredNavApp;
+    if (isAndroid && chosenApp === 'apple') {
+      chosenApp = 'google';
+    } else if (!chosenApp) {
+      chosenApp = isApple ? 'apple' : 'google';
+    }
+
+    const destLat = destObj.latitude;
+    const destLng = destObj.longitude;
+    const hasLatLng =
+      destLat !== null &&
+      destLat !== undefined &&
+      destLng !== null &&
+      destLng !== undefined &&
+      Number.isFinite(Number(destLat)) &&
+      Number.isFinite(Number(destLng));
+
+    const queryText = hasLatLng
+      ? `${destLat},${destLng}`
+      : destObj.address
+      ? `${destObj.name}, ${destObj.address}`
+      : `${destObj.name}, ${destObj.city || ''} ${destObj.state || ''}`.trim();
+
+    const encoded = encodeURIComponent(queryText);
+    let url = `https://www.google.com/maps/dir/?api=1&destination=${encoded}&travelmode=driving`;
+    if (chosenApp === 'waze') {
+      url = hasLatLng
+        ? `https://waze.com/ul?ll=${encodeURIComponent(`${destLat},${destLng}`)}&navigate=yes`
+        : `https://waze.com/ul?q=${encoded}&navigate=yes`;
+    } else if (chosenApp === 'apple' && !isAndroid) {
+      url = hasLatLng
+        ? `https://maps.apple.com/?daddr=${encodeURIComponent(`${destLat},${destLng}`)}&dirflg=d`
+        : `https://maps.apple.com/?daddr=${encoded}&dirflg=d`;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
   const [showHoursModal, setShowHoursModal] = useState(false);
   const [hoursFocus, setHoursFocus] = useState('all');
   const [activeCategory, setActiveCategory] = useState(null);
@@ -4760,6 +4803,63 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                                   return chosen.charAt(0).toUpperCase() + chosen.slice(1);
                                 })()}
                               </span>
+                              {nearbyGearSupport && nearbyGearSupport.hasThirtyMinShopOption && (() => {
+                                const backupItems = [];
+                                if (nearbyGearSupport.closestRetailShop) {
+                                  backupItems.push({
+                                    key: `retail-${nearbyGearSupport.closestRetailShop.id || nearbyGearSupport.closestRetailShop.name}`,
+                                    label: nearbyGearSupport.closestRetailShop.name,
+                                    milesAway: nearbyGearSupport.closestRetailShop.milesAway,
+                                    target: nearbyGearSupport.closestRetailShop,
+                                  });
+                                }
+                                if (nearbyGearSupport.closestVerifiedRinkShop) {
+                                  const rShop = nearbyGearSupport.closestVerifiedRinkShop;
+                                  const hasVerifiedShopOrSharpening =
+                                    isProShopVerified(rShop) &&
+                                    (getHockeyServiceTier(rShop) >= 2 || Boolean(rShop.has_skate_sharpening));
+                                  if (hasVerifiedShopOrSharpening) {
+                                    backupItems.push({
+                                      key: `rink-${rShop.id || rShop.name}`,
+                                      label: rShop.name,
+                                      milesAway: rShop.milesAway,
+                                      target: rShop,
+                                    });
+                                  }
+                                }
+                                if (backupItems.length === 0) return null;
+
+                                return (
+                                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                    {backupItems.map((item) => {
+                                      const driveSummary = formatDriveTimeAndMiles(
+                                        item.milesAway,
+                                        nearbyGearSupport.rinkCountry
+                                      );
+                                      return (
+                                        <button
+                                          key={item.key}
+                                          type="button"
+                                          onClick={() => openBackupDestinationNav(item.target)}
+                                          className={`text-left text-[11px] font-semibold leading-snug line-clamp-2 px-2.5 py-1 rounded-xl border transition active:scale-[0.98] ${
+                                            isLight
+                                              ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200/90'
+                                              : 'bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-200 border-cyan-400/25'
+                                          }`}
+                                        >
+                                          <span>{item.label}</span>
+                                          {driveSummary ? (
+                                            <span className={isLight ? 'text-sky-700/85' : 'text-cyan-300/80'}>
+                                              {' · '}
+                                              {driveSummary}
+                                            </span>
+                                          ) : null}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                );
+                              })()}
                             </div>
                             {firstTimerLine && (
                               <div className={rowClass}>
