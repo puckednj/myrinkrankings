@@ -416,33 +416,49 @@ function formatDetailSheetNames(rink) {
   return defaultRinks.join(' · ');
 }
 
-// Concise, non-duplicative rink context + optional first-timer orientation under the sheet-names pill
+// Tailored, non-duplicative rink overview + practical orientation under the sheet-names pill
 function formatRinkOverviewNote(rink) {
-  const bits = [];
+  const name = String(rink?.name || 'This rink').trim();
   const facilityType = String(rink?.facility_type || '').trim();
   const sheets = Math.max(1, Number(rink?.sheets) || 1);
-  const notesLow = String(rink?.sheet_temp_notes || '').toLowerCase();
+  const notes = String(rink?.sheet_temp_notes || '');
+  const notesLow = notes.toLowerCase();
   const offIceLow = String(rink?.off_ice_training || '').toLowerCase();
+  const hasMini = Boolean(rink?.has_mini_rink) || /\b(mini|studio|pond|gaudreau|puddle)\b/.test(notesLow);
+  const hasRoller = /roller\s+hockey/.test(`${notesLow} ${offIceLow}`) && /hollydell\s+north/i.test(name);
 
-  if (facilityType && facilityType.toLowerCase() !== 'commercial') {
-    bits.push(`${facilityType} ice facility`);
-  } else if (sheets > 1) {
-    bits.push(`Multi-sheet ice facility`);
+  let setting = '';
+  if (/hollydell\s+north/i.test(name)) {
+    setting = 'Separate Hollydell North building across from the main complex';
+  } else if (/hollydell\s+ice\s+arena/i.test(name)) {
+    setting = 'Main Hollydell ice complex';
+  } else if (/club\s+at\s+woodbridge/i.test(name)) {
+    setting = 'Health-club ice rink in Woodbridge';
+  } else if (/woodbridge\s+community\s+center/i.test(name)) {
+    setting = 'Municipal community-center ice rink in Woodbridge';
+  } else if (facilityType && facilityType.toLowerCase() !== 'commercial') {
+    setting = `${facilityType} ice rink`;
+  } else if (sheets >= 3) {
+    setting = `${sheets}-sheet ice complex`;
+  } else if (sheets === 2) {
+    setting = 'Two-sheet ice facility';
   } else {
-    bits.push(`Single-sheet ice facility`);
+    setting = 'Single-sheet ice facility';
   }
 
-  if (/roller\s+hockey/.test(`${notesLow} ${offIceLow}`)) {
-    bits.push('includes an indoor roller hockey rink with boards and glass');
-  }
+  const extras = [];
+  if (hasRoller) extras.push('houses an indoor roller hockey rink with boards and glass');
+  if (hasMini) extras.push('pairs full ice with dedicated smaller/training ice');
 
-  const firstSentence = bits.join(' that ') .replace(/^Multi-sheet ice facility that /, 'Multi-sheet facility that ').replace(/^Single-sheet ice facility that /, 'Single-sheet facility that ');
-  const tip =
-    sheets > 1 || rink?.has_mini_rink
-      ? 'First-timer tip: double-check your assigned sheet or rink name before heading to the locker rooms.'
-      : 'First-timer tip: arrive a few minutes early to confirm your locker room and ice assignment.';
+  const lead = extras.length > 0
+    ? `${setting} that ${extras.join(' and ')}.`
+    : `${setting}.`;
 
-  return `${firstSentence.charAt(0).toUpperCase() + firstSentence.slice(1)}. ${tip}`;
+  const tip = hasMini || sheets > 1
+    ? 'First-timer tip: check your exact rink or sheet assignment before walking toward the locker rooms.'
+    : 'First-timer tip: plan a few extra minutes on arrival to confirm your locker room and ice time.';
+
+  return `${lead} ${tip}`;
 }
 
 function formatMainCardSheets(rink) {
@@ -1832,6 +1848,9 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
           country: detectedCountry,
           sheets: Math.min(12, Math.max(1, sheetsCount)),
           has_mini_rink: /\b(mini|studio|pond|gaudreau)\b/i.test(pendingItem.submitted_notes || ''),
+          phone: pendingItem.phone || null,
+          email: pendingItem.email || null,
+          website: pendingItem.website || null,
           corner_padded_mats: false,
           corner_mats_confirmations: 0,
           condition_tier: 3,
@@ -4002,55 +4021,101 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       )} away`}{' '}
                     • Baseline {selectedRink.baseline_score}/100
                   </p>
-                  <div className="flex flex-wrap items-center gap-3 mt-2.5">
-                    {selectedRink.phone && (
+                  <div className="flex flex-wrap items-center gap-2 mt-2.5">
+                    {selectedRink.phone ? (
                       <a
                         href={`tel:${selectedRink.phone.replace(/[^+\d]/g, '')}`}
                         aria-label={`Call ${selectedRink.name}: ${selectedRink.phone}`}
                         title={`Call: ${selectedRink.phone}`}
-                        className={`w-10 h-10 rounded-full border inline-flex items-center justify-center transition active:scale-95 ${
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
                           isLight
-                            ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200 shadow-xs'
-                            : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/30'
+                            ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 shadow-xs'
+                            : 'bg-emerald-400/15 hover:bg-emerald-400/25 text-emerald-300 border-emerald-400/35'
                         }`}
                       >
-                        <Phone className="w-4 h-4" />
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Phone</span>
                       </a>
+                    ) : (
+                      <span
+                        title="Phone number not listed yet"
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-bold border opacity-55 cursor-not-allowed ${
+                          isLight
+                            ? 'bg-slate-100 text-slate-500 border-slate-200'
+                            : 'bg-[#1D2027] text-zinc-400 border-white/[0.08]'
+                        }`}
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Phone</span>
+                      </span>
                     )}
-                    {selectedRink.email && (
+
+                    {selectedRink.email ? (
                       <a
                         href={`mailto:${selectedRink.email.trim()}`}
                         aria-label={`Email ${selectedRink.name}: ${selectedRink.email.trim()}`}
                         title={`Email: ${selectedRink.email.trim()}`}
-                        className={`w-10 h-10 rounded-full border inline-flex items-center justify-center transition active:scale-95 ${
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
                           isLight
-                            ? 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200 shadow-xs'
-                            : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-400/30'
+                            ? 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-300 shadow-xs'
+                            : 'bg-sky-400/15 hover:bg-sky-400/25 text-sky-300 border-sky-400/35'
                         }`}
                       >
-                        <Mail className="w-4 h-4" />
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Email</span>
                       </a>
+                    ) : (
+                      <span
+                        title="Email address not listed yet"
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-bold border opacity-55 cursor-not-allowed ${
+                          isLight
+                            ? 'bg-slate-100 text-slate-500 border-slate-200'
+                            : 'bg-[#1D2027] text-zinc-400 border-white/[0.08]'
+                        }`}
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Email</span>
+                      </span>
                     )}
-                    {selectedRink.website && (
+
+                    {selectedRink.website ? (
                       <a
-                        href={/^https?:\/\//i.test(selectedRink.website.trim()) ? selectedRink.website.trim() : `https://${selectedRink.website.trim()}`}
+                        href={
+                          /^https?:\/\//i.test(selectedRink.website.trim())
+                            ? selectedRink.website.trim()
+                            : `https://${selectedRink.website.trim()}`
+                        }
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Visit ${selectedRink.name} website`}
-                        title="Official Website"
-                        className={`w-10 h-10 rounded-full border inline-flex items-center justify-center transition active:scale-95 ${
+                        aria-label={`Visit website for ${selectedRink.name}`}
+                        title={`Website: ${selectedRink.website.trim()}`}
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
                           isLight
-                            ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 shadow-xs'
-                            : 'bg-white/[0.07] hover:bg-white/[0.14] text-zinc-200 border-white/15'
+                            ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-300 shadow-xs'
+                            : 'bg-indigo-400/15 hover:bg-indigo-400/25 text-indigo-300 border-indigo-400/35'
                         }`}
                       >
-                        <Globe className="w-4 h-4" />
+                        <Globe className="w-3.5 h-3.5" />
+                        <span>Web</span>
                       </a>
+                    ) : (
+                      <span
+                        title="Website not listed yet"
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-bold border opacity-55 cursor-not-allowed ${
+                          isLight
+                            ? 'bg-slate-100 text-slate-500 border-slate-200'
+                            : 'bg-[#1D2027] text-zinc-400 border-white/[0.08]'
+                        }`}
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                        <span>Web</span>
+                      </span>
                     )}
+
                     <button
                       type="button"
                       onClick={() => openHoursPopup('all')}
-                      className={`h-10 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-extrabold border transition active:scale-95 ${
+                      className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold border transition active:scale-95 ${
                         hasAnyHours(selectedRink)
                           ? isLight
                             ? 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-300 shadow-xs'
