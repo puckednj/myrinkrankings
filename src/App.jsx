@@ -356,24 +356,9 @@ function getBlendedConditionRating(rink) {
   return (seed * 5 + sum) / (5 + count);
 }
 
-// Format regulation + mini/studio rink counts and total ice sheets in the building
+// Format sheet count consistently between main feed cards and rink detail views
 function formatMainCardSheets(rink) {
   const totalSheets = Math.max(1, Number(rink?.sheets) || 1);
-  const notes = (rink?.sheet_temp_notes || '').toLowerCase();
-  const hasMiniSignal =
-    Boolean(rink?.has_mini_rink) ||
-    /\b(mini|studio|pond|gaudreau)\b/.test(notes);
-
-  if (hasMiniSignal && totalSheets > 1) {
-    const miniMatch = notes.match(/(?:\+|incl\.?|and)?\s*(\d+)\s*(?:studio\/|mini\/)*(?:mini|studio|pond)/);
-    const parsedMini = miniMatch ? Number(miniMatch[1]) : 1;
-    const miniCount = Math.min(totalSheets - 1, Math.max(1, parsedMini));
-    const regCount = Math.max(1, totalSheets - miniCount);
-    const regLabel = `${regCount} ${regCount === 1 ? 'Sheet' : 'Sheets'}`;
-    const miniLabel = `${miniCount} ${miniCount === 1 ? 'Mini Rink' : 'Mini Rinks'}`;
-    return `${regLabel} + ${miniLabel} (${totalSheets} Total)`;
-  }
-
   return `${totalSheets} ${totalSheets === 1 ? 'Sheet' : 'Sheets'}`;
 }
 
