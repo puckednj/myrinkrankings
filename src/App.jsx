@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   Radio,
   Layers,
+  Thermometer,
   ThermometerSnowflake,
   ChevronRight,
   Clock,
