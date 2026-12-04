@@ -3976,7 +3976,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                     
                   </div>
                   <h2
-                    className={`text-xl sm:text-2xl font-extrabold ${
+                    className={`text-xl sm:text-2xl font-extrabold mt-3 ${
                       isLight ? 'text-slate-950' : 'text-white'
                     }`}
                   >
@@ -4261,12 +4261,12 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   type="button"
                   onClick={() => setLightboxOpen(true)}
                   aria-label={`View full photo of ${selectedRink.name}`}
-                  className="block relative h-32 sm:h-36 w-full text-left cursor-zoom-in"
+                  className="block relative h-44 sm:h-56 w-full text-left cursor-zoom-in"
                 >
                   <img
                     src={selectedRink.exterior_image_url}
                     alt={`${selectedRink.name} exterior`}
-                    className="w-full h-full object-cover object-[50%_35%]"
+                    className="w-full h-full object-cover"
                     loading="lazy"
                   />
                 </button>
