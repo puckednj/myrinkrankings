@@ -4853,10 +4853,20 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                                     .filter(
                                       (part) =>
                                         part &&
-                                        !/^(on-?site|full pro shop|pro shop on-?site|basic counter only)\b/i.test(part)
+                                        !/^(on-?site|full pro shop|pro shop on-?site|basic counter only)\b/i.test(part) &&
+                                        !/\b(?:gear|sharpening|pro\s*shop)\b/i.test(part)
                                     )
                                     .join('; ');
-                                  const chosen = (offSiteOnly || withoutFirstTimer).replace(/(?:under\s+5|<\s*5)\s*mins?\s*away/gi, '~1–2 mins away').replace(/<\s*5/g, '~1–2');
+                                  const baseText = (offSiteOnly || withoutFirstTimer)
+                                    .replace(/(?:under\s+5|<\s*5)\s*mins?\s*away/gi, '~1–2 mins away')
+                                    .replace(/<\s*5/g, '~1–2')
+                                    .replace(/^(?:local\s+)?(food\s*&\s*coffee)/i, 'Food & coffee')
+                                    .replace(/\b1\s*mins?\b/gi, '1 min')
+                                    .replace(/\b(\d+(?:[–-]\d+)?)\s*min\s*away/gi, '$1 mins away')
+                                    .trim();
+                                  const chosen = /mins?\s*away/i.test(baseText)
+                                    ? baseText
+                                    : `${baseText} (~5–10 mins away)`;
                                   return chosen.charAt(0).toUpperCase() + chosen.slice(1);
                                 })()}
                               </span>
