@@ -778,7 +778,6 @@ export default function App() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
   const [showHoursModal, setShowHoursModal] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [hoursFocus, setHoursFocus] = useState('all');
   const [activeCategory, setActiveCategory] = useState(null);
   const [expandRinkAlerts, setExpandRinkAlerts] = useState(false);
@@ -957,7 +956,6 @@ export default function App() {
       }
       if (showHoursModal) {
         setShowHoursModal(false);
-    setLightboxOpen(false);
         return;
       }
       if (selectedRink) {
@@ -2392,7 +2390,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
     setShowLiveReportsModal(false);
     setSelectedRink(rink);
     setShowHoursModal(false);
-    setLightboxOpen(false);
     setActiveCategory(null);
     setExpandRinkAlerts(false);
     setExpandRinkSessions(false);
@@ -2402,7 +2399,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
   const closeRinkSheet = () => {
     setSelectedRink(null);
     setShowHoursModal(false);
-    setLightboxOpen(false);
     setActiveCategory(null);
     setExpandRinkAlerts(false);
     setExpandRinkSessions(false);
@@ -2436,7 +2432,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
 
   const closeHoursPopup = () => {
     setShowHoursModal(false);
-    setLightboxOpen(false);
     popModalHistory();
   };
 
@@ -4257,19 +4252,14 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
               }`}
             >
               {selectedRink.exterior_image_url ? (
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  aria-label={`View full photo of ${selectedRink.name}`}
-                  className="block relative h-44 sm:h-56 w-full text-left cursor-zoom-in"
-                >
+                <div className="relative h-44 sm:h-56 w-full">
                   <img
                     src={selectedRink.exterior_image_url}
                     alt={`${selectedRink.name} exterior`}
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
-                </button>
+                </div>
               ) : (
                 <div className="p-3.5 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -5245,34 +5235,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
       )}
 
       {/* ===================================================================== */}
-            {/* EXTERIOR PHOTO LIGHTBOX */}
-      {selectedRink && lightboxOpen && selectedRink.exterior_image_url && (
-        <div
-          onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full max-h-[88vh] flex items-center justify-center"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(false)}
-              aria-label="Close full photo"
-              className="absolute top-3 right-3 z-10 p-2.5 rounded-full bg-black/75 hover:bg-black text-white border border-white/15 transition"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <img
-              src={selectedRink.exterior_image_url}
-              alt={`${selectedRink.name} full view`}
-              className="max-h-[85vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
-            />
-          </div>
-        </div>
-      )}
-
-{/* FACILITY & AMENITY HOURS POPUP MODAL                                  */}
+      {/* FACILITY & AMENITY HOURS POPUP MODAL                                  */}
       {/* ===================================================================== */}
       {selectedRink && showHoursModal && (
         <div
