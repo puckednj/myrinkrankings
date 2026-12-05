@@ -5167,7 +5167,16 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           })()}
                           {(s.booking_url || s.source_url) && (
                             <a
-                              href={s.booking_url || s.source_url}
+                              href={(() => {
+                                const rawUrl = s.booking_url || s.source_url;
+                                if (!s.session_date || !/daysmartrecreation\.com|event-registration/i.test(rawUrl)) {
+                                  return rawUrl;
+                                }
+                                if (/[?&]date=\d{4}-\d{2}-\d{2}/.test(rawUrl)) {
+                                  return rawUrl.replace(/([?&]date=)\d{4}-\d{2}-\d{2}/, `$1${s.session_date}`);
+                                }
+                                return `${rawUrl}${rawUrl.includes('?') ? '&' : '?'}date=${encodeURIComponent(s.session_date)}`;
+                              })()}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
