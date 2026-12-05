@@ -1,0 +1,422 @@
+[
+  {
+    "state": "NY",
+    "rink": "LeFrak Center at Lakeside",
+    "url": "https://lakeside.prospectpark.org/master-schedule/",
+    "matched": true,
+    "chars": 34434
+  },
+  {
+    "state": "NY",
+    "rink": "LeFrak Center at Lakeside",
+    "url": "https://lakeside.prospectpark.org/master-schedule/oval-rink-activities/",
+    "matched": true,
+    "chars": 34459
+  },
+  {
+    "state": "NY",
+    "rink": "LeFrak Center at Lakeside",
+    "url": "https://lakeside.prospectpark.org/master-schedule/rink-activities/",
+    "matched": true,
+    "chars": 34460
+  },
+  {
+    "state": "PA",
+    "rink": "Ice Line Quad Rinks",
+    "url": "https://icelinequadrinks.com/public-events/open-hockey/",
+    "matched": true,
+    "chars": 83296
+  },
+  {
+    "state": "PA",
+    "rink": "Ice Line Quad Rinks",
+    "url": "https://icelinequadrinks.com/public-events/rink-schedule/",
+    "matched": true,
+    "chars": 37388
+  },
+  {
+    "state": "PA",
+    "rink": "Ice Line Quad Rinks",
+    "url": "https://icelinequadrinks.com/leagues/youth-leagues/middle-school-league/schedule-standings/",
+    "matched": true,
+    "chars": 39272
+  },
+  {
+    "state": "CT",
+    "rink": "Champions Skating Center",
+    "url": "https://www.championsskatingcenter.com/hockey",
+    "matched": true,
+    "chars": 15142
+  },
+  {
+    "state": "CT",
+    "rink": "Champions Skating Center",
+    "url": "https://www.championsskatingcenter.com/foundry-adult-hockey",
+    "matched": true,
+    "chars": 11785
+  },
+  {
+    "state": "CT",
+    "rink": "Champions Skating Center",
+    "url": "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/2937/season/FINAL%20CALL%20FOR%20LIL%20CHAMPS/149279",
+    "matched": false,
+    "chars": 47624
+  },
+  {
+    "state": "NY",
+    "rink": "Paddock Chevrolet Ice Arena",
+    "url": "https://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1/1/2026&To=12/31/2026",
+    "matched": false,
+    "chars": 24358
+  },
+  {
+    "state": "NY",
+    "rink": "Paddock Chevrolet Ice Arena",
+    "url": "http://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1%2f1%2f2021&To=12%2f31%2f2021",
+    "matched": false,
+    "error": "timed out"
+  },
+  {
+    "state": "NY",
+    "rink": "Paddock Chevrolet Ice Arena",
+    "url": "https://www.tonawanda.ny.us/community/community-calendar.html",
+    "matched": false,
+    "chars": 16923
+  },
+  {
+    "state": "CT",
+    "rink": "East Haven Veterans Memorial Rink",
+    "url": "https://www.easthaven-ct.gov/Calendar.aspx?EID=934",
+    "matched": false,
+    "chars": 41732
+  },
+  {
+    "state": "CT",
+    "rink": "East Haven Veterans Memorial Rink",
+    "url": "https://www.easthaven-ct.gov/Calendar.aspx?EID=987",
+    "matched": false,
+    "chars": 41769
+  },
+  {
+    "state": "CT",
+    "rink": "East Haven Veterans Memorial Rink",
+    "url": "https://www.easthaven-ct.gov/Calendar.aspx?EID=769",
+    "matched": false,
+    "chars": 41725
+  },
+  {
+    "state": "PA",
+    "rink": "Class of 1923 Arena",
+    "url": "https://icerink.business-services.upenn.edu/calendar-page",
+    "matched": true,
+    "chars": 4374
+  },
+  {
+    "state": "PA",
+    "rink": "Class of 1923 Arena",
+    "url": "https://icerink.business-services.upenn.edu/ice-hockey",
+    "matched": true,
+    "chars": 4677
+  },
+  {
+    "state": "PA",
+    "rink": "Class of 1923 Arena",
+    "url": "https://icerink.business-services.upenn.edu/ice-hockey/adult-league",
+    "matched": true,
+    "chars": 5940
+  },
+  {
+    "state": "CT",
+    "rink": "Newington Arena",
+    "url": "https://www.newingtonarena.com/public-skate",
+    "matched": false,
+    "chars": 11516
+  },
+  {
+    "state": "CT",
+    "rink": "Newington Arena",
+    "url": "https://www.newingtonarena.com/travel-hockey",
+    "matched": false,
+    "chars": 11894
+  },
+  {
+    "state": "CT",
+    "rink": "Newington Arena",
+    "url": "https://www.newingtonarena.com/spring-hockey",
+    "matched": false,
+    "chars": 9829
+  },
+  {
+    "state": "CT",
+    "rink": "Wings Arena",
+    "url": "https://www.wingsarena.com/icehockey",
+    "matched": true,
+    "chars": 1000207
+  },
+  {
+    "state": "CT",
+    "rink": "Wings Arena",
+    "url": "https://www.wingsarena.com/adult-hockey-classes",
+    "matched": true,
+    "chars": 995866
+  },
+  {
+    "state": "CT",
+    "rink": "Wings Arena",
+    "url": "https://www.wingsarena.com/womens-adult-hockey-classes",
+    "matched": true,
+    "chars": 994406
+  },
+  {
+    "state": "CT",
+    "rink": "South Windsor Arena",
+    "url": "https://www.register.southwindsorarena.com/program/open-hockey/32612",
+    "matched": true,
+    "chars": 8487
+  },
+  {
+    "state": "CT",
+    "rink": "South Windsor Arena",
+    "url": "https://www.register.southwindsorarena.com/program/public-skate/32769",
+    "matched": true,
+    "chars": 7941
+  },
+  {
+    "state": "CT",
+    "rink": "South Windsor Arena",
+    "url": "https://www.register.southwindsorarena.com/program/stick-time-pickup-hockey/35652",
+    "matched": true,
+    "chars": 8404
+  },
+  {
+    "state": "NY",
+    "rink": "City Ice Pavilion",
+    "url": "https://cityicepavilion.com/master-schedule/",
+    "matched": true,
+    "chars": 41054
+  },
+  {
+    "state": "NY",
+    "rink": "City Ice Pavilion",
+    "url": "https://cityicepavilion.com/youth-hockey-programs/",
+    "matched": true,
+    "chars": 43926
+  },
+  {
+    "state": "NY",
+    "rink": "City Ice Pavilion",
+    "url": "https://cityicepavilion.com/youth-hockey-holiday-clinic/",
+    "matched": true,
+    "chars": 42973
+  },
+  {
+    "state": "NY",
+    "rink": "Cornerstone CFCU Arena",
+    "url": "https://www.cornerstoneicearena.com/calendar",
+    "matched": true,
+    "chars": 737209
+  },
+  {
+    "state": "NY",
+    "rink": "Cornerstone CFCU Arena",
+    "url": "https://www.cornerstoneicearena.com/adult-hockey",
+    "matched": true,
+    "chars": 880279
+  },
+  {
+    "state": "NY",
+    "rink": "Cornerstone CFCU Arena",
+    "url": "https://www.cornerstoneicearena.com/sled-hockey",
+    "matched": true,
+    "chars": 797583
+  },
+  {
+    "state": "NY",
+    "rink": "Northwest Arena",
+    "url": "https://northwestarena.com/calendar/",
+    "matched": true,
+    "chars": 252054
+  },
+  {
+    "state": "NY",
+    "rink": "Northwest Arena",
+    "url": "https://northwestarena.com/portfolio-item/hockey/",
+    "matched": true,
+    "chars": 172042
+  },
+  {
+    "state": "NY",
+    "rink": "Northwest Arena",
+    "url": "https://northwestarena.com/events/family-public-skate-2/",
+    "matched": true,
+    "chars": 112310
+  },
+  {
+    "state": "CT",
+    "rink": "Bolton Ice Palace",
+    "url": "https://www.boltonicepalace.com/public-skate",
+    "matched": true,
+    "chars": 11651
+  },
+  {
+    "state": "CT",
+    "rink": "Bolton Ice Palace",
+    "url": "https://www.boltonicepalace.com/take-a-shot-at-hockey",
+    "matched": true,
+    "chars": 11784
+  },
+  {
+    "state": "CT",
+    "rink": "Bolton Ice Palace",
+    "url": "https://www.boltonicepalace.com/hockey",
+    "matched": true,
+    "chars": 13749
+  },
+  {
+    "state": "PA",
+    "rink": "Palmer Imaging Arena",
+    "url": "https://www.palmerimagingarena.com/public-skate",
+    "matched": true,
+    "chars": 12027
+  },
+  {
+    "state": "PA",
+    "rink": "Palmer Imaging Arena",
+    "url": "https://www.palmerimagingarena.com/little-penguins-learn-to-play-hockey",
+    "matched": true,
+    "chars": 11443
+  },
+  {
+    "state": "PA",
+    "rink": "Palmer Imaging Arena",
+    "url": "https://www.palmerimagingarena.com/hockey",
+    "matched": true,
+    "chars": 19044
+  },
+  {
+    "state": "PA",
+    "rink": "Revolution Ice Gardens",
+    "url": "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/6655",
+    "matched": false,
+    "chars": 5082
+  },
+  {
+    "state": "PA",
+    "rink": "Revolution Ice Gardens",
+    "url": "https://revolutionicegardens.com/hockey",
+    "matched": true,
+    "chars": 15260
+  },
+  {
+    "state": "PA",
+    "rink": "Revolution Ice Gardens",
+    "url": "https://revolutionicegardens.com/foundry-adult-hockey",
+    "matched": true,
+    "chars": 12524
+  },
+  {
+    "state": "PA",
+    "rink": "cfsbank Event Center",
+    "url": "https://www.cfsbankeventcenter.com/hockey",
+    "matched": true,
+    "chars": 12674
+  },
+  {
+    "state": "PA",
+    "rink": "cfsbank Event Center",
+    "url": "https://www.cfsbankeventcenter.com/little-penguins-learn-to-play-hockey",
+    "matched": true,
+    "chars": 11390
+  },
+  {
+    "state": "PA",
+    "rink": "cfsbank Event Center",
+    "url": "https://www.cfsbankeventcenter.com/foundry-adult-hockey",
+    "matched": true,
+    "chars": 12360
+  },
+  {
+    "state": "NY",
+    "rink": "McCann Ice Arena",
+    "url": "https://www.icetimesports.org/mccann-ice-arena/adult-hockey-league",
+    "matched": true,
+    "chars": 3898
+  },
+  {
+    "state": "NY",
+    "rink": "McCann Ice Arena",
+    "url": "https://www.icetimesports.org/maccann-hockey-programs/open-hockey",
+    "matched": true,
+    "chars": 4487
+  },
+  {
+    "state": "NY",
+    "rink": "McCann Ice Arena",
+    "url": "https://www.icetimesports.org/maccann-hockey-programs/stick-time",
+    "matched": true,
+    "chars": 4486
+  },
+  {
+    "state": "PA",
+    "rink": "Printscape Arena at Southpointe",
+    "url": "https://www.printscapearena.com/hockey",
+    "matched": true,
+    "chars": 14757
+  },
+  {
+    "state": "PA",
+    "rink": "Printscape Arena at Southpointe",
+    "url": "https://www.printscapearena.com/little-penguins-learn-to-play-hockey",
+    "matched": true,
+    "chars": 11463
+  },
+  {
+    "state": "PA",
+    "rink": "Printscape Arena at Southpointe",
+    "url": "https://www.printscapearena.com/foundry-adult-hockey",
+    "matched": true,
+    "chars": 12274
+  },
+  {
+    "state": "CT",
+    "rink": "Milford Ice Pavilion",
+    "url": "https://www.milfordice.com/public-skate",
+    "matched": false,
+    "chars": 11676
+  },
+  {
+    "state": "CT",
+    "rink": "Milford Ice Pavilion",
+    "url": "https://www.milfordice.com/hockey",
+    "matched": true,
+    "chars": 16039
+  },
+  {
+    "state": "CT",
+    "rink": "Milford Ice Pavilion",
+    "url": "https://www.milfordice.com/foundry-adult-hockey",
+    "matched": false,
+    "chars": 12348
+  },
+  {
+    "state": "CT",
+    "rink": "RoseGarden Ice Arena",
+    "url": "https://rosegardenicearena.com/public-skate/",
+    "matched": true,
+    "chars": 29461
+  },
+  {
+    "state": "CT",
+    "rink": "RoseGarden Ice Arena",
+    "url": "https://rosegardenicearena.com/hockey/",
+    "matched": true,
+    "chars": 25888
+  },
+  {
+    "state": "CT",
+    "rink": "RoseGarden Ice Arena",
+    "url": "https://rosegardenicearena.com/hockey/stick-timepick-up/",
+    "matched": true,
+    "chars": 26813
+  }
+]

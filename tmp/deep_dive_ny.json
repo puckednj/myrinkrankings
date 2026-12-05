@@ -1,0 +1,885 @@
+[
+  {
+    "id": 122,
+    "name": "Abe Stark Sports Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 130,
+    "name": "Albany County Hockey Facility",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 149,
+    "name": "Allyn Arena",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 120,
+    "name": "Aviator Sports and Events Center",
+    "status": "err:RemoteDisconnected",
+    "links": []
+  },
+  {
+    "id": 128,
+    "name": "Bear Mountain Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 131,
+    "name": "Bethlehem Area YMCA",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 27,
+    "name": "Brewster Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.brewstericearena.com/session-schedule",
+      "https://www.brewstericearena.com/hockey-tournaments",
+      "https://www.brewstericearena.com/hockey-tryouts",
+      "https://skatebrewster.com/",
+      "https://www.brewstericearena.com/youth-travel-hockey",
+      "https://www.brewstericearena.com/hockey-clinics",
+      "https://www.brewstericearena.com/hockey-summer-camp",
+      "https://www.brewstericearena.com/private-hockey-lessons",
+      "https://tlhockey.com/",
+      "https://www.jrcolonialhockey.net/"
+    ]
+  },
+  {
+    "id": 166,
+    "name": "Buffalo RiverWorks",
+    "status": "err:RemoteDisconnected",
+    "links": []
+  },
+  {
+    "id": 112,
+    "name": "Cantiague Park Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 132,
+    "name": "Capital Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 25,
+    "name": "Chelsea Piers Sky Rink",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.chelseapiers.com/skyrink-chelsea/classes?sport=ice-hockey",
+      "https://www.chelseapiers.com/skyrink-chelsea/travel-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/10955",
+      "https://www.chelseapiers.com/skyrink-chelsea/leagues/adult-hockey",
+      "https://www.chelseapiers.com/sports/ice-hockey",
+      "https://www.learntoskateusa.com/",
+      "https://apps.daysmartrecreation.com/dash/x/?_gl=1*tsejv3*_gcl_au*MjEwNTU2MjU5NC4xNzg1MzU2NDYxLi0uLS4xNzg2MDUzODc0LjY2MzYxNjMyMi4xNzg2NzM5NjgwLjE3ODY3Mzk2Nzk.*_ga*Nzg1MTQ4NTYxLjE3ODUzNTY0NjE.*_ga_R57EXYYYBY*czE3ODY4MTM5ODEkbzIyJGcxJHQxNzg2ODE0MDM3JGo0JGwwJGgw",
+      "https://apps.daysmartrecreation.com/dash/x/?_gl=1*hgx2gs*_gcl_au*MjEwNTU2MjU5NC4xNzg1MzU2NDYxLi0uLS4xNzg2MDUzODc0LjY2MzYxNjMyMi4xNzg2NzM5NjgwLjE3ODY3Mzk2Nzk.*_ga*Nzg1MTQ4NTYxLjE3ODUzNTY0NjE.*_ga_R57EXYYYBY*czE3ODY4MTM5ODEkbzIyJGcxJHQxNzg2ODE0MDM3JGo0JGwwJGgw",
+      "https://bondsports.co/organization/507/form/2455"
+    ]
+  },
+  {
+    "id": 145,
+    "name": "Cicero Twin Rinks",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 119,
+    "name": "City Ice Pavilion",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://cityicepavilion.com/master-schedule/",
+      "https://cityicepavilion.com/youth-hockey-programs/",
+      "https://cityicepavilion.com/youth-hockey-holiday-clinic/",
+      "https://cityicepavilion.com/adult-hockey-league/",
+      "https://cityicepavilion.com/adult-learn-to-play-hockey/",
+      "https://cityicepavilion.com/adult-open-hockey/",
+      "https://www.cityicepavilion.com/faq-items/adult-hockey-faqs/",
+      "https://cityicepavilion.com/stick-and-puck-ice/",
+      "https://cityicepavilion.com/public-sessions/",
+      "https://apps.daysmartrecreation.com/dash/x/icepavilion/programs/27/level"
+    ]
+  },
+  {
+    "id": 308,
+    "name": "Clinton Arena",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 165,
+    "name": "Cornerstone CFCU Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.cornerstoneicearena.com/calendar",
+      "https://www.cornerstoneicearena.com/adult-hockey",
+      "https://www.cornerstoneicearena.com/sled-hockey",
+      "https://www.cornerstoneicearena.com/drop-in-hockey",
+      "https://www.cornerstoneicearena.com/lock-monsters-hockey",
+      "https://www.cornerstoneicearena.com/novice-hockey",
+      "https://www.cornerstoneicearena.com/hockey-tournaments",
+      "https://www.cornerstoneicearena.com/travel-hockey",
+      "https://www.cornerstoneicearena.com/summer-youth-hockey",
+      "https://www.cornerstoneicearena.com/canal-sharks-hockey"
+    ]
+  },
+  {
+    "id": 169,
+    "name": "Dwyer Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://dwyer.niagara.edu/hockey/",
+      "https://purpleeagles.com/sports/mens-ice-hockey"
+    ]
+  },
+  {
+    "id": 125,
+    "name": "Ebersole Ice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 115,
+    "name": "Emile Francis Memorial Ice Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.longbeachny.gov/seniorcalendar",
+      "https://alertlongbeachny.genasys.com/portal/en",
+      "https://www.longbeachny.gov/vertical/sites/%7BC3C1054A-3D3A-41B3-8896-814D00B86D2A%7D/uploads/1119-4013_City_of_Long_Beach_TRANSPO_BROCHURE_UPDATED.pdf",
+      "https://www.longbeachny.gov/vertical/sites/%7BC3C1054A-3D3A-41B3-8896-814D00B86D2A%7D/uploads/THANKS_LB.pdf",
+      "https://www.islandershighschoolhockey.net/"
+    ]
+  },
+  {
+    "id": 303,
+    "name": "Evarts Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 116,
+    "name": "Freeport Recreation Center Ice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.freeportny.gov/521/Sanitation-Schedule-by-Area"
+    ]
+  },
+  {
+    "id": 158,
+    "name": "Genesee Valley Sports Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://rochester.portal.us.empro.verintcloudservices.com/site/rochester/home",
+      "https://www.cityofrochester.gov/departments/department-environmental-services-des/refuse-and-recycling-collection-schedule-and-map",
+      "https://rochesterqa.portal.uspreview.empro.verintcloudservices.com/site/rochesterqa/home",
+      "https://eportal.cityofrochester.gov"
+    ]
+  },
+  {
+    "id": 160,
+    "name": "Geneva Recreation Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://genevany.portal.civicclerk.com/"
+    ]
+  },
+  {
+    "id": 304,
+    "name": "Gottesman Rink at the Davis Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 159,
+    "name": "Greater Canandaigua Civic Center",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 171,
+    "name": "Hamburg Town Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.townofhamburgny.gov/portal?portalpage=notifications?tab=alerts"
+    ]
+  },
+  {
+    "id": 163,
+    "name": "Holiday Twin Rinks",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.holidayrinks.com/spring-hockey-league",
+      "https://www.holidayrinks.com/skate-shoot",
+      "http://www.holidayrinks.com/page/show/3438061-ice-time-calendar",
+      "https://www.holidayrinks.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "Hommocks Park Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 135,
+    "name": "Houston Field House",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://rpiathletics.com/sports/baseball/schedule",
+      "https://rpiathletics.com/sports/mens-basketball/schedule",
+      "https://rpiathletics.com/sports/mens-cross-country/schedule",
+      "https://rpiathletics.com/sports/football/schedule",
+      "https://rpiathletics.com/sports/golf/schedule",
+      "https://rpiathletics.com/sports/mens-ice-hockey",
+      "https://x.com/@RPI_Hockey",
+      "https://instagram.com/rpi_mhockey",
+      "https://rpiathletics.com/sports/mens-ice-hockey/schedule",
+      "https://rpiathletics.com/sports/mens-ice-hockey/roster"
+    ]
+  },
+  {
+    "id": 168,
+    "name": "Hyde Park Ice Pavilion",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 39,
+    "name": "Ice Time Sports Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 307,
+    "name": "Ira S. Wilson Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://geneseoknights.com/sports/mens-basketball/schedule",
+      "https://geneseoknights.com/sports/womens-basketball/schedule",
+      "https://geneseoknights.com/sports/mens-cross-country/schedule",
+      "https://geneseoknights.com/sports/womens-cross-country/schedule",
+      "https://geneseoknights.com/sports/equestrian/schedule",
+      "https://geneseoknights.com/sports/field-hockey",
+      "https://instagram.com/GeneseoFieldHockey",
+      "https://geneseoknights.com/sports/field-hockey/schedule",
+      "https://geneseoknights.com/sports/field-hockey/roster",
+      "https://geneseoknights.com/sports/field-hockey/archives"
+    ]
+  },
+  {
+    "id": 150,
+    "name": "JM McDonald Sports Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.jmmcomplex.com/ice-hockey",
+      "https://www.jmmcomplex.com/public-skate",
+      "https://www.jmmcomplex.com/skate-n-shoot",
+      "https://www.jmmcomplex.com/rock-n-skate",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.builderBoxSizingBorderBox%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Other&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.jmmcomplex.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=true&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en&metaSiteId=e36d81cd-3d89-4e23-9c0b-1b7d08c97502&module=thunderbolt-features&originalLanguage=en&pageId=c39d99_40a41373e2e0503001967ba64e77da3e_7278.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=32703df7-1847-4716-ab94-952edeb81bfd&siteRevision=7278&staticHTMLComponentUrl=https%3A%2F%2Fwww-jmmcomplex-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.builderBoxSizingBorderBox%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Other&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.jmmcomplex.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=true&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en&metaSiteId=e36d81cd-3d89-4e23-9c0b-1b7d08c97502&module=thunderbolt-features&originalLanguage=en&pageId=c39d99_245cf505f374cb3f252ae2b2dc8db412_7274.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=32703df7-1847-4716-ab94-952edeb81bfd&siteRevision=7278&staticHTMLComponentUrl=https%3A%2F%2Fwww-jmmcomplex-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.jmmcomplex.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=true&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en&metaSiteId=e36d81cd-3d89-4e23-9c0b-1b7d08c97502&module=thunderbolt-platform&originalLanguage=en&pageId=c39d99_40a41373e2e0503001967ba64e77da3e_7278.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=32703df7-1847-4716-ab94-952edeb81bfd&siteRevision=7278&staticHTMLComponentUrl=https%3A%2F%2Fwww-jmmcomplex-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.jmmcomplex.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=true&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en&metaSiteId=e36d81cd-3d89-4e23-9c0b-1b7d08c97502&module=thunderbolt-platform&originalLanguage=en&pageId=c39d99_245cf505f374cb3f252ae2b2dc8db412_7274.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=32703df7-1847-4716-ab94-952edeb81bfd&siteRevision=7278&staticHTMLComponentUrl=https%3A%2F%2Fwww-jmmcomplex-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 147,
+    "name": "John Dunn Ice Arena at Meachem Park",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 144,
+    "name": "Kennedy Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 129,
+    "name": "Kiwanis Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.kiwanisicearena.com/public-sessions",
+      "https://www.kiwanisicearena.com/hockey",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5711.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.kiwanisicearena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=1bf34dd3-9aa1-4077-8a8e-4cc4bd27368b&module=thunderbolt-features&originalLanguage=en&pageId=6a45bf_380f0ac5ca878496d386c4ead9996aa6_1873.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=e9dc2c45-f187-40fb-8604-3dc8ce77c40f&siteRevision=1873&staticHTMLComponentUrl=https%3A%2F%2Fwww-kiwanisicearena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5711.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.kiwanisicearena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=1bf34dd3-9aa1-4077-8a8e-4cc4bd27368b&module=thunderbolt-features&originalLanguage=en&pageId=6a45bf_3cfc14cfacdf954c88ca5c4409c304c5_1872.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=e9dc2c45-f187-40fb-8604-3dc8ce77c40f&siteRevision=1873&staticHTMLComponentUrl=https%3A%2F%2Fwww-kiwanisicearena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5711.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.kiwanisicearena.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=1bf34dd3-9aa1-4077-8a8e-4cc4bd27368b&module=thunderbolt-platform&originalLanguage=en&pageId=6a45bf_380f0ac5ca878496d386c4ead9996aa6_1873.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=e9dc2c45-f187-40fb-8604-3dc8ce77c40f&siteRevision=1873&staticHTMLComponentUrl=https%3A%2F%2Fwww-kiwanisicearena-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5711.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.kiwanisicearena.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=1bf34dd3-9aa1-4077-8a8e-4cc4bd27368b&module=thunderbolt-platform&originalLanguage=en&pageId=6a45bf_3cfc14cfacdf954c88ca5c4409c304c5_1872.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=e9dc2c45-f187-40fb-8604-3dc8ce77c40f&siteRevision=1873&staticHTMLComponentUrl=https%3A%2F%2Fwww-kiwanisicearena-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 136,
+    "name": "Knickerbacker Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.troyny.gov/1403/Holiday-Schedule"
+    ]
+  },
+  {
+    "id": 138,
+    "name": "Lake Placid Olympic Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 155,
+    "name": "Lakeshore Hockey Arena",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 151,
+    "name": "LECOM Event Center",
+    "status": "ok",
+    "text_match": true,
+    "links": []
+  },
+  {
+    "id": 161,
+    "name": "LECOM Harborcenter",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13561/season/Varsity%20-%202026%20Catholic%20Hockey%20Season/105930/competition?tab=standings",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13561/season/JV%20-%202026%20Catholic%20Hockey%20Season/105929/competition?tab=standings",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/11839",
+      "https://www.hockeyshift.com",
+      "https://admin.hockeyshift.com"
+    ]
+  },
+  {
+    "id": 121,
+    "name": "LeFrak Center at Lakeside",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://lakeside.prospectpark.org/master-schedule/",
+      "https://lakeside.prospectpark.org/master-schedule/oval-rink-activities/",
+      "https://lakeside.prospectpark.org/master-schedule/rink-activities/",
+      "https://lakeside.prospectpark.org/activity/adult-public-skate/",
+      "https://lakeside.prospectpark.org/activity/public-ice-skate/",
+      "https://lakeside.prospectpark.org/activity-category/hockey/",
+      "https://lakeside.prospectpark.org/activity/open-hockey/",
+      "https://lakeside.prospectpark.org/activity/stick-and-puck/",
+      "https://lakeside.prospectpark.org/activity/adult-hockey-faq/",
+      "https://lakeside.prospectpark.org/activity/skaterobics/"
+    ]
+  },
+  {
+    "id": 146,
+    "name": "Lysander Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://sporthiatus.com/how-to-build-a-realistic-wellness-routine-that-actually-sticks/"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "McCann Ice Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.icetimesports.org/mccann-ice-arena/adult-hockey-league",
+      "https://www.icetimesports.org/maccann-hockey-programs/open-hockey",
+      "https://www.icetimesports.org/maccann-hockey-programs/stick-time",
+      "https://www.icetimesports.org/maccann-hockey-programs/in-house-league",
+      "https://www.marist.edu/clubs/ice-hockey",
+      "https://www.arlingtonhockeyclub.com/",
+      "https://www.jjpuck.com/",
+      "https://www.icetimesports.org/mccann-figure-skating-programs/learn-to-skate",
+      "https://www.icetimesports.org/mccann-ice-arena/hockey"
+    ]
+  },
+  {
+    "id": 134,
+    "name": "Messa Rink at Achilles Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://unionathletics.com/sports/baseball/schedule",
+      "https://unionathletics.com/sports/mens-basketball/schedule",
+      "https://unionathletics.com/sports/womens-basketball/schedule",
+      "https://unionathletics.com/sports/mens-cross-country/schedule",
+      "https://unionathletics.com/sports/womens-cross-country/schedule",
+      "https://unionathletics.com/sports/field-hockey",
+      "https://www.facebook.com/UnionFieldHockey/?fref=ts",
+      "https://unionathletics.com/sports/field-hockey/schedule",
+      "https://unionathletics.com/sports/field-hockey/roster",
+      "https://unionathletics.com/sports/field-hockey/archives"
+    ]
+  },
+  {
+    "id": 126,
+    "name": "Murray's Skating Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 306,
+    "name": "Nassau Veterans Memorial Coliseum",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.nassaucoliseum.com/events/calendar"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Newbridge Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 162,
+    "name": "Northtown Center at Amherst",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 32,
+    "name": "Northwell Health Ice Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.northwellhealthicecenter.com/hockeyprograms",
+      "https://www.northwellhealthicecenter.com/learntoskate",
+      "https://www.nhl.com/islanders/schedule",
+      "https://assets.ngin.com/attachments/privacy_policy/b1a5-261/NyI_Privacy_Policy.pdf"
+    ]
+  },
+  {
+    "id": 172,
+    "name": "Northwest Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://northwestarena.com/calendar/",
+      "https://northwestarena.com/portfolio-item/hockey/",
+      "https://northwestarena.com/events/family-public-skate-2/",
+      "https://northwestarena.com/events/drop-in-hockey-northwest-arena-2/",
+      "https://fareharbor.com/embeds/book/northwestarena/items/668635/calendar/?flow=no&",
+      "https://fareharbor.com/embeds/book/northwestarena/items/674338/calendar/?flow=no&"
+    ]
+  },
+  {
+    "id": 173,
+    "name": "Olean Recreation Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 291,
+    "name": "Paddock Chevrolet Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1/1/2026&amp;To=12/31/2026",
+      "http://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1%2f1%2f2021&amp;To=12%2f31%2f2021",
+      "https://www.tonawanda.ny.us/government/tax-calendar.html",
+      "https://www.tonawanda.ny.us/community/community-calendar.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/youth-senior-calendar.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/schedules-standings.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/senior-calendar-bulletin.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/hockey.html",
+      "https://survey123.arcgis.com/share/76ee0549c30d41a5b3a605f431b0da17?portalUrl=https://gis1.tonawanda.ny.us/portal",
+      "https://survey123.arcgis.com/share/39dba49133d54b3182274d9b0bb01fe0?portalUrl=https://gis1.tonawanda.ny.us/portal"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Palisades Center Ice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://palisadescentericerink.com/skates-exchange/",
+      "https://palisadescentericerink.com/ice-hockey/hockey-clinics/",
+      "https://palisadescentericerink.com/ice-hockey/hockey-coaching/",
+      "https://palisadescentericerink.com/ice-hockey/",
+      "https://palisadescentericerink.com/skating-schedule/",
+      "https://palisadescentericerink.com/lessons/learn-to-skate-program/",
+      "https://palisadescentericerink.com/figure-skating/testing-sessions/"
+    ]
+  },
+  {
+    "id": 117,
+    "name": "Peconic Ice Rinks",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.facebook.com/peconichockey",
+      "https://www.instagram.com/peconichockeyfoundation",
+      "https://www.linkedin.com/company/peconichockey/",
+      "http://www.twitter.com/peconichockey",
+      "https://apps.daysmartrecreation.com/dash/x/",
+      "https://www.peconicicerinks.com/adulthockeyleague",
+      "https://www.peconicicerinks.com/adultopenhockey",
+      "https://www.peconicicerinks.com/stickandpuck",
+      "https://www.peconicicerinks.com/learntoskate",
+      "https://www.peconicicerinks.com/hockeyskating"
+    ]
+  },
+  {
+    "id": 167,
+    "name": "PNY North Sports Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.pnysportsarena.com/events-calendar",
+      "https://quakersicehockey.org/",
+      "https://www.pnysportsarena.com/copy-of-hockey-programs",
+      "https://apps.daysmartrecreation.com/dash/x/",
+      "https://apps.daysmartrecreation.com/dash/x/pnysportsarena/programs/level/248?facility_ids=1",
+      "http://www.quakersicehockey.org",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-features&originalLanguage=en&pageId=54241b_42e55fbe916b4b152fa361c3dc150d8f_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-features&originalLanguage=en&pageId=54241b_67a93d51ed03c0c93ffe264b4d264166_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-platform&originalLanguage=en&pageId=54241b_42e55fbe916b4b152fa361c3dc150d8f_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-platform&originalLanguage=en&pageId=54241b_67a93d51ed03c0c93ffe264b4d264166_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Port Washington Skating Center",
+    "status": "err:RemoteDisconnected",
+    "links": []
+  },
+  {
+    "id": 305,
+    "name": "Riverbank State Park Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 309,
+    "name": "Riverbend Ice Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 154,
+    "name": "Rochester Ice Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.rochestericecenter.com/publicskate",
+      "https://www.rochestericecenter.com/skateandshoot",
+      "https://www.rochestericecenter.com/homeschoolskates",
+      "https://www.rochestericecenter.com/hockeyacademy",
+      "http://www.perintonyouthhockey.org/",
+      "http://fairporthockey.org/",
+      "http://www.victorhockey.org/",
+      "https://sjfathletics.com/sports/mens-ice-hockey target=",
+      "https://www.rochestericecenter.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 139,
+    "name": "Saranac Lake Civic Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.saranaclakelearntoskate.com",
+      "https://www.saranaclakeciviccenter.com/ice-schedule-programs",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%22eb6b9bf8-c5d5-43ee-a392-b730d6faf2db%22%3A%22317%22%2C%2282037e39-c189-43ac-8c68-75621ab23560%22%3A%2296%22%2C%22bbf2074d-9a2c-4553-bc2c-e2f065bed974%22%3A%2213%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%7D&appDefinitionIdsWithCustomCss=%5B%2282037e39-c189-43ac-8c68-75621ab23560%22%5D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5711.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.saranaclakeciviccenter.org&fileId=c0c4453a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=512e6702-b18d-46c9-a82a-508342ec4298&module=thunderbolt-features&originalLanguage=en&pageId=45f8ea_cbdb6df521400eeb53ccb470f81ccfba_1567.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=357ec8a9-5d3a-46cc-9984-5f6c6aa6df92&siteRevision=1567&staticHTMLComponentUrl=https%3A%2F%2Fwww-saranaclakeciviccenter-org.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%22eb6b9bf8-c5d5-43ee-a392-b730d6faf2db%22%3A%22317%22%2C%2282037e39-c189-43ac-8c68-75621ab23560%22%3A%2296%22%2C%22bbf2074d-9a2c-4553-bc2c-e2f065bed974%22%3A%2213%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%7D&appDefinitionIdsWithCustomCss=%5B%2282037e39-c189-43ac-8c68-75621ab23560%22%5D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5711.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.saranaclakeciviccenter.org&fileId=c0c4453a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=512e6702-b18d-46c9-a82a-508342ec4298&module=thunderbolt-features&originalLanguage=en&pageId=45f8ea_ec7606f09af2e279ed50c3db01b595ad_1567.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=357ec8a9-5d3a-46cc-9984-5f6c6aa6df92&siteRevision=1567&staticHTMLComponentUrl=https%3A%2F%2Fwww-saranaclakeciviccenter-org.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%22eb6b9bf8-c5d5-43ee-a392-b730d6faf2db%22%3A%22317%22%2C%2282037e39-c189-43ac-8c68-75621ab23560%22%3A%2296%22%2C%22bbf2074d-9a2c-4553-bc2c-e2f065bed974%22%3A%2213%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%7D&appDefinitionIdsWithCustomCss=%5B%2282037e39-c189-43ac-8c68-75621ab23560%22%5D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5711.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.saranaclakeciviccenter.org&fileId=b65bdb73.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=512e6702-b18d-46c9-a82a-508342ec4298&module=thunderbolt-platform&originalLanguage=en&pageId=45f8ea_cbdb6df521400eeb53ccb470f81ccfba_1567.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=357ec8a9-5d3a-46cc-9984-5f6c6aa6df92&siteRevision=1567&staticHTMLComponentUrl=https%3A%2F%2Fwww-saranaclakeciviccenter-org.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%22eb6b9bf8-c5d5-43ee-a392-b730d6faf2db%22%3A%22317%22%2C%2282037e39-c189-43ac-8c68-75621ab23560%22%3A%2296%22%2C%22bbf2074d-9a2c-4553-bc2c-e2f065bed974%22%3A%2213%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%7D&appDefinitionIdsWithCustomCss=%5B%2282037e39-c189-43ac-8c68-75621ab23560%22%5D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5711.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.saranaclakeciviccenter.org&fileId=b65bdb73.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=512e6702-b18d-46c9-a82a-508342ec4298&module=thunderbolt-platform&originalLanguage=en&pageId=45f8ea_ec7606f09af2e279ed50c3db01b595ad_1567.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=357ec8a9-5d3a-46cc-9984-5f6c6aa6df92&siteRevision=1567&staticHTMLComponentUrl=https%3A%2F%2Fwww-saranaclakeciviccenter-org.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 133,
+    "name": "Saratoga Springs Ice Rinks",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 157,
+    "name": "Scottsville Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.scottsvilleicearena.com/calendar",
+      "https://www.scottsvilleicearena.com/open-skate",
+      "https://www.scottsvilleicearena.com/skate-n-shoot",
+      "https://www.scottsvilleicearena.com/learn-to-skate",
+      "https://www.churchvillehockey.org/teams/?u=SAINTSHOCKEY&amp;s=hockey",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Studio&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.scottsvilleicearena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isResponsive=true&isTrackClicksAnalyticsEnabled=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=47c4c5ea-2a6e-43dc-a544-710055686f13&module=thunderbolt-features&originalLanguage=en&pageId=489cbc_c2e0b9cb57df5c746322d8aba2a661a9_494.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=6358ee45-8587-41f3-9084-ad21fdfad6f4&siteRevision=494&staticHTMLComponentUrl=https%3A%2F%2Fwww-scottsvilleicearena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Studio&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.scottsvilleicearena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isResponsive=true&isTrackClicksAnalyticsEnabled=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=47c4c5ea-2a6e-43dc-a544-710055686f13&module=thunderbolt-features&originalLanguage=en&pageId=489cbc_4c271e467042ceb56e887e2c440aface_494.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=6358ee45-8587-41f3-9084-ad21fdfad6f4&siteRevision=494&staticHTMLComponentUrl=https%3A%2F%2Fwww-scottsvilleicearena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Studio&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.scottsvilleicearena.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isHttps=true&isInSeo=false&isPremiumDomain=true&isResponsive=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=47c4c5ea-2a6e-43dc-a544-710055686f13&module=thunderbolt-platform&originalLanguage=en&pageId=489cbc_4c271e467042ceb56e887e2c440aface_494.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=6358ee45-8587-41f3-9084-ad21fdfad6f4&siteRevision=494&staticHTMLComponentUrl=https%3A%2F%2Fwww-scottsvilleicearena-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 148,
+    "name": "Shove Park Ice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.camillusrecreation.com/camillus-youth-hockey-association",
+      "https://calendar.google.com/calendar/embed?src=camillusparksrec%40gmail.com&ctz=America%2FNew_York",
+      "https://editor.wix.com/html/editor/web/renderer/edit/94ca95d6-ea20-43e4-8adc-f2df1ce2a711?metaSiteId=f0d7c279-3cda-4632-a190-4ea16b40a1e0&amp;editorSessionId=a397ad58-4118-41d0-94ac-65ad8a10e4e3",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.camillusrecreation.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=f0d7c279-3cda-4632-a190-4ea16b40a1e0&module=thunderbolt-features&originalLanguage=en&pageId=91d86a_2ee424b8048f89986a2b9a54fe9b3eee_3870.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=94ca95d6-ea20-43e4-8adc-f2df1ce2a711&siteRevision=3870&staticHTMLComponentUrl=https%3A%2F%2Fwww-camillusrecreation-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.camillusrecreation.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=f0d7c279-3cda-4632-a190-4ea16b40a1e0&module=thunderbolt-features&originalLanguage=en&pageId=91d86a_f129e8ea81fb9e8b030eff1a0ae209d4_3862.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=94ca95d6-ea20-43e4-8adc-f2df1ce2a711&siteRevision=3870&staticHTMLComponentUrl=https%3A%2F%2Fwww-camillusrecreation-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.camillusrecreation.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=f0d7c279-3cda-4632-a190-4ea16b40a1e0&module=thunderbolt-platform&originalLanguage=en&pageId=91d86a_2ee424b8048f89986a2b9a54fe9b3eee_3870.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=94ca95d6-ea20-43e4-8adc-f2df1ce2a711&siteRevision=3870&staticHTMLComponentUrl=https%3A%2F%2Fwww-camillusrecreation-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.camillusrecreation.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=f0d7c279-3cda-4632-a190-4ea16b40a1e0&module=thunderbolt-platform&originalLanguage=en&pageId=91d86a_f129e8ea81fb9e8b030eff1a0ae209d4_3862.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=true&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=94ca95d6-ea20-43e4-8adc-f2df1ce2a711&siteRevision=3870&staticHTMLComponentUrl=https%3A%2F%2Fwww-camillusrecreation-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Sport-O-Rama Ice Rink",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/6616",
+      "https://www.sportorama.com/friday-girls-only-public-session",
+      "https://www.sportorama.com/sunday-public-skate-session",
+      "https://www.sportorama.com/saturday-night-public-skate-session",
+      "https://www.sportorama.com/learn-to-skate",
+      "https://www.sportorama.com/hockey",
+      "https://www.sportorama.com/rangers-learn-to-play-hockey",
+      "https://bondsports.co/activity/programs/MALE-youth-HOCKEY/10738",
+      "https://www.sportorama.com/foundry-adult-hockey",
+      "https://ramapohockey.com/"
+    ]
+  },
+  {
+    "id": 123,
+    "name": "Staten Island Skating Pavilion",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "mailto:skateschool@thepavilion.org",
+      "https://www.thepavilion.org/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 152,
+    "name": "SUNY Broome Ice Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 45,
+    "name": "Superior Ice Rink",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.superioricerink.com/Hockey",
+      "https://www.superioricerink.com/Tot-Hockey",
+      "https://www.superioricerink.com/Puck-Shoot",
+      "https://www.superioricerink.com/Hockey/LI-Royals",
+      "https://www.superioricerink.com/Hockey/Open-Hockey",
+      "https://www.superioricerink.com/Learn-To-Skate",
+      "https://www.superioricerink.com/Public-Skate",
+      "https://superioricerink.com/Home/ArtMID/2723/ArticleID/931/April-Break-2026-Puckshoot-and-Public-Session",
+      "https://superioricerink.com/Home/ArtMID/2723/ArticleID/929/Feb-Winter-Break-Events-Public-Sessions-Puckshoots-and-Clinics",
+      "https://superioricerink.com/Home/ArtMID/2723/ArticleID/925/December-Holiday-Puck-Shoots"
+    ]
+  },
+  {
+    "id": 127,
+    "name": "Tate Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://goarmywestpoint.com/sports/baseball/schedule",
+      "https://goarmywestpoint.com/sports/mens-basketball/schedule",
+      "https://goarmywestpoint.com/sports/mens-cross-country/schedule",
+      "https://goarmywestpoint.com/sports/football/schedule",
+      "https://goarmywestpoint.com/sports/mens-golf/schedule",
+      "https://goarmywestpoint.com/sports/mens-gymnastics/schedule",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey/schedule",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey/roster",
+      "https://x.com/ArmyWP_Hockey"
+    ]
+  },
+  {
+    "id": 170,
+    "name": "The Classic Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.beasthockey.org/program/house-program/18151",
+      "https://cdn3.sportngin.com/attachments/document/1c58-3606951/CLASSIC_RINK_Consession_Stand_Job_Posting.docx",
+      "https://cdn3.sportngin.com/attachments/document/8734-3606959/Classic_Rink_Employment_Application.pdf",
+      "https://beasthockey.org",
+      "http://www.classicrink.org/learntoskate",
+      "https://www.classicrink.org/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 288,
+    "name": "The Ice Hutch",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 43,
+    "name": "The Rinx at Hidden Pond Park",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.therinx.com/learn-to-skate",
+      "https://www.therinx.com/hockey-1",
+      "https://www.therinx.com/hockey-clinics",
+      "https://www.therinx.com/hockey-leagues",
+      "https://www.therinx.com/copy-of-hockey-leagues-2",
+      "https://www.therinx.com/hockey-camp",
+      "https://www.therinx.com/copy-of-hockey-leagues-1",
+      "https://www.therinx.com/copy-of-hockey-leagues",
+      "https://www.therinx.com/puck-shoots",
+      "https://www.therinx.com/skatesharpening"
+    ]
+  },
+  {
+    "id": 153,
+    "name": "Tim Hortons Iceplex",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://timhortonsiceplex.com/learn-to-ice-skate/",
+      "https://timhortonsiceplex.com/learn-to-play-hockey/",
+      "https://timhortonsiceplex.com/hockey-101/",
+      "https://timhortonsiceplex.com/hockey-201/",
+      "https://timhortonsiceplex.com/learn-to-figure-skate/",
+      "https://timhortonsiceplex.com/stick-puck/",
+      "https://timhortonsiceplex.com/adult-skate-shoot/",
+      "https://www.newedgehockey.com/",
+      "https://timhortonsiceplex.com/summer-hockey-camps-rochester-ny/",
+      "https://timhortonsiceplex.com/youth-spring-hockey-league/"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Town of Oyster Bay Ice Skating Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://oysterbaytown.com/calendars/town-board-meetings/",
+      "https://oysterbaytown.com/calendars/",
+      "https://oysterbaytown.com/wp-content/uploads/2026-INDOOR-Private-Ice-Rink-Use-Application-1.pdf",
+      "https://oysterbaytown.com/wp-content/uploads/2026-OUTDOOR-Private-Ice-Rink-Use-Application-1.pdf"
+    ]
+  },
+  {
+    "id": 322,
+    "name": "Trinity-Pawling Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 142,
+    "name": "Utica University Nexus Center",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://member.daysmartrecreation.com/",
+      "https://jrcomets.hockeyshift.com",
+      "https://mohawkvalleyyouthhockeyassociation.sportngin.com/register/form/203044593",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.builderBoxSizingBorderBox%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CmpaViewTransitionsCssFeature%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.nexusutica.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=f40431bb-7301-4d28-a6bc-1335b7904fd2&module=thunderbolt-features&originalLanguage=en&pageId=21969e_c0d9eee1db611d93802ce6047ccb71d1_956.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=4013c2d5-82e3-46cb-b0f6-079036551083&siteRevision=956&staticHTMLComponentUrl=https%3A%2F%2Fwww-nexusutica-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.builderBoxSizingBorderBox%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CmpaViewTransitionsCssFeature%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.nexusutica.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=f40431bb-7301-4d28-a6bc-1335b7904fd2&module=thunderbolt-features&originalLanguage=en&pageId=21969e_e2a843773643434190bfcce9343391ad_955.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=4013c2d5-82e3-46cb-b0f6-079036551083&siteRevision=956&staticHTMLComponentUrl=https%3A%2F%2Fwww-nexusutica-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.nexusutica.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&locale=en-us&metaSiteId=f40431bb-7301-4d28-a6bc-1335b7904fd2&module=thunderbolt-platform&originalLanguage=en&pageId=21969e_c0d9eee1db611d93802ce6047ccb71d1_956.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=4013c2d5-82e3-46cb-b0f6-079036551083&siteRevision=956&staticHTMLComponentUrl=https%3A%2F%2Fwww-nexusutica-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%221522827f-c56c-a5c9-2ac9-00f9e6ae12d3%22%3A%221903%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.nexusutica.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&locale=en-us&metaSiteId=f40431bb-7301-4d28-a6bc-1335b7904fd2&module=thunderbolt-platform&originalLanguage=en&pageId=21969e_e2a843773643434190bfcce9343391ad_955.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=4013c2d5-82e3-46cb-b0f6-079036551083&siteRevision=956&staticHTMLComponentUrl=https%3A%2F%2Fwww-nexusutica-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 141,
+    "name": "Watertown Municipal Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 156,
+    "name": "Webster Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.websterarena.org/open-skate",
+      "https://www.websterarena.org/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Westchester Skating Academy",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.skatewsa.com/page/show/3690457-learn-to-skate-",
+      "https://www.skatewsa.com/page/show/707325-winter-skating-show",
+      "https://www.skatewsa.com/page/show/8428988-holiday-skating-camps",
+      "https://www.skatewsa.com/page/show/45759-camp-chillin",
+      "https://www.skatewsa.com/page/show/44938-holiday-hockey-camp",
+      "https://www.skatewsa.com/page/show/2353296-youth-hockey",
+      "https://apps.daysmartrecreation.com/dash/x/",
+      "https://www.skatewsa.com/page/show/3134588-metro-league-evaluation-schedule?tab=permissions",
+      "https://www.skatewsa.com/page/show/6116225-sticktime?tab=permissions",
+      "https://www.skatewsa.com/page/show/6116263-freestyle?tab=permissions"
+    ]
+  },
+  {
+    "id": 143,
+    "name": "Whitestown Community Center",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 118,
+    "name": "World Ice Arena",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": "seed:NY:chelseapiers.com",
+    "name": "chelseapiers.com",
+    "url": "https://www.chelseapiers.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": "seed:NY:cityice.com",
+    "name": "cityice.com",
+    "url": "https://www.cityice.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": "seed:NY:worldice.com",
+    "name": "worldice.com",
+    "url": "https://www.worldice.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  }
+]

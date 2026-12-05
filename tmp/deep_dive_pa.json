@@ -1,0 +1,673 @@
+[
+  {
+    "id": 105,
+    "name": "1st Summit Arena at Cambria County War Memorial",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://schedule.bondsports.co/schedule/1st-Summit-Arena?layout=list&",
+      "https://schedule.bondsports.co/schedule/North-Central-Recreation-Center-Schedule?layout=list&",
+      "https://1stsummitarena.com/sports-teams/youth-hockey/",
+      "https://1stsummitarena.com/sports-teams/high-school-hockey/",
+      "http://pittjohnstownhockey.pointstreaksites.com/view/pjicecats/",
+      "https://www.pihlhockey.com/"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Alpha Ice Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.deerlakeshockey.org/",
+      "http://www.scirhockey.org/",
+      "http://www.vengeancehockey.com",
+      "http://www.duquesnehockey.pointstreaksites.com/view/duquesnehockey",
+      "http://www.pitthockey.com",
+      "https://www.alphaicecomplex.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Baierl Ice Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://apps.daysmartrecreation.com/dash/x/",
+      "https://nationalelitehockey.leagueapps.com/events/3679704-2023-stick-handling-and-puck-protection",
+      "https://nationalelitehockey.leagueapps.com/events/3688650-2023-defensive-skills--concepts",
+      "https://nationalelitehockey.leagueapps.com/events/4784380-skills--games",
+      "https://baierltoyotaicecomplex.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Body Zone Sports and Wellness Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://bodyzonesports.com/learn-to-skate/",
+      "https://bodyzonesports.com/adult-ice-hockey-leagues/",
+      "https://bodyzonesports.com/youth-hockey/"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Brady's Run Ice Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 292,
+    "name": "Bucks County Ice Sports Center",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 102,
+    "name": "cfsbank Event Center",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.cfsbankeventcenter.com/learn-to-skate",
+      "https://www.cfsbankeventcenter.com/hockey",
+      "https://www.cfsbankeventcenter.com/little-penguins-learn-to-play-hockey",
+      "https://www.cfsbankeventcenter.com/foundry-adult-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2449/season/Figure%20Skating%202023-2024/19952",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2435",
+      "https://bondsports.co/org/256/267/schedule",
+      "https://www.cfsbankeventcenter.com/schedule",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/6450/season/Public%20Skate/59773",
+      "https://www.cfsbankeventcenter.com/master-calendar"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Class of 1923 Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://icerink.business-services.upenn.edu/calendar-page",
+      "https://icerink.business-services.upenn.edu/ice-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/adult-league",
+      "https://icerink.business-services.upenn.edu/ice-hockey/college-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/clinics-and-tournaments",
+      "https://icerink.business-services.upenn.edu/public-sessions/open-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/high-school-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/ed-snider-youth-hockey-foundation",
+      "https://icerink.business-services.upenn.edu/ice-hockey/referee-assignments",
+      "https://icerink.business-services.upenn.edu/public-sessions/fall-winter-schedule-now-effect"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Earl E. Schaffer Bethlehem Municipal Ice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.bethlehem-pa.gov/calendar-planning-zoning",
+      "https://www.bethlehem-pa.gov/CityOfBethlehem/media/COBfiles/oldbeth/police/info/GangInformation.pdf",
+      "https://www.bethlehem-pa.gov/CityOfBethlehem/media/PWMedia/Seasonal%20Schedules/LEAF-SCHEDULE-CURRENT.pdf",
+      "https://www.bethlehem-pa.gov/CityOfBethlehem/media/PWMedia/Streets/Snow-Removal-FAQs.pdf",
+      "https://www.bethlehem-pa.gov/CityOfBethlehem/media/PWMedia/Seasonal%20Schedules/SNOW-EMERGENCY-ROUTES.pdf",
+      "https://www.bethlehem-pa.gov/CityOfBethlehem/media/PWMedia/Seasonal%20Schedules/STREET-SWEEPING-SCHEDULE-CURRENT.pdf",
+      "https://www.bethlehem-pa.gov/Water-Sewer-Resources/Fire-Hydrant-Flushing-Schedule",
+      "https://www.bethlehem-pa.gov/Calendar",
+      "https://www.bethlehem-pa.gov/Quicklinks/Seasonal-Work-Schedules",
+      "https://www.bethlehem-pa.gov/CityOfBethlehem/media/MayorMedia/Bio/Reynolds-Administration-Accomplishments-22-24.pdf"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Erie Insurance Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 107,
+    "name": "ErieBank Sports Park",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 108,
+    "name": "Flo Fabrizio Ice Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.floicecenter.org/publicskate",
+      "https://www.floicecenter.org/hockey",
+      "https://www.floicecenter.org/learn-to-skate",
+      "https://flofabrizio.finnlyconnect.com/schedule/1077"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Galactic Ice",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 50,
+    "name": "Grundy Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://grundyarena.com/learn-to-skate",
+      "https://grundyarena.com/hockey",
+      "https://northeastskatezone.com/philly-fire",
+      "https://grundyarena.com/grundy-adult-hockey-league",
+      "https://grundyarena.com/foundry-adult-hockey",
+      "https://bondsports.co/org/322/330/schedule",
+      "https://blackbearyouthhockeyfoundation.com/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/2821",
+      "https://facilities.bondsports.co/",
+      "https://cdn.prod.website-files.com/651f9f5130568ec6b7a074bf/6a568c1bf7d6c9fdf0bea924_Grundy%20Program%20Guide.pdf"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Hatfield Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://schedule.bondsports.co/schedule/hatfield-ice-schedule?layout=calendar&",
+      "https://hatfieldice.com/adult-hockey/",
+      "https://hatfieldice.com/hockey/",
+      "https://bondsports.co/organization/597/form/2910",
+      "https://bondsports.co/online-rentals/organization/597/portal/570?duration=60&",
+      "https://bondsports.co/online-rentals/organization/597/portal/570?duration=30&",
+      "https://hatfieldice.com/wp-content/uploads/2026/02/birthday-party.pdf",
+      "https://schedule.bondsports.co/schedule/hatfield-ice-schedule?layout=list&",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/18554/season/Reindeer%20Games%202026/152888",
+      "https://hatfieldice.com/wp-content/uploads/Crush-Hockey-26-27-Programs.pdf"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Hersheypark Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 104,
+    "name": "Hess Ice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.hessicerink.com/schedule",
+      "https://www.hessicerink.com/learn-to-skate",
+      "http://www.wilmingtonhockey.com",
+      "http://www.neshannockhockey.com",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.hessicerink.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=7d56026f-9503-4a8c-8240-ea8a41cb4581&module=thunderbolt-features&originalLanguage=en&pageId=42914d_b84dcbbfd09951d38bbad5ed7aeae7ca_346.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=009eff38-8f57-4d78-81d6-04e0139b1934&siteRevision=347&staticHTMLComponentUrl=https%3A%2F%2Fwww-hessicerink-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.hessicerink.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=7d56026f-9503-4a8c-8240-ea8a41cb4581&module=thunderbolt-features&originalLanguage=en&pageId=42914d_5c2deff0616e6c5219b377383f0b236a_346.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=009eff38-8f57-4d78-81d6-04e0139b1934&siteRevision=347&staticHTMLComponentUrl=https%3A%2F%2Fwww-hessicerink-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.hessicerink.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=7d56026f-9503-4a8c-8240-ea8a41cb4581&module=thunderbolt-platform&originalLanguage=en&pageId=42914d_b84dcbbfd09951d38bbad5ed7aeae7ca_346.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=009eff38-8f57-4d78-81d6-04e0139b1934&siteRevision=347&staticHTMLComponentUrl=https%3A%2F%2Fwww-hessicerink-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.hessicerink.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=7d56026f-9503-4a8c-8240-ea8a41cb4581&module=thunderbolt-platform&originalLanguage=en&pageId=42914d_5c2deff0616e6c5219b377383f0b236a_346.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=009eff38-8f57-4d78-81d6-04e0139b1934&siteRevision=347&staticHTMLComponentUrl=https%3A%2F%2Fwww-hessicerink-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Ice Castle Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.icecastlearena.com/hockey",
+      "https://www.icecastlearena.com/ichockey",
+      "https://instagram.com/ichockey"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Ice Line Quad Rinks",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://icelinequadrinks.com/public-events/open-hockey/",
+      "https://icelinequadrinks.com/public-events/rink-schedule/",
+      "https://icelinequadrinks.com/leagues/youth-leagues/middle-school-league/schedule-standings/",
+      "https://icelinequadrinks.com/leagues/youth-leagues/middle-school-league/middle-school-league-schedule-2026-27/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/learn-to-play/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/flyers-rookies/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/3x3-cross-ice/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/elementary-school-camp/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/elementary-school-clinic/"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "IceWorks Skating Complex",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://iceworks.net/calendar",
+      "https://iceworks.net/iw-puck-and-pint/",
+      "https://iceworks.net/iw-puck-and-pint/annex-catering-events/",
+      "https://iceworks.net/hockey/",
+      "https://iceworks.net/figure-skating/learn-to-skate/",
+      "https://iceworks.net/figure-skating/learn-to-skate/ice-adventures/",
+      "https://iceworks.net/hockey/hockey-camps-clinics-2/",
+      "https://iceworks.net/hockey/hockey-leagues/",
+      "https://iceworks.net/hockey/iceworks-hockey-tournaments/",
+      "https://iceworks.net/hockey/tournament-team-meals/"
+    ]
+  },
+  {
+    "id": 314,
+    "name": "Joseph A. Scanlon Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 101,
+    "name": "Kirk S. Nevin Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 82,
+    "name": "Klick Lewis Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.klicklewisarena.com/learn-to-skate-programs",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/14575",
+      "https://www.klicklewisarena.com/hockey",
+      "https://www.klicklewisarena.com/foundry-adult-hockey",
+      "https://foundryadulthockey.com/kla-stats-widget/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2603",
+      "https://www.klicklewisarena.com/program-calendar",
+      "https://schedule.bondsports.co/schedule/klick-lewis-arena-schedule",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2604/season/Primetime%20(Evenings%20%26%20Weekends)/21458",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2604/season/Weekday%20Afternoon/20859"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Lancaster Ice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.lancastericerink.org/page/show/9403406-learn-to-skate-summer-camp",
+      "https://usahockeyregistration.com/login_input.action",
+      "https://atlantichockeyfederation.com/ahf-2022-2023/",
+      "http://www.millersvilleicehockey.com/",
+      "https://cdn3.sportngin.com/attachments/document/fb08-3223230/Sponsorship_Packet_-_Aug_2026__1_.pdf",
+      "https://www.lancastericerink.org/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Laura Sims Skate House",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 95,
+    "name": "Mt. Lebanon Ice Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 106,
+    "name": "North Central Recreation Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://schedule.bondsports.co/schedule/North-Central-Recreation-Center-Schedule?layout=list&"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "Northeast Skate Zone",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://northeastskatezone.com/",
+      "https://northeastskatezone.com/public-skating",
+      "https://northeastskatezone.com/learn-to-skate",
+      "https://northeastskatezone.com/where-to-start",
+      "https://northeastskatezone.com/hockey",
+      "https://northeastskatezone.com/club-information",
+      "https://www.grundyarena.com/grundy-adult-hockey-league",
+      "https://northeastskatezone.com/philly-fire",
+      "https://northeastskatezone.com/private-hockey-lessons",
+      "https://northeastskatezone.com/foundry-adult-hockey"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Oaks Center Ice",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.oakscenterice.com/adult-hockey/",
+      "https://www.oakscenterice.com/youth-hockey/",
+      "https://www.oakscenterice.com/youth-hockey/hockey-camps-clinics/",
+      "https://www.oakscenterice.com/youth-hockey/learn-to-play-hockey/",
+      "https://oci.finnlyconnect.com/schedule/510",
+      "https://www.google.com/maps/place/Oaks+Center+Ice+Hockey+Rink/@40.138086,-75.4521705,13z/data=!4m2!3m1!1s0x0:0x57ba97b1381cc935"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Palmer Imaging Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.palmerimagingarena.com/public-skate",
+      "https://www.palmerimagingarena.com/learn-to-skate",
+      "https://www.palmerimagingarena.com/little-penguins-learn-to-play-hockey",
+      "https://www.palmerimagingarena.com/hockey",
+      "https://www.palmerimagingarena.com/foundry-adult-hockey",
+      "https://www.palmerimagingarena.com/travel-hockey",
+      "https://www.palmerimagingarena.com/bardown-inline-and-dek-hockey",
+      "https://www.palmerimagingarena.com/schedule",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2086/season/Public%20Skate/17986",
+      "https://schedule.bondsports.co/schedule/palmer-imaging-area-schedule"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Pegula Ice Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 99,
+    "name": "Pittsburgh Ice Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://pittsburghicearena.com/learn-to-skate",
+      "https://pittsburghicearena.com/little-penguins-learn-to-play-hockey",
+      "https://pittsburghicearena.com/hockey",
+      "https://pittsburghicearena.com/foundry-adult-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2019/season/Skating%20Lessons/98839",
+      "https://pittsburghicearena.com/schedule",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2021/season/Public%20Skate/15432",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2021/season/Cosmic%20Skate%20-%20Friday%20Night/53734",
+      "https://pittsburghicearena.com/master-calendar",
+      "https://blackbearyouthhockeyfoundation.com/"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "PNY Sports Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.pnysportsarena.com/events-calendar",
+      "https://quakersicehockey.org/",
+      "https://www.pnysportsarena.com/copy-of-hockey-programs",
+      "https://apps.daysmartrecreation.com/dash/x/",
+      "https://apps.daysmartrecreation.com/dash/x/pnysportsarena/programs/level/248?facility_ids=1",
+      "http://www.quakersicehockey.org",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-features&originalLanguage=en&pageId=54241b_42e55fbe916b4b152fa361c3dc150d8f_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.a11yContrast%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2C.vsm_shapes%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5700.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=fe46c42a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-features&originalLanguage=en&pageId=54241b_67a93d51ed03c0c93ffe264b4d264166_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-platform&originalLanguage=en&pageId=54241b_42e55fbe916b4b152fa361c3dc150d8f_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseLoginSocialBarCustomMenu%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicPageLinkTarget%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.svgResolver_2%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2C.vsm_shapes%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5700.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.pnysportsarena.com&fileId=bc868ae3.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=false&language=en&locale=en-us&metaSiteId=56eb4162-2a69-4413-8a5d-fcc3f3f12ba2&module=thunderbolt-platform&originalLanguage=en&pageId=54241b_67a93d51ed03c0c93ffe264b4d264166_1580.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15700.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=ead1fc40-fa80-4ed5-99db-ab98c5e77d5a&siteRevision=1580&staticHTMLComponentUrl=https%3A%2F%2Fwww-pnysportsarena-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Power Play Rinks at Exton",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://skatepowerplay.com/",
+      "https://skatepowerplay.com/feed/",
+      "https://skatepowerplay.com/comments/feed/",
+      "https://skatepowerplay.com/sample-page/feed/",
+      "https://skatepowerplay.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fskatepowerplay.com%2F",
+      "https://skatepowerplay.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fskatepowerplay.com%2F&",
+      "https://skatepowerplay.com/wp-json/",
+      "https://skatepowerplay.com/wp-json/wp/v2/pages/2",
+      "https://skatepowerplay.com/xmlrpc.php?rsd",
+      "https://skatepowerplay.com/xmlrpc.php"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "PPL Center Practice Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.pplcenter.com/home/calendar-and-linked-lists",
+      "https://www.phantomshockey.com/phantoms-premier-membership-2/",
+      "http://www.phantomshockey.com/tickets/mobile-ticketing-guide/",
+      "http://www.phantomshockey.com/media/phantoms365-app/"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Printscape Arena at Southpointe",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.printscapearena.com/learn-to-skate",
+      "https://www.printscapearena.com/hockey",
+      "https://www.printscapearena.com/little-penguins-learn-to-play-hockey",
+      "https://www.printscapearena.com/foundry-adult-hockey",
+      "https://www.southpittsburghhockey.org/",
+      "https://www.printscapearena.com/schedule",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/15505/season/Public%20Skate/125823",
+      "https://www.printscapearena.com/master-calendar",
+      "https://blackbearyouthhockeyfoundation.com/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/6709"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Revolution Ice Centre",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://revo-ice.com/programs/learn-to-skate/",
+      "https://revo-ice.com/youth-learn-to-play-hockey/",
+      "https://revo-ice.com/adult-learn-to-play-hockey/",
+      "https://schedule.bondsports.co/schedule/revolution-ice-centre-schedule?layout=calendar&view=weekly",
+      "https://bondsports.co/organization/496/form/2257",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/7587/season/Public%20Skate/76241",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/7587/season/Cosmic%20Skate%20/76232",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/7587",
+      "https://bondsports.co/online-rentals/organization/496/portal/780?duration=150&amp;productId=189075",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/10200"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Revolution Ice Gardens",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://revolutionicegardens.com/learn-to-skate",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/6655",
+      "https://revolutionicegardens.com/hockey",
+      "https://revolutionicegardens.com/foundry-adult-hockey",
+      "https://revolutionicegardens.com/girls-hockey",
+      "https://shoproyalshockey.breakawaysports.net",
+      "https://royalshockey.breakawaysports.net",
+      "https://revolutionicegardens.com/freestyle-schedule",
+      "https://www.revolutionicegardens.com/program-calendar",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/5740/season/Public%20Skate%20Session%202026-2027/112534"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "RMU Island Sports Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.rmuislandsports.com/page/show/3557486-hockey",
+      "https://www.rmuislandsports.com/page/show/3559430-youth-inline-hockey",
+      "https://www.wpxi.com/news/local/olympic-gold-medal-skater-coaching-next-generation-pittsburgh/6HBQXJMEDBEXPKU7XX6XUMBCNU/",
+      "https://ice-blog.riedellskates.com/understanding-figure-skating-a-comprehensive-glossary/",
+      "https://rmuclubsports.com/sports/mens-ice-hockey",
+      "https://www.wpxi.com/news/local/channel-11-learns-about-what-it-takes-be-an-olympic-figure-skater/WYED3IHXNZFAVEVTZMF6ODIKLY/",
+      "https://www.rmuislandsports.com/page/show/3569213-stick-time-and-pickup",
+      "https://www.rmuislandsports.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 316,
+    "name": "Roy McKnight Hockey Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 110,
+    "name": "S&T Bank Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://apps.daysmartrecreation.com/dash/x/",
+      "https://whitetownshiprec.org/st-bank-arena/kellys-hockey-pro-shop/",
+      "https://whitetownshiprec.org/public-skate/",
+      "https://whitetownshiprec.org/public-stick-time/",
+      "https://whitetownshiprec.org/learn-to-skate/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/alpha-hockey/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/learn-to-play/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/little-penguins-learn-to-play/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/foundational/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/select-level-1/"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Skatium",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 317,
+    "name": "South Park Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 94,
+    "name": "Spencer Family YMCA",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 48,
+    "name": "Steel Ice Center",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 315,
+    "name": "Tarken Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 86,
+    "name": "Toyota SportsPlex",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://toyotasportsplex.com/hockey-2/",
+      "https://toyotasportsplex.com/hockey-2/hockey/",
+      "https://toyotasportsplex.com/hockey-2/in-house-hockey/",
+      "https://toyotasportsplex.com/hockey-2/wb-wings/",
+      "https://toyotasportsplex.com/learn-to-skate/",
+      "https://toyotasportsplex.com/learn-to-skate/adult-skills-n-drills/",
+      "https://toyotasportsplex.com/learn-to-skate/youth-learn-to-play-hockey/",
+      "https://toyotasportsplex.com/tsp-calendar/",
+      "http://www.wbspenguins.com/toyota-sportsplex-dek-hockey/",
+      "https://www.facebook.com/wbjrpenshockey"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Twin Ponds Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.twinponds.com/learn-to-skate",
+      "https://www.twinponds.com/learn-to-play-hockey",
+      "https://www.twinponds.com/foundry-adult-hockey",
+      "https://www.twinponds.com/drop-in-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13799/season/Summer%202026/108540/competition?tab=standings",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2532/season/Public%20Skate%208pm%20-%209%3A30pm%20Friday%20Nights/47730",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2532/season/Public%20Skate%207%3A30pm-9pm%20Sat/40574",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2532/season/Public%20Skate%201pm-3pm%20Sat%2FSun/40573",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/2532/season/Cheap%20Skate%2012pm-2pm%20Mon%2FFri/40578",
+      "https://www.twinponds.com/master-schedule-calendar"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "UPMC Lemieux Sports Complex",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.upmclemieuxsportscomplex.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Wissahickon Skating Club",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.wissskating.com/index.php/public-skating-sessions/",
+      "https://www.wissskating.com/index.php/public-skating-sessions/added-holiday-sessions/",
+      "https://www.wissskating.com/index.php/public-skating-sessions/birthday-parties/",
+      "https://www.wissskating.com/index.php/public-skating-sessions/ice-and-room-rentals/",
+      "https://www.wissskating.com/index.php/public-skating-sessions/welcome-to-the-2026-27-club-season/",
+      "https://www.wissskating.com/index.php/draft-new-pgl-page/learn-to-programs/middle-high-school-learn-to-play-hockey/",
+      "https://www.wissskating.com/index.php/draft-new-pgl-page/learn-to-programs/adult-learn-to-play-hockey/",
+      "https://www.wissskating.com/index.php/hockey-program/",
+      "https://www.wissskating.com/index.php/hockey-program/youth-hockey/",
+      "https://www.wissskating.com/index.php/hockey-program/youth-hockey/new-youth-hockey-tryouts-info-2026/practice-schedules/"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "York Ice Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.yorkskate.com/",
+      "https://www.yorkskate.com/public-skating",
+      "https://www.yorkskate.com/learn-to-skate",
+      "https://www.yorkskate.com/where-to-start",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/5656",
+      "https://www.yorkskate.com/little-devils-rec-league",
+      "https://www.yorkskate.com/hockey",
+      "https://www.yorkskate.com/foundry-adult-hockey",
+      "https://www.yorkskate.com/club-information",
+      "https://www.yorkskate.com/club-contacts"
+    ]
+  },
+  {
+    "id": "seed:PA:iceworks.net",
+    "name": "iceworks.net",
+    "url": "https://www.iceworks.net/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": "seed:PA:skatetown.com",
+    "name": "skatetown.com",
+    "url": "https://www.skatetown.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": "seed:PA:revolutionice.com",
+    "name": "revolutionice.com",
+    "url": "https://www.revolutionice.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  }
+]

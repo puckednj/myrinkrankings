@@ -1,0 +1,416 @@
+[
+  {
+    "score": 23,
+    "id": 204,
+    "name": "Toscano Family Ice Forum",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://uconnhuskies.com/sports/mens-basketball/schedule",
+      "https://uconnhuskies.com/sports/football/schedule",
+      "https://uconnhuskies.com/sports/mens-golf/schedule",
+      "https://uconnhuskies.com/index.aspx?path=mhockey",
+      "https://uconnhuskies.com/sports/mens-ice-hockey/schedule",
+      "https://uconnhuskies.com/sports/mens-ice-hockey/roster",
+      "https://uconnhuskies.com/sports/mens-soccer/schedule",
+      "https://uconnhuskies.com/sports/mens-track-and-field/schedule",
+      "https://uconnhuskies.com/sports/womens-basketball/schedule"
+    ]
+  },
+  {
+    "score": 21,
+    "id": 198,
+    "name": "Koeppel Community Sports Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://bantamsports.com/sports/mens-basketball/schedule",
+      "https://bantamsports.com/sports/mens-cross-country/schedule",
+      "https://bantamsports.com/sports/mens-fencing/schedule",
+      "https://bantamsports.com/sports/football/schedule",
+      "https://bantamsports.com/sports/mens-golf/schedule",
+      "https://bantamsports.com/sports/mhockey",
+      "https://bantamsports.com/sports/mens-ice-hockey/schedule",
+      "https://bantamsports.com/sports/mens-ice-hockey/roster",
+      "https://bantamsports.com/sports/mens-ice-hockey/archives"
+    ]
+  },
+  {
+    "score": 20,
+    "id": 205,
+    "name": "Spurrier-Snyder Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://athletics.wesleyan.edu/sports/mens-basketball/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-crew/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-cross-country/schedule",
+      "https://athletics.wesleyan.edu/sports/football/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-golf/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-ice-hockey",
+      "https://x.com/wes_mhockey",
+      "https://athletics.wesleyan.edu/sports/mens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "score": 19,
+    "id": 195,
+    "name": "Champions Skating Center",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.championsskatingcenter.com/hockey",
+      "https://www.championsskatingcenter.com/foundry-adult-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/2937/season/FINAL%20CALL%20FOR%20LIL%20CHAMPS/149279",
+      "https://www.championsskatingcenter.com/schedule",
+      "https://www.championsskatingcenter.com/public-skate-calendar",
+      "https://www.championsskatingcenter.com/extended-public-skate-calendar",
+      "https://schedule.bondsports.co/schedule/Champions-Skating-Center-Schedule",
+      "https://www.championsskatingcenter.com/cold-coast-hockey",
+      "https://blackbearyouthhockeyfoundation.com/"
+    ]
+  },
+  {
+    "score": 19,
+    "id": 188,
+    "name": "M&T Bank Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://gobobcats.com/sports/mens-basketball/schedule",
+      "https://gobobcats.com/sports/mens-cross-country/schedule",
+      "https://gobobcats.com/sports/mens-ice-hockey",
+      "https://gobobcats.com/sports/mens-ice-hockey/schedule",
+      "https://gobobcats.com/sports/mens-ice-hockey/roster",
+      "https://gobobcats.com/sports/mens-ice-hockey/archives",
+      "https://www.facebook.com/qumenshockey",
+      "https://gobobcats.com/sports/mens-lacrosse/schedule",
+      "https://gobobcats.com/sports/mens-soccer/schedule"
+    ]
+  },
+  {
+    "score": 18,
+    "id": 191,
+    "name": "East Haven Veterans Memorial Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=934",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=987",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=769",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=785",
+      "https://www.easthaven-ct.gov/calendar.aspx?CID=14,24",
+      "https://www.easthaven-ct.gov/190/Landfill-Information-Schedule"
+    ]
+  },
+  {
+    "score": 17,
+    "id": 203,
+    "name": "Dayton Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://camelathletics.com/sports/womens-basketball/schedule",
+      "https://camelathletics.com/sports/womens-cross-country/schedule",
+      "https://camelathletics.com/sports/field-hockey",
+      "https://camelathletics.com/sports/field-hockey/schedule",
+      "https://camelathletics.com/sports/field-hockey/roster",
+      "https://camelathletics.com/sports/field-hockey/archives",
+      "https://camelathletics.com/sports/womens-ice-hockey",
+      "https://www.facebook.com/ccwomenshockey",
+      "https://camelathletics.com/sports/womens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "score": 17,
+    "id": 196,
+    "name": "Newington Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.newingtonarena.com/public-skate",
+      "https://www.newingtonarena.com/travel-hockey",
+      "https://www.newingtonarena.com/spring-hockey",
+      "https://www.newingtonarena.com/hockey",
+      "https://www.newingtonarena.com/foundry-adult-hockey",
+      "https://www.newingtonarena.com/program-calendar",
+      "https://www.newingtonarena.com/public-skate-calendar",
+      "https://www.newingtonarena.com/pick-up-hockey-calendar",
+      "https://schedule.bondsports.co/schedule/Newington-Arena-Schedule"
+    ]
+  },
+  {
+    "score": 17,
+    "id": 199,
+    "name": "South Windsor Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.facebook.com/swahockey1/",
+      "https://www.register.southwindsorarena.com/program/open-hockey/32612",
+      "https://www.register.southwindsorarena.com/program/public-skate/32769",
+      "https://www.register.southwindsorarena.com/program/stick-time-pickup-hockey/35652",
+      "https://www.register.southwindsorarena.com/program/ct-valley-hockey-academy/32727",
+      "https://www.register.southwindsorarena.com/program/ct-valley-hockey-mini-camps/34613",
+      "https://www.register.southwindsorarena.com/parent-resources/south-windsor-youth-hockey-assoc/169924",
+      "https://www.register.southwindsorarena.com/events/hockey-camps-at-south-windsor-arena/168632",
+      "https://www.register.southwindsorarena.com.app.crossbar.org/schedule/facilities"
+    ]
+  },
+  {
+    "score": 17,
+    "id": 176,
+    "name": "Wings Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.wingsarena.com/icehockey",
+      "https://www.wingsarena.com/adult-hockey-classes",
+      "https://www.wingsarena.com/womens-adult-hockey-classes",
+      "https://www.wingsarena.com/adult-lunchtime-hockey",
+      "https://www.wingsarena.com/adulthockey",
+      "https://www.wingsarena.com/open-hockey",
+      "https://www.wingsarena.com/stickandpuck",
+      "https://www.wingsarena.com/mites-bcschedule",
+      "https://www.wingsarena.com/publicskate"
+    ]
+  },
+  {
+    "score": 14,
+    "id": 200,
+    "name": "Bolton Ice Palace",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.boltonicepalace.com/public-skate",
+      "https://www.boltonicepalace.com/take-a-shot-at-hockey",
+      "https://www.boltonicepalace.com/hockey",
+      "https://www.boltonicepalace.com/foundry-adult-hockey",
+      "https://www.boltonicepalace.com/schedule",
+      "https://www.boltonicepalace.com/master-schedule",
+      "https://blackbearyouthhockeyfoundation.com/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/3541"
+    ]
+  },
+  {
+    "score": 12,
+    "id": 189,
+    "name": "Milford Ice Pavilion",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.milfordice.com/public-skate",
+      "https://www.milfordice.com/hockey",
+      "https://www.milfordice.com/foundry-adult-hockey",
+      "https://www.milfordice.com/program-calendar",
+      "https://www.milfordice.com/public-skate-calendar",
+      "https://schedule.bondsports.co/schedule/Milford-Ice-Arena-Schedule"
+    ]
+  },
+  {
+    "score": 12,
+    "id": 202,
+    "name": "RoseGarden Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://rosegardenicearena.com/public-skate/",
+      "https://rosegardenicearena.com/hockey/",
+      "https://rosegardenicearena.com/hockey/stick-timepick-up/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/league-sub-list/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/league-rules/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/suspensions/",
+      "https://rosegardenicearena.com/hockey/adult-instructional-hockey/",
+      "https://rosegardenicearena.com/hockey/youth-instructional-hockey/",
+      "https://rosegardenicearena.com/hockey/over-40/"
+    ]
+  },
+  {
+    "score": 12,
+    "id": 175,
+    "name": "Terry Conners Ice Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.tcrink.com/ice-schedule.aspx",
+      "https://www.tcrink.com/hockey.aspx",
+      "https://www.tcrink.com/open-hockey.aspx",
+      "https://www.tcrink.com/high-school-hockey.aspx",
+      "https://www.tcrink.com/intro-to-hockey-class.aspx",
+      "https://www.tcrink.com/stamford-youth-hockey.aspx"
+    ]
+  },
+  {
+    "score": 10,
+    "id": 174,
+    "name": "Stamford Twin Rinks",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://stamfordtwinrinks.com/hockey/",
+      "https://stamfordtwinrinks.com/hockey/hockey-champions/",
+      "https://stamfordtwinrinks.com/hockey/hockey-professionals/",
+      "https://stamfordtwinrinks.com/hockey/skills-center/",
+      "https://stamfordtwinrinks.com/hockey/stick-puck/",
+      "https://stamfordtwinrinks.com/hockey/youth-hockey/",
+      "https://stamfordtwinrinks.com/hockey/adult-hockey/",
+      "https://stamfordtwinrinks.com/hockey/tournaments/",
+      "https://stamfordtwinrinks.com/hockey/schools-out-clinics/",
+      "https://stamfordtwinrinks.com/hockey/fall-winter-clinics/"
+    ]
+  },
+  {
+    "score": 8,
+    "id": 179,
+    "name": "Greenwich Skating Club",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.usahockey.com/",
+      "https://www.greenwichskatingclub.org/program/gsc-boys-travel-hockey/2230",
+      "https://www.greenwichskatingclub.org/program/midget-hockey-u16-u18/32088",
+      "https://www.greenwichskatingclub.org/program/spring-hockey/2445",
+      "https://www.greenwichskatingclub.org/program/stateline-girls-travel-hockey/2288",
+      "https://www.greenwichskatingclub.org/schedule"
+    ]
+  },
+  {
+    "score": 8,
+    "id": 184,
+    "name": "The Rinks at Shelton",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.sportscenterct.com/groups/hockey/",
+      "https://www.sportscenterct.com/groups/hockey-clinics/",
+      "https://www.sportscenterct.com/groups/spring-and-summer-hockey/",
+      "https://www.sportscenterct.com/acitivities/hockey/",
+      "https://www.sportscenterct.com/ice-schedules/",
+      "https://www.sportscenterct.com/hockey-clinics/"
+    ]
+  },
+  {
+    "score": 7,
+    "id": 183,
+    "name": "Martire Family Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.ticketmaster.com/sacred-heart-pioneers-mens-ice-hockey-tickets/artist/805507",
+      "https://sacredheartpioneers.com/sports/mens-ice-hockey/schedule",
+      "https://sacredheartpioneers.com/sports/womens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "score": 5,
+    "id": 201,
+    "name": "Enfield Twin Rinks",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.etrinks.com/public-skate-registration",
+      "https://www.etrinks.com/hockey",
+      "https://www.etrinks.com/foundry-adult-hockey",
+      "https://www.etrinks.com/girls-hockey",
+      "https://www.enfieldhockey.org/"
+    ]
+  },
+  {
+    "score": 5,
+    "id": 22,
+    "name": "SoNo Ice House",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.sonoicehouse.com/page/show/1451068-calendar"
+    ]
+  },
+  {
+    "score": 4,
+    "id": 182,
+    "name": "Danbury Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://danburyice.com/adult-hockey/",
+      "https://www.hattrickshockey.com/",
+      "https://www.usahockey.com/",
+      "http://jrcolonialhockey.net/"
+    ]
+  },
+  {
+    "score": 3,
+    "id": 180,
+    "name": "New Canaan Winter Club",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://ncwinterclub.com/mens-hockey/",
+      "https://ncwinterclub.com/nchs-boys-hockey-state-title/",
+      "https://ncwinterclub.com/ncwc-hockey-video/"
+    ]
+  },
+  {
+    "score": 3,
+    "id": 181,
+    "name": "Winter Garden Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.ridgefieldhockey.org/",
+      "https://www.hometeamsonline.com/teams/default.asp?u=TIGERHOCKEY&amp;sport=hockey&amp;t=c&amp;p=home&amp;s=hockey",
+      "http://www.wiltonhockey.org/"
+    ]
+  },
+  {
+    "score": 2,
+    "id": 177,
+    "name": "Darien Ice House",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.icehousenj.com/youth-hockey",
+      "https://www.icehousenj.com/adult-hockey"
+    ]
+  },
+  {
+    "score": 2,
+    "id": 185,
+    "name": "Northford Ice Pavilion",
+    "url": null,
+    "text_match": true,
+    "candidate_links": []
+  },
+  {
+    "score": 2,
+    "id": 23,
+    "name": "Wonderland of Ice",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://wonderlandofice.com/hockey-teams-%26-camps",
+      "https://wonderlandofice.com/hockey-tournaments"
+    ]
+  },
+  {
+    "score": 1,
+    "id": 178,
+    "name": "Dorothy Hamill Skating Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.greenwichct.gov/DocumentCenter/View/1312/Youth-Hockey-Clinics-PDF?bidId="
+    ]
+  },
+  {
+    "score": 1,
+    "id": 2,
+    "name": "International Skating Center of Connecticut",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.isccskate.com/about/iscc-hockey-coaches/9872"
+    ]
+  }
+]

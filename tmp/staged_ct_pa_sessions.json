@@ -1,0 +1,192 @@
+[
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-09",
+    "start_time": "08:15:00",
+    "end_time": "09:45:00",
+    "session_type": "Open Hockey",
+    "title": "Open Hockey - All Skill Levels",
+    "unique_fingerprint": "af7653838264424998736b7fdab52ed2"
+  },
+  {
+    "state": "CT",
+    "rink_name": "South Windsor Arena",
+    "session_date": "2026-12-11",
+    "start_time": "08:00:00",
+    "end_time": "09:30:00",
+    "session_type": "Stick & Puck",
+    "title": "South Windsor Arena Stick Time",
+    "unique_fingerprint": "99ba2575bf0c9640551fc7d7bb37758d"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-11",
+    "start_time": "07:30:00",
+    "end_time": "09:00:00",
+    "session_type": "Open Hockey",
+    "title": "Open Hockey - All Skill Levels",
+    "unique_fingerprint": "73a0a28f6c3c6c1d075209066e9eef2f"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-11",
+    "start_time": "10:45:00",
+    "end_time": "12:15:00",
+    "session_type": "Open Hockey",
+    "title": "Novice Open Hockey",
+    "unique_fingerprint": "1c652bfa0124617da538f3fffc4359c0"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-11",
+    "start_time": "14:00:00",
+    "end_time": "15:00:00",
+    "session_type": "Stick & Puck",
+    "title": "Stick and Puck - All Skill Levels",
+    "unique_fingerprint": "e02f17db03bd126d08cd0f72e8dfe52a"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-16",
+    "start_time": "08:15:00",
+    "end_time": "09:45:00",
+    "session_type": "Open Hockey",
+    "title": "Open Hockey - All Skill Levels",
+    "unique_fingerprint": "b8a362363b27a971e87bc4b5e861d7c9"
+  },
+  {
+    "state": "CT",
+    "rink_name": "South Windsor Arena",
+    "session_date": "2026-12-18",
+    "start_time": "08:00:00",
+    "end_time": "09:30:00",
+    "session_type": "Stick & Puck",
+    "title": "South Windsor Arena Stick Time",
+    "unique_fingerprint": "11c12297977a46e34da535146efa6c51"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-18",
+    "start_time": "07:30:00",
+    "end_time": "09:00:00",
+    "session_type": "Open Hockey",
+    "title": "Open Hockey - All Skill Levels",
+    "unique_fingerprint": "0071d5bf50cb35fdfe5482497f882088"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-18",
+    "start_time": "10:45:00",
+    "end_time": "12:15:00",
+    "session_type": "Open Hockey",
+    "title": "Novice Open Hockey",
+    "unique_fingerprint": "f5914590363cb952d70c1060ac3efb16"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-18",
+    "start_time": "14:00:00",
+    "end_time": "15:00:00",
+    "session_type": "Stick & Puck",
+    "title": "Stick and Puck - All Skill Levels",
+    "unique_fingerprint": "baaaaf7b09467aecd9f0ead6fc1ca008"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Class of 1923 Arena",
+    "session_date": "2026-12-23",
+    "start_time": "08:15:00",
+    "end_time": "09:45:00",
+    "session_type": "Open Hockey",
+    "title": "Open Hockey - All Skill Levels",
+    "unique_fingerprint": "f5d601c94bfdd91f6ffe13f8701b8002"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-08",
+    "start_time": "10:45:00",
+    "end_time": "12:15:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "79c029f144fa9efa3f4887511a365218"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-09",
+    "start_time": "12:15:00",
+    "end_time": "13:45:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "d776fe2c8e5c96f9d4e6bb3d1c2ea01a"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-10",
+    "start_time": "11:15:00",
+    "end_time": "12:45:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "8d06cc6f69c5b812e27d05488d9fccd0"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-11",
+    "start_time": "12:30:00",
+    "end_time": "14:00:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "8003d644f233d479d647765c933dabe1"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-15",
+    "start_time": "10:45:00",
+    "end_time": "12:15:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "117905a6f98ffcb60489adccb3a81642"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-16",
+    "start_time": "12:15:00",
+    "end_time": "13:45:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "20cf5a08d6cb314e67bf35c2fe951db4"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-17",
+    "start_time": "11:15:00",
+    "end_time": "12:45:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "42e5f5a1ce46dd5eb3fe6f8cc0e2e1cf"
+  },
+  {
+    "state": "PA",
+    "rink_name": "Ice Line Quad Rinks",
+    "session_date": "2026-12-18",
+    "start_time": "12:30:00",
+    "end_time": "14:00:00",
+    "session_type": "Open Hockey",
+    "title": "Adult Open Hockey 18+",
+    "unique_fingerprint": "a77baf8904c6b9127669f0cb1e51ce51"
+  }
+]

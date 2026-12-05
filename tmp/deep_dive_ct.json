@@ -1,0 +1,588 @@
+[
+  {
+    "id": 200,
+    "name": "Bolton Ice Palace",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.boltonicepalace.com/public-skate",
+      "https://www.boltonicepalace.com/learn-to-skate",
+      "https://www.boltonicepalace.com/take-a-shot-at-hockey",
+      "https://www.boltonicepalace.com/hockey",
+      "https://www.boltonicepalace.com/foundry-adult-hockey",
+      "https://www.boltonicepalace.com/schedule",
+      "https://www.boltonicepalace.com/master-schedule",
+      "https://blackbearyouthhockeyfoundation.com/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/3541",
+      "https://facilities.bondsports.co/"
+    ]
+  },
+  {
+    "id": 324,
+    "name": "Brunswick School - Hartong Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 323,
+    "name": "Canterbury School Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 195,
+    "name": "Champions Skating Center",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.championsskatingcenter.com/learn-to-skate",
+      "https://www.championsskatingcenter.com/hockey",
+      "https://www.championsskatingcenter.com/foundry-adult-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/2937/season/FINAL%20CALL%20FOR%20LIL%20CHAMPS/149279",
+      "https://www.championsskatingcenter.com/schedule",
+      "https://www.championsskatingcenter.com/public-skate-calendar",
+      "https://www.championsskatingcenter.com/extended-public-skate-calendar",
+      "https://schedule.bondsports.co/schedule/Champions-Skating-Center-Schedule",
+      "https://www.championsskatingcenter.com/cold-coast-hockey",
+      "https://blackbearyouthhockeyfoundation.com/"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Chelsea Piers Connecticut",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://apps.daysmartrecreation.com/dash/x/?_gl=1*tsejv3*_gcl_au*MjEwNTU2MjU5NC4xNzg1MzU2NDYxLi0uLS4xNzg2MDUzODc0LjY2MzYxNjMyMi4xNzg2NzM5NjgwLjE3ODY3Mzk2Nzk.*_ga*Nzg1MTQ4NTYxLjE3ODUzNTY0NjE.*_ga_R57EXYYYBY*czE3ODY4MTM5ODEkbzIyJGcxJHQxNzg2ODE0MDM3JGo0JGwwJGgw",
+      "https://apps.daysmartrecreation.com/dash/x/?_gl=1*hgx2gs*_gcl_au*MjEwNTU2MjU5NC4xNzg1MzU2NDYxLi0uLS4xNzg2MDUzODc0LjY2MzYxNjMyMi4xNzg2NzM5NjgwLjE3ODY3Mzk2Nzk.*_ga*Nzg1MTQ4NTYxLjE3ODUzNTY0NjE.*_ga_R57EXYYYBY*czE3ODY4MTM5ODEkbzIyJGcxJHQxNzg2ODE0MDM3JGo0JGwwJGgw",
+      "https://bondsports.co/organization/507/form/2455"
+    ]
+  },
+  {
+    "id": 194,
+    "name": "Choate Rosemary Hall Ice Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 182,
+    "name": "Danbury Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://danburyice.com/wp-content/uploads/2023/11/Danbury_Grill_Menu_2023_V3.pdf",
+      "https://danburyice.com/public-sessions/",
+      "https://danburyice.com/adult-hockey/",
+      "https://www.hattrickshockey.com/",
+      "https://danburyice.com/wp-content/uploads/2021/06/DIA_On-Ice_Ice_Liability_Waiver_2021.pdf",
+      "https://danburyarena.ezfacility.com/Sessions",
+      "https://danburyice.com/wp-content/uploads/2023/04/Danbury_Arena_Policies.pdf",
+      "https://www.usahockey.com/",
+      "https://www.skateisi.org",
+      "http://jrcolonialhockey.net/"
+    ]
+  },
+  {
+    "id": 177,
+    "name": "Darien Ice House",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.icehousenj.com/youth-hockey",
+      "https://www.icehousenj.com/adult-hockey",
+      "https://www.icehousenj.com/learn-to-skate",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%2C%2252d47087-aa23-46d7-b773-5ab6939f555b%22%3A%221161%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.builderBoxSizingBorderBox%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CmpaViewTransitionsCssFeature%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5711.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.icehousenj.com&fileId=c0c4453a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=69e589cb-be18-46ca-b0b7-25bc804e730a&module=thunderbolt-features&originalLanguage=en&pageId=92e035_bb58ec21d511eb4a0fd883bb0113804f_5713.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=dadda447-79f9-4297-a2d7-9266013a16a7&siteRevision=5713&staticHTMLComponentUrl=https%3A%2F%2Fwww-icehousenj-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%2C%2252d47087-aa23-46d7-b773-5ab6939f555b%22%3A%221161%22%7D&beckyExperiments=.DatePickerPortal%2C.DisableDocumentScrollWhenLightBoxOpen%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.builderBoxSizingBorderBox%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dom_store%2C.dontApplyDacOverridesOnBoBApps%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixDocumentLinkInPremiumPreview%2C.fixFirefoxLinkBarIntrinsicSizing%2C.imageEncodingAVIF%2C.interactionsUseReactionEffectId%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.takeTranslationsFromManifest%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useResponsiveImgClassicFixed%2C.useSvgLoaderFeature%2C.useSvgLoaderFeatureOnBuilderComps%2C.useWowImageInFastGallery%2C.vsm_interactions_v1%2C.vsm_interactions_v2%2CbuilderComponentsPageScoping%2CdisableViewerTranslationsService%2CglobalCssStudio2%2CmenuDropdownHugContent%2CmpaViewTransitionsCssFeature%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&deviceType=Desktop&dfCk=6&dfVersion=1.5711.0&disableStaticPagesUrlHierarchy=false&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.icehousenj.com&fileId=c0c4453a.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isMultilingualEnabled=false&isPremiumDomain=true&isTrackClicksAnalyticsEnabled=false&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&languageResolutionMethod=QueryParam&locale=en-us&metaSiteId=69e589cb-be18-46ca-b0b7-25bc804e730a&module=thunderbolt-features&originalLanguage=en&pageId=92e035_c8e6ad1db13f99fcf297ec03e4fc926e_5709.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=dadda447-79f9-4297-a2d7-9266013a16a7&siteRevision=5713&staticHTMLComponentUrl=https%3A%2F%2Fwww-icehousenj-com.filesusr.com%2F&useSandboxInHTMLComp=false&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%2C%2252d47087-aa23-46d7-b773-5ab6939f555b%22%3A%221161%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5711.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.icehousenj.com&fileId=b65bdb73.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&locale=en-us&metaSiteId=69e589cb-be18-46ca-b0b7-25bc804e730a&module=thunderbolt-platform&originalLanguage=en&pageId=92e035_bb58ec21d511eb4a0fd883bb0113804f_5713.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=dadda447-79f9-4297-a2d7-9266013a16a7&siteRevision=5713&staticHTMLComponentUrl=https%3A%2F%2Fwww-icehousenj-com.filesusr.com%2F&viewMode=desktop",
+      "https://siteassets.parastorage.com/pages/pages/thunderbolt?appDefinitionIdToSiteRevision=%7B%2213d21c63-b5ec-5912-8397-c3a5ddb27a97%22%3A%22440%22%2C%2214271d6f-ba62-d045-549b-ab972ae1f70e%22%3A%2225%22%2C%2214bcded7-0066-7c35-14d7-466cb3f09103%22%3A%221335%22%2C%22b976560c-3122-4351-878f-453f337b7245%22%3A%221358%22%2C%2252d47087-aa23-46d7-b773-5ab6939f555b%22%3A%221161%22%7D&beckyExperiments=.DatePickerPortal%2C.EnableCustomCSSVarsForLoginSocialBar%2C.FreemiumBannerOdeditor%2C.TextInputAutoFillFix%2C.UseNestedLoginSocialBarMenuItems%2C.UseNewLoginBarDropdownMenuAlignment%2C.UseNewLoginSocialBarElementStructure%2C.UseNewLoginSocialBarMemberInitialsAvatar%2C.WixFreeSiteBannerDesktop%2C.WixFreeSiteBannerMobile%2C.addIdAsClassName%2C.buttonUdp%2C.calculateCollapsibleTextLineHeightByFont%2C.customImageDomain%2C.dynamicSlots%2C.fiveGridLineStudioSkins%2C.fixFirefoxLinkBarIntrinsicSizing%2C.isClassNameToRootEnabled%2C.isClassNameToRootEnabledNext%2C.splitSlotSelectors%2C.updateRichTextSemanticClassNamesOnCorvid%2C.useClassnameInResponsiveAppWidget%2C.useWowImageInFastGallery%2CmenuDropdownHugContent%2CtpaBrandFonts&blocksBuilderManifestGeneratorVersion=1.129.0&contentType=application%2Fjson&dfCk=6&dfVersion=1.5711.0&editorName=Unknown&experiments=dm_masterPageVariablesQueryFixer%2Cdm_migrateOldHoverBoxToNewFixer&externalBaseUrl=https%3A%2F%2Fwww.icehousenj.com&fileId=b65bdb73.bundle.min&formFactor=desktop&hasTPAWorkerOnSite=false&hasUserDomainMedia=false&isBuilderComponentModel=false&isClientSdkOnSite=true&isHttps=true&isInSeo=false&isPremiumDomain=true&isUrlMigrated=true&isWixCodeOnPage=false&isWixCodeOnSite=true&language=en&locale=en-us&metaSiteId=69e589cb-be18-46ca-b0b7-25bc804e730a&module=thunderbolt-platform&originalLanguage=en&pageId=92e035_c8e6ad1db13f99fcf297ec03e4fc926e_5709.json&pilerExperiments=specs.piler.useEditorReactComponents&quickActionsMenuEnabled=false&registryLibrariesTopology=%5B%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22wixui%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%2C%7B%22artifactId%22%3A%22editor-elements%22%2C%22namespace%22%3A%22dsgnsys%22%2C%22url%22%3A%22https%3A%2F%2Fstatic.parastorage.com%2Fservices%2Feditor-elements%2F1.15705.0%22%7D%5D&remoteWidgetStructureBuilderVersion=1.251.0&siteId=dadda447-79f9-4297-a2d7-9266013a16a7&siteRevision=5713&staticHTMLComponentUrl=https%3A%2F%2Fwww-icehousenj-com.filesusr.com%2F&viewMode=desktop"
+    ]
+  },
+  {
+    "id": 203,
+    "name": "Dayton Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://camelathletics.com/sports/womens-basketball/schedule",
+      "https://camelathletics.com/sports/womens-cross-country/schedule",
+      "https://camelathletics.com/sports/field-hockey",
+      "https://camelathletics.com/sports/field-hockey/schedule",
+      "https://camelathletics.com/sports/field-hockey/roster",
+      "https://camelathletics.com/sports/field-hockey/archives",
+      "https://camelathletics.com/sports/womens-ice-hockey",
+      "https://www.facebook.com/ccwomenshockey",
+      "https://instagram.com/camelswhockey",
+      "https://camelathletics.com/sports/womens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "id": 178,
+    "name": "Dorothy Hamill Skating Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.greenwichct.gov/2209/Greenwich-Skatepark",
+      "https://www.greenwichct.gov/DocumentCenter/View/1312/Youth-Hockey-Clinics-PDF?bidId=",
+      "https://www.greenwichct.gov/DocumentCenter/View/52051/2026-Session-II-Skating-School",
+      "https://www.greenwichct.gov/DocumentCenter/View/58056/Holiday-Break-Learn-to-Skate-Registration-2026",
+      "https://www.greenwichct.gov/DocumentCenter/View/52051/2027-Session-II-Skating-School",
+      "https://www.greenwichct.gov/DocumentCenter/View/59752/Lunch-Break-Learn-to-Skate-2027-Registration",
+      "https://www.greenwichct.gov/DocumentCenter/View/59764/Lunch-Break-Learn-To-Skate-Web-Flyer",
+      "https://www.greenwichct.gov/DocumentCenter/View/1315/Ice-Skating-Public-Sessions-PDF",
+      "https://www.greenwichct.gov/DocumentCenter/View/59640/Homeschool-Open-Skate"
+    ]
+  },
+  {
+    "id": 191,
+    "name": "East Haven Veterans Memorial Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=934",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=987",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=769",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=785",
+      "https://www.easthaven-ct.gov/calendar.aspx?CID=14,24",
+      "https://www.easthaven-ct.gov/190/Landfill-Information-Schedule"
+    ]
+  },
+  {
+    "id": 190,
+    "name": "Edward L. Bennett Skating Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": 201,
+    "name": "Enfield Twin Rinks",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.etrinks.com/public-skate-registration",
+      "https://bondsports.co/activity/programs/CO_ED-youth-ICE_SKATING/18206",
+      "https://www.etrinks.com/learn-to-skate",
+      "https://bondsports.co/activity/programs/CO_ED-youth-ICE_SKATING/17767",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/18159",
+      "https://www.etrinks.com/hockey",
+      "https://www.etrinks.com/foundry-adult-hockey",
+      "https://www.etrinks.com/girls-hockey",
+      "https://www.enfieldhockey.org/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/17841"
+    ]
+  },
+  {
+    "id": 179,
+    "name": "Greenwich Skating Club",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.usahockey.com/",
+      "https://www.greenwichskatingclub.org/program/gsc-boys-travel-hockey/2230",
+      "https://www.greenwichskatingclub.org/program/sunday-skate-and-play/2295",
+      "https://www.greenwichskatingclub.org/program/midget-hockey-u16-u18/32088",
+      "https://www.greenwichskatingclub.org/program/spring-hockey/2445",
+      "https://www.greenwichskatingclub.org/program/stateline-girls-travel-hockey/2288",
+      "https://www.greenwichskatingclub.org/program/learn-to-skate-registration/15664",
+      "https://www.greenwichskatingclub.org/program/learn-to-skate-registration/6117",
+      "https://www.greenwichskatingclub.org/schedule"
+    ]
+  },
+  {
+    "id": 325,
+    "name": "Gunnery School - Linen Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 192,
+    "name": "Ingalls Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 2,
+    "name": "International Skating Center of Connecticut",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.isccskate.com/login",
+      "https://www.isccskate.com/signup",
+      "https://www.crossbar.org/?utm_source=client_website&utm_medium=cb_header&utm_campaign=isccskate.com&utm_content=isccskate.com",
+      "https://www.isccskate.com/",
+      "https://www.facebook.com/ISCCSkateCT",
+      "https://twitter.com/isccskate2",
+      "https://www.instagram.com/isccskate",
+      "https://www.isccskate.com/about/about-iscc/9025",
+      "https://www.isccskate.com/about/contact-us/9359",
+      "https://www.isccskate.com/about/iscc-hockey-coaches/9872"
+    ]
+  },
+  {
+    "id": 187,
+    "name": "IPH Arena",
+    "status": "err:URLError",
+    "links": []
+  },
+  {
+    "id": 206,
+    "name": "Jahn Rink at Pomfret School",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 208,
+    "name": "Jennings Fairchild Rink at Avon Old Farms",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 198,
+    "name": "Koeppel Community Sports Center",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://bantamsports.com/sports/baseball/schedule",
+      "https://bantamsports.com/sports/mens-basketball/schedule",
+      "https://bantamsports.com/sports/mens-cross-country/schedule",
+      "https://bantamsports.com/sports/mens-fencing/schedule",
+      "https://bantamsports.com/sports/football/schedule",
+      "https://bantamsports.com/sports/mens-golf/schedule",
+      "https://bantamsports.com/sports/mhockey",
+      "https://bantamsports.com/sports/mens-ice-hockey/schedule",
+      "https://bantamsports.com/sports/mens-ice-hockey/roster",
+      "https://bantamsports.com/sports/mens-ice-hockey/archives"
+    ]
+  },
+  {
+    "id": 186,
+    "name": "Louis Astorino Ice Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 188,
+    "name": "M&T Bank Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://gobobcats.com/sports/baseball/schedule",
+      "https://gobobcats.com/sports/mens-basketball/schedule",
+      "https://gobobcats.com/sports/mens-cross-country/schedule",
+      "https://gobobcats.com/sports/mens-ice-hockey",
+      "https://gobobcats.com/sports/mens-ice-hockey/schedule",
+      "https://gobobcats.com/sports/mens-ice-hockey/roster",
+      "https://gobobcats.com/sports/mens-ice-hockey/archives",
+      "https://www.facebook.com/qumenshockey",
+      "https://gobobcats.com/sports/mens-lacrosse/schedule",
+      "https://gobobcats.com/sports/mens-soccer/schedule"
+    ]
+  },
+  {
+    "id": 183,
+    "name": "Martire Family Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.ticketmaster.com/sacred-heart-pioneers-mens-ice-hockey-tickets/artist/805507",
+      "https://sacredheartpioneers.com/sports/mens-ice-hockey/schedule",
+      "https://sacredheartpioneers.com/sports/womens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "id": 207,
+    "name": "Mays Rink at Taft School",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 189,
+    "name": "Milford Ice Pavilion",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.milfordice.com/public-skate",
+      "https://www.milfordice.com/hockey",
+      "https://www.milfordice.com/foundry-adult-hockey",
+      "https://www.milfordice.com/learn-to-skate",
+      "https://www.milfordice.com/skate-with-me",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/7255",
+      "https://bondsports.co/activity/programs/CO_ED-adult-ICE_SKATING/4833/season/Try%20Team%20Figure%20Skating%20for%20Free/122727",
+      "https://www.milfordice.com/program-calendar",
+      "https://www.milfordice.com/public-skate-calendar",
+      "https://schedule.bondsports.co/schedule/Milford-Ice-Arena-Schedule"
+    ]
+  },
+  {
+    "id": 180,
+    "name": "New Canaan Winter Club",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://ncwinterclub.com/mens-hockey/",
+      "https://ncwinterclub.com/nchs-boys-hockey-state-title/",
+      "https://ncwinterclub.com/ncwc-hockey-video/"
+    ]
+  },
+  {
+    "id": 196,
+    "name": "Newington Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.newingtonarena.com/public-skate",
+      "https://www.newingtonarena.com/learn-to-skate",
+      "https://www.newingtonarena.com/travel-hockey",
+      "https://www.newingtonarena.com/spring-hockey",
+      "https://www.newingtonarena.com/hockey",
+      "https://www.newingtonarena.com/foundry-adult-hockey",
+      "https://www.newingtonarena.com/program-calendar",
+      "https://www.newingtonarena.com/public-skate-calendar",
+      "https://www.newingtonarena.com/pick-up-hockey-calendar",
+      "https://schedule.bondsports.co/schedule/Newington-Arena-Schedule"
+    ]
+  },
+  {
+    "id": 185,
+    "name": "Northford Ice Pavilion",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "http://www.learntoskateusa.com\u00a0",
+      "https://www.northfordice.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 202,
+    "name": "RoseGarden Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://rosegardenicearena.com/public-skate/",
+      "https://rosegardenicearena.com/hockey/",
+      "https://rosegardenicearena.com/hockey/stick-timepick-up/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/league-sub-list/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/league-rules/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/suspensions/",
+      "https://rosegardenicearena.com/hockey/adult-instructional-hockey/",
+      "https://rosegardenicearena.com/hockey/youth-instructional-hockey/",
+      "https://rosegardenicearena.com/hockey/over-40/"
+    ]
+  },
+  {
+    "id": 209,
+    "name": "Rudd Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 210,
+    "name": "Savage-Johnson Rink at Loomis Chaffee",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 319,
+    "name": "Simsbury Farms Ice Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 22,
+    "name": "SoNo Ice House",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://rangersltp.leagueapps.com/events/4970915-sono-ice-house---fall-session",
+      "https://rangersltp.leagueapps.com/events/4970911-sono-ice-house----saturday-winter-session",
+      "https://rangersltp.leagueapps.com/events/4970912-sono-ice-house----sunday-winter-session",
+      "https://www.sonoicehouse.com/page/show/1451068-calendar",
+      "https://sonoicehouse.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 199,
+    "name": "South Windsor Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.facebook.com/swahockey1/",
+      "https://www.register.southwindsorarena.com/program/open-hockey/32612",
+      "https://www.register.southwindsorarena.com/program/public-skate/32769",
+      "https://www.register.southwindsorarena.com/program/stick-time-pickup-hockey/35652",
+      "https://www.register.southwindsorarena.com/program/ct-valley-hockey-academy/32727",
+      "https://www.register.southwindsorarena.com/program/ct-valley-hockey-mini-camps/34613",
+      "https://www.register.southwindsorarena.com/parent-resources/learn-to-skate-at-south-windsor-arena/169923",
+      "https://www.register.southwindsorarena.com/parent-resources/south-windsor-youth-hockey-assoc/169924",
+      "https://www.register.southwindsorarena.com/events/hockey-camps-at-south-windsor-arena/168632",
+      "https://www.register.southwindsorarena.com.app.crossbar.org/schedule/facilities"
+    ]
+  },
+  {
+    "id": 205,
+    "name": "Spurrier-Snyder Rink",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://athletics.wesleyan.edu/sports/baseball/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-basketball/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-crew/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-cross-country/schedule",
+      "https://athletics.wesleyan.edu/sports/football/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-golf/schedule",
+      "https://athletics.wesleyan.edu/sports/mens-ice-hockey",
+      "https://x.com/wes_mhockey",
+      "https://instagram.com/wes_mhockey",
+      "https://athletics.wesleyan.edu/sports/mens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "id": 174,
+    "name": "Stamford Twin Rinks",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://stamfordtwinrinks.com/hockey/",
+      "https://stamfordtwinrinks.com/hockey/hockey-champions/",
+      "https://stamfordtwinrinks.com/hockey/hockey-professionals/",
+      "https://stamfordtwinrinks.com/hockey/skills-center/",
+      "https://stamfordtwinrinks.com/hockey/stick-puck/",
+      "https://stamfordtwinrinks.com/hockey/youth-hockey/",
+      "https://stamfordtwinrinks.com/hockey/adult-hockey/",
+      "https://stamfordtwinrinks.com/hockey/tournaments/",
+      "https://stamfordtwinrinks.com/hockey/schools-out-clinics/",
+      "https://stamfordtwinrinks.com/hockey/fall-winter-clinics/"
+    ]
+  },
+  {
+    "id": 318,
+    "name": "Stockdale Arena",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 175,
+    "name": "Terry Conners Ice Rink",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.tcrink.com/ice-schedule.aspx",
+      "https://www.tcrink.com/multiple-skate-cards.aspx",
+      "https://www.tcrink.com/public-session-times.aspx",
+      "https://www.tcrink.com/hockey.aspx",
+      "https://www.tcrink.com/open-hockey.aspx",
+      "https://www.tcrink.com/high-school-hockey.aspx",
+      "https://www.tcrink.com/intro-to-hockey-class.aspx",
+      "https://www.tcrink.com/stamford-youth-hockey.aspx",
+      "https://www.mojoportal.com?utm_source=usersite&amp;utm_medium=referral&amp;utm_campaign=poweredbymojo",
+      "http://www.mojoportal.com/creating-skins-from-artisteer-html-templates.aspx"
+    ]
+  },
+  {
+    "id": 184,
+    "name": "The Rinks at Shelton",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://apps.daysmartrecreation.com/dash/x/",
+      "https://www.sportscenterct.com/groups/hockey/",
+      "https://www.sportscenterct.com/groups/hockey-clinics/",
+      "https://www.sportscenterct.com/groups/spring-and-summer-hockey/",
+      "https://www.sportscenterct.com/groups/learn-to-skate/",
+      "https://www.sportscenterct.com/skate-hours/",
+      "https://www.sportscenterct.com/acitivities/hockey/",
+      "https://www.sportscenterct.com/ice-schedules/",
+      "https://www.sportscenterct.com/hockey-clinics/"
+    ]
+  },
+  {
+    "id": 204,
+    "name": "Toscano Family Ice Forum",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://uconnhuskies.com/sports/baseball/schedule",
+      "https://uconnhuskies.com/sports/mens-basketball/schedule",
+      "https://uconnhuskies.com/sports/football/schedule",
+      "https://uconnhuskies.com/sports/mens-golf/schedule",
+      "https://uconnhuskies.com/index.aspx?path=mhockey",
+      "https://uconnhuskies.com/sports/mens-ice-hockey/schedule",
+      "https://uconnhuskies.com/sports/mens-ice-hockey/roster",
+      "https://uconnhuskies.com/sports/mens-soccer/schedule",
+      "https://uconnhuskies.com/sports/mens-track-and-field/schedule",
+      "https://uconnhuskies.com/sports/womens-basketball/schedule"
+    ]
+  },
+  {
+    "id": 197,
+    "name": "Veterans Memorial Skating Rink",
+    "status": "err:HTTPError",
+    "links": []
+  },
+  {
+    "id": 176,
+    "name": "Wings Arena",
+    "status": "ok",
+    "text_match": true,
+    "links": [
+      "https://www.wingsarena.com/icehockey",
+      "https://www.wingsarena.com/adult-hockey-classes",
+      "https://www.wingsarena.com/womens-adult-hockey-classes",
+      "https://www.wingsarena.com/adult-lunchtime-hockey",
+      "https://www.wingsarena.com/adulthockey",
+      "https://www.wingsarena.com/open-hockey",
+      "https://www.wingsarena.com/stickandpuck",
+      "https://www.wingsarena.com/mites-bcschedule",
+      "https://www.wingsarena.com/publicskate",
+      "https://www.wingsarena.com/cosmic-skate"
+    ]
+  },
+  {
+    "id": 181,
+    "name": "Winter Garden Ice Arena",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://www.ridgefieldhockey.org/",
+      "https://www.hometeamsonline.com/teams/default.asp?u=TIGERHOCKEY&amp;sport=hockey&amp;t=c&amp;p=home&amp;s=hockey",
+      "http://www.wiltonhockey.org/",
+      "https://wintergardenarena.sportngin.com/privacy_policy.pdf"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Wonderland of Ice",
+    "status": "ok",
+    "text_match": false,
+    "links": [
+      "https://wonderlandofice.com/skating%2Flearn-2-skate",
+      "https://wonderlandofice.com/hockey-teams-%26-camps",
+      "https://wonderlandofice.com/hockey-tournaments"
+    ]
+  },
+  {
+    "id": "seed:CT:chelseapiersct.com",
+    "name": "chelseapiersct.com",
+    "url": "https://www.chelseapiersct.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": "seed:CT:northfordice.com",
+    "name": "northfordice.com",
+    "url": "https://www.northfordice.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  },
+  {
+    "id": "seed:CT:isportsenter.com",
+    "name": "isportsenter.com",
+    "url": "https://www.isportsenter.com/",
+    "status": "seed_target",
+    "text_match": false,
+    "links": []
+  }
+]

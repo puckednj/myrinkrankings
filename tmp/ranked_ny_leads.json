@@ -1,0 +1,512 @@
+[
+  {
+    "score": 22,
+    "id": 291,
+    "name": "Paddock Chevrolet Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1/1/2026&amp;To=12/31/2026",
+      "http://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1%2f1%2f2021&amp;To=12%2f31%2f2021",
+      "https://www.tonawanda.ny.us/government/tax-calendar.html",
+      "https://www.tonawanda.ny.us/community/community-calendar.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/youth-senior-calendar.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/schedules-standings.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/senior-calendar-bulletin.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/hockey.html"
+    ]
+  },
+  {
+    "score": 21,
+    "id": 307,
+    "name": "Ira S. Wilson Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://geneseoknights.com/sports/mens-basketball/schedule",
+      "https://geneseoknights.com/sports/womens-basketball/schedule",
+      "https://geneseoknights.com/sports/mens-cross-country/schedule",
+      "https://geneseoknights.com/sports/womens-cross-country/schedule",
+      "https://geneseoknights.com/sports/equestrian/schedule",
+      "https://geneseoknights.com/sports/field-hockey",
+      "https://geneseoknights.com/sports/field-hockey/schedule",
+      "https://geneseoknights.com/sports/field-hockey/roster",
+      "https://geneseoknights.com/sports/field-hockey/archives"
+    ]
+  },
+  {
+    "score": 21,
+    "id": 127,
+    "name": "Tate Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://goarmywestpoint.com/sports/mens-basketball/schedule",
+      "https://goarmywestpoint.com/sports/mens-cross-country/schedule",
+      "https://goarmywestpoint.com/sports/football/schedule",
+      "https://goarmywestpoint.com/sports/mens-golf/schedule",
+      "https://goarmywestpoint.com/sports/mens-gymnastics/schedule",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey/schedule",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey/roster",
+      "https://x.com/ArmyWP_Hockey"
+    ]
+  },
+  {
+    "score": 20,
+    "id": 121,
+    "name": "LeFrak Center at Lakeside",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://lakeside.prospectpark.org/master-schedule/",
+      "https://lakeside.prospectpark.org/master-schedule/oval-rink-activities/",
+      "https://lakeside.prospectpark.org/master-schedule/rink-activities/",
+      "https://lakeside.prospectpark.org/activity/adult-public-skate/",
+      "https://lakeside.prospectpark.org/activity-category/hockey/",
+      "https://lakeside.prospectpark.org/activity/open-hockey/",
+      "https://lakeside.prospectpark.org/activity/stick-and-puck/",
+      "https://lakeside.prospectpark.org/activity/adult-hockey-faq/"
+    ]
+  },
+  {
+    "score": 19,
+    "id": 134,
+    "name": "Messa Rink at Achilles Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://unionathletics.com/sports/mens-basketball/schedule",
+      "https://unionathletics.com/sports/womens-basketball/schedule",
+      "https://unionathletics.com/sports/mens-cross-country/schedule",
+      "https://unionathletics.com/sports/womens-cross-country/schedule",
+      "https://unionathletics.com/sports/field-hockey",
+      "https://www.facebook.com/UnionFieldHockey/?fref=ts",
+      "https://unionathletics.com/sports/field-hockey/schedule",
+      "https://unionathletics.com/sports/field-hockey/roster",
+      "https://unionathletics.com/sports/field-hockey/archives"
+    ]
+  },
+  {
+    "score": 16,
+    "id": 119,
+    "name": "City Ice Pavilion",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://cityicepavilion.com/master-schedule/",
+      "https://cityicepavilion.com/youth-hockey-programs/",
+      "https://cityicepavilion.com/youth-hockey-holiday-clinic/",
+      "https://cityicepavilion.com/adult-hockey-league/",
+      "https://cityicepavilion.com/adult-learn-to-play-hockey/",
+      "https://cityicepavilion.com/adult-open-hockey/",
+      "https://www.cityicepavilion.com/faq-items/adult-hockey-faqs/",
+      "https://cityicepavilion.com/stick-and-puck-ice/"
+    ]
+  },
+  {
+    "score": 16,
+    "id": 165,
+    "name": "Cornerstone CFCU Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.cornerstoneicearena.com/calendar",
+      "https://www.cornerstoneicearena.com/adult-hockey",
+      "https://www.cornerstoneicearena.com/sled-hockey",
+      "https://www.cornerstoneicearena.com/drop-in-hockey",
+      "https://www.cornerstoneicearena.com/lock-monsters-hockey",
+      "https://www.cornerstoneicearena.com/novice-hockey",
+      "https://www.cornerstoneicearena.com/hockey-tournaments",
+      "https://www.cornerstoneicearena.com/travel-hockey",
+      "https://www.cornerstoneicearena.com/summer-youth-hockey",
+      "https://www.cornerstoneicearena.com/canal-sharks-hockey"
+    ]
+  },
+  {
+    "score": 16,
+    "id": 172,
+    "name": "Northwest Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://northwestarena.com/calendar/",
+      "https://northwestarena.com/portfolio-item/hockey/",
+      "https://northwestarena.com/events/family-public-skate-2/",
+      "https://northwestarena.com/events/drop-in-hockey-northwest-arena-2/",
+      "https://fareharbor.com/embeds/book/northwestarena/items/668635/calendar/?flow=no&",
+      "https://fareharbor.com/embeds/book/northwestarena/items/674338/calendar/?flow=no&"
+    ]
+  },
+  {
+    "score": 15,
+    "id": 135,
+    "name": "Houston Field House",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://rpiathletics.com/sports/mens-basketball/schedule",
+      "https://rpiathletics.com/sports/mens-cross-country/schedule",
+      "https://rpiathletics.com/sports/football/schedule",
+      "https://rpiathletics.com/sports/mens-ice-hockey",
+      "https://x.com/@RPI_Hockey",
+      "https://rpiathletics.com/sports/mens-ice-hockey/schedule",
+      "https://rpiathletics.com/sports/mens-ice-hockey/roster"
+    ]
+  },
+  {
+    "score": 13,
+    "id": 40,
+    "name": "McCann Ice Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.icetimesports.org/mccann-ice-arena/adult-hockey-league",
+      "https://www.icetimesports.org/maccann-hockey-programs/open-hockey",
+      "https://www.icetimesports.org/maccann-hockey-programs/stick-time",
+      "https://www.icetimesports.org/maccann-hockey-programs/in-house-league",
+      "https://www.marist.edu/clubs/ice-hockey",
+      "https://www.arlingtonhockeyclub.com/",
+      "https://www.icetimesports.org/mccann-ice-arena/hockey"
+    ]
+  },
+  {
+    "score": 13,
+    "id": 117,
+    "name": "Peconic Ice Rinks",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.facebook.com/peconichockey",
+      "https://www.linkedin.com/company/peconichockey/",
+      "http://www.twitter.com/peconichockey",
+      "https://www.peconicicerinks.com/adulthockeyleague",
+      "https://www.peconicicerinks.com/adultopenhockey",
+      "https://www.peconicicerinks.com/stickandpuck",
+      "https://www.peconicicerinks.com/hockeyskating"
+    ]
+  },
+  {
+    "score": 11,
+    "id": 27,
+    "name": "Brewster Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.brewstericearena.com/session-schedule",
+      "https://www.brewstericearena.com/hockey-tournaments",
+      "https://www.brewstericearena.com/hockey-tryouts",
+      "https://www.brewstericearena.com/youth-travel-hockey",
+      "https://www.brewstericearena.com/hockey-clinics",
+      "https://www.brewstericearena.com/hockey-summer-camp",
+      "https://www.brewstericearena.com/private-hockey-lessons",
+      "https://tlhockey.com/",
+      "https://www.jrcolonialhockey.net/"
+    ]
+  },
+  {
+    "score": 11,
+    "id": 153,
+    "name": "Tim Hortons Iceplex",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://timhortonsiceplex.com/learn-to-play-hockey/",
+      "https://timhortonsiceplex.com/hockey-101/",
+      "https://timhortonsiceplex.com/hockey-201/",
+      "https://timhortonsiceplex.com/adult-skate-shoot/",
+      "https://www.newedgehockey.com/",
+      "https://timhortonsiceplex.com/summer-hockey-camps-rochester-ny/",
+      "https://timhortonsiceplex.com/youth-spring-hockey-league/"
+    ]
+  },
+  {
+    "score": 9,
+    "id": 154,
+    "name": "Rochester Ice Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.rochestericecenter.com/publicskate",
+      "https://www.rochestericecenter.com/skateandshoot",
+      "https://www.rochestericecenter.com/hockeyacademy",
+      "http://www.perintonyouthhockey.org/",
+      "http://fairporthockey.org/",
+      "http://www.victorhockey.org/",
+      "https://sjfathletics.com/sports/mens-ice-hockey target="
+    ]
+  },
+  {
+    "score": 9,
+    "id": 13,
+    "name": "Sport-O-Rama Ice Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.sportorama.com/sunday-public-skate-session",
+      "https://www.sportorama.com/saturday-night-public-skate-session",
+      "https://www.sportorama.com/hockey",
+      "https://www.sportorama.com/rangers-learn-to-play-hockey",
+      "https://bondsports.co/activity/programs/MALE-youth-HOCKEY/10738",
+      "https://www.sportorama.com/foundry-adult-hockey",
+      "https://ramapohockey.com/"
+    ]
+  },
+  {
+    "score": 9,
+    "id": 45,
+    "name": "Superior Ice Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.superioricerink.com/Hockey",
+      "https://www.superioricerink.com/Tot-Hockey",
+      "https://www.superioricerink.com/Hockey/LI-Royals",
+      "https://www.superioricerink.com/Hockey/Open-Hockey",
+      "https://www.superioricerink.com/Public-Skate"
+    ]
+  },
+  {
+    "score": 8,
+    "id": 167,
+    "name": "PNY North Sports Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.pnysportsarena.com/events-calendar",
+      "https://quakersicehockey.org/",
+      "https://www.pnysportsarena.com/copy-of-hockey-programs",
+      "http://www.quakersicehockey.org"
+    ]
+  },
+  {
+    "score": 8,
+    "id": 41,
+    "name": "Westchester Skating Academy",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.skatewsa.com/page/show/44938-holiday-hockey-camp",
+      "https://www.skatewsa.com/page/show/2353296-youth-hockey",
+      "https://www.skatewsa.com/page/show/3134588-metro-league-evaluation-schedule?tab=permissions",
+      "https://www.skatewsa.com/page/show/6116225-sticktime?tab=permissions"
+    ]
+  },
+  {
+    "score": 7,
+    "id": 163,
+    "name": "Holiday Twin Rinks",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.holidayrinks.com/spring-hockey-league",
+      "https://www.holidayrinks.com/skate-shoot",
+      "http://www.holidayrinks.com/page/show/3438061-ice-time-calendar"
+    ]
+  },
+  {
+    "score": 7,
+    "id": 157,
+    "name": "Scottsville Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.scottsvilleicearena.com/calendar",
+      "https://www.scottsvilleicearena.com/skate-n-shoot",
+      "https://www.churchvillehockey.org/teams/?u=SAINTSHOCKEY&amp;s=hockey"
+    ]
+  },
+  {
+    "score": 7,
+    "id": 43,
+    "name": "The Rinx at Hidden Pond Park",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.therinx.com/hockey-1",
+      "https://www.therinx.com/hockey-clinics",
+      "https://www.therinx.com/hockey-leagues",
+      "https://www.therinx.com/copy-of-hockey-leagues-2",
+      "https://www.therinx.com/hockey-camp",
+      "https://www.therinx.com/copy-of-hockey-leagues-1",
+      "https://www.therinx.com/copy-of-hockey-leagues"
+    ]
+  },
+  {
+    "score": 6,
+    "id": 25,
+    "name": "Chelsea Piers Sky Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.chelseapiers.com/skyrink-chelsea/classes?sport=ice-hockey",
+      "https://www.chelseapiers.com/skyrink-chelsea/travel-hockey",
+      "https://www.chelseapiers.com/skyrink-chelsea/leagues/adult-hockey",
+      "https://www.chelseapiers.com/sports/ice-hockey"
+    ]
+  },
+  {
+    "score": 6,
+    "id": 115,
+    "name": "Emile Francis Memorial Ice Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.longbeachny.gov/seniorcalendar",
+      "https://www.islandershighschoolhockey.net/"
+    ]
+  },
+  {
+    "score": 6,
+    "id": 19,
+    "name": "Palisades Center Ice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://palisadescentericerink.com/ice-hockey/hockey-clinics/",
+      "https://palisadescentericerink.com/ice-hockey/hockey-coaching/",
+      "https://palisadescentericerink.com/ice-hockey/",
+      "https://palisadescentericerink.com/skating-schedule/"
+    ]
+  },
+  {
+    "score": 6,
+    "id": 113,
+    "name": "Town of Oyster Bay Ice Skating Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://oysterbaytown.com/calendars/town-board-meetings/",
+      "https://oysterbaytown.com/calendars/"
+    ]
+  },
+  {
+    "score": 5,
+    "id": 150,
+    "name": "JM McDonald Sports Complex",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.jmmcomplex.com/ice-hockey",
+      "https://www.jmmcomplex.com/public-skate",
+      "https://www.jmmcomplex.com/skate-n-shoot"
+    ]
+  },
+  {
+    "score": 5,
+    "id": 161,
+    "name": "LECOM Harborcenter",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13561/season/Varsity%20-%202026%20Catholic%20Hockey%20Season/105930/competition?tab=standings",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13561/season/JV%20-%202026%20Catholic%20Hockey%20Season/105929/competition?tab=standings",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/11839",
+      "https://www.hockeyshift.com",
+      "https://admin.hockeyshift.com"
+    ]
+  },
+  {
+    "score": 4,
+    "id": 32,
+    "name": "Northwell Health Ice Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.northwellhealthicecenter.com/hockeyprograms",
+      "https://www.nhl.com/islanders/schedule"
+    ]
+  },
+  {
+    "score": 4,
+    "id": 148,
+    "name": "Shove Park Ice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.camillusrecreation.com/camillus-youth-hockey-association",
+      "https://calendar.google.com/calendar/embed?src=camillusparksrec%40gmail.com&ctz=America%2FNew_York"
+    ]
+  },
+  {
+    "score": 4,
+    "id": 142,
+    "name": "Utica University Nexus Center",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://jrcomets.hockeyshift.com",
+      "https://mohawkvalleyyouthhockeyassociation.sportngin.com/register/form/203044593"
+    ]
+  },
+  {
+    "score": 3,
+    "id": 136,
+    "name": "Knickerbacker Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.troyny.gov/1403/Holiday-Schedule"
+    ]
+  },
+  {
+    "score": 3,
+    "id": 306,
+    "name": "Nassau Veterans Memorial Coliseum",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.nassaucoliseum.com/events/calendar"
+    ]
+  },
+  {
+    "score": 3,
+    "id": 139,
+    "name": "Saranac Lake Civic Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.saranaclakeciviccenter.com/ice-schedule-programs"
+    ]
+  },
+  {
+    "score": 2,
+    "id": 169,
+    "name": "Dwyer Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://dwyer.niagara.edu/hockey/",
+      "https://purpleeagles.com/sports/mens-ice-hockey"
+    ]
+  },
+  {
+    "score": 2,
+    "id": 151,
+    "name": "LECOM Event Center",
+    "url": null,
+    "text_match": true,
+    "candidate_links": []
+  },
+  {
+    "score": 2,
+    "id": 170,
+    "name": "The Classic Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.beasthockey.org/program/house-program/18151",
+      "https://beasthockey.org"
+    ]
+  },
+  {
+    "score": 1,
+    "id": 129,
+    "name": "Kiwanis Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.kiwanisicearena.com/hockey"
+    ]
+  }
+]

@@ -2,7 +2,7 @@ import os, re, json, requests
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
-from schedule_utils import classify_session_type, sanitize_title, upsert_rink_sessions
+from schedule_utils import EASTERN, classify_session_type, is_rental_only_title, sanitize_title, upsert_rink_sessions
 
 load_dotenv(".env")
 load_dotenv(".env.local")
@@ -64,8 +64,7 @@ def walk_bond(node, out):
             walk_bond(x, out)
 
 def fetch_daysmart(rink_name, company, source_url, book_url):
-    from datetime import timezone
-    now = datetime.now(timezone.utc)
+    now = datetime.now(EASTERN)
     today_str = now.strftime("%Y-%m-%d")
     end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
     base = "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1"
@@ -91,6 +90,8 @@ def fetch_daysmart(rink_name, company, source_url, book_url):
         team_name = inc.get(("teams", (rel.get("homeTeam", {}).get("data") or {}).get("id")), "")
         res_name = inc.get(("resources", (rel.get("resource", {}).get("data") or {}).get("id")), "")
         raw_title = " - ".join(x for x in [team_name, et_name, attrs.get("desc")] if x)
+        if is_rental_only_title(team_name) or is_rental_only_title(et_name) or is_rental_only_title(raw_title):
+            continue
         if not any(k in raw_title.lower() for k in ("stick", "puck", "open hockey", "open shoot", "pickup", "shinny")):
             continue
         stype = "stick_and_puck" if any(k in raw_title.lower() for k in ("stick", "puck", "shoot")) else "open_hockey"

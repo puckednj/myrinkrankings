@@ -1,0 +1,172 @@
+{
+  "private_or_campus": [
+    {
+      "id": 68,
+      "name": "Beacon Hill Club",
+      "city": "Summit",
+      "website": "https://www.beaconhillclub.org/"
+    },
+    {
+      "id": 69,
+      "name": "Englewood Field Club",
+      "city": "Englewood",
+      "website": "https://www.englewoodfieldclub.org/"
+    },
+    {
+      "id": 70,
+      "name": "Essex Hunt Club",
+      "city": "Peapack",
+      "website": "https://www.essexhunt.com/"
+    },
+    {
+      "id": 65,
+      "name": "Hobey Baker Memorial Rink",
+      "city": "Princeton",
+      "website": "https://campusrec.princeton.edu/plan-your-visit/locations/baker-rink"
+    },
+    {
+      "id": 66,
+      "name": "Lisa McGraw Skating Rink",
+      "city": "Princeton",
+      "website": "https://www.princetonday.org/athletics/facilities"
+    },
+    {
+      "id": 10,
+      "name": "The Club at Woodbridge Ice Rink",
+      "city": "Woodbridge",
+      "website": "https://www.njwcc.com/ice-rink/"
+    },
+    {
+      "id": 67,
+      "name": "Tsai Field House",
+      "city": "Lawrenceville",
+      "website": "https://www.lawrenceville.org/athletics/facilities"
+    },
+    {
+      "id": 310,
+      "name": "William E. Simon Ice Arena",
+      "city": "Morristown",
+      "website": "https://www.delbarton.org/athletics/facilities"
+    }
+  ],
+  "stale_or_missing_url": [
+    {
+      "id": 58,
+      "name": "John Piccolo Arena",
+      "city": "Old Bridge",
+      "website": ""
+    },
+    {
+      "id": 15,
+      "name": "Middletown Ice World Arena",
+      "city": "Middletown",
+      "website": "https://www.middletowniceworld.com/"
+    }
+  ],
+  "blocked_or_err": [
+    {
+      "id": 52,
+      "name": "Clary Anderson Arena",
+      "city": "Montclair",
+      "website": "https://www.montclairnjusa.org/Parks-Recreation/Clary-Anderson-Arena"
+    },
+    {
+      "id": 53,
+      "name": "Mackay Ice Arena",
+      "city": "Englewood",
+      "website": "https://www.cityofenglewood.org/231/John-T-Wright-Arena-at-Mackay-Park"
+    },
+    {
+      "id": 63,
+      "name": "Mercer County Skating Center",
+      "city": "West Windsor",
+      "website": "https://www.mercercounty.org/departments/mercer-county-park-commission/ice-skating-rink/information"
+    },
+    {
+      "id": 293,
+      "name": "Ocean Ice Palace",
+      "city": "Brick",
+      "website": "https://www.oceanicepalace.com/"
+    },
+    {
+      "id": 14,
+      "name": "Rock Ice Center",
+      "city": "Dunellen",
+      "website": "https://www.rockice.com/"
+    },
+    {
+      "id": 51,
+      "name": "RWJBarnabas Health Hockey House",
+      "city": "Newark",
+      "website": "https://www.prucenter.com/hockey-house"
+    },
+    {
+      "id": 62,
+      "name": "Secaucus Town Rink",
+      "city": "Secaucus",
+      "website": "https://secaucusnj.gov/departments/recreation/ice-rink"
+    },
+    {
+      "id": 64,
+      "name": "Sharpe James/Kenneth A. Gibson (Ironbound) Recreation Center",
+      "city": "Newark",
+      "website": "https://www.newarknj.gov/"
+    },
+    {
+      "id": 350,
+      "name": "Woodbridge Community Center",
+      "city": "Woodbridge",
+      "website": "https://www.njwcc.com/ice-rink/"
+    }
+  ],
+  "public_or_other": [
+    {
+      "id": 71,
+      "name": "Charlie Heger Ice Rink at Pershing Field",
+      "city": "Jersey City",
+      "website": "https://www.jerseycitynj.gov/"
+    },
+    {
+      "id": 56,
+      "name": "Cutting Edge Ice Academy",
+      "city": "Elmwood Park",
+      "website": "https://www.edgeiceacademy.com/"
+    },
+    {
+      "id": 11,
+      "name": "Essex County Richard J. Codey Arena",
+      "city": "West Orange",
+      "website": "https://essexcountyparks.org/south-mountain/codey-arena"
+    },
+    {
+      "id": 356,
+      "name": "Hollydell North",
+      "city": "Washington Township",
+      "website": "https://www.hollydellicearena.com"
+    },
+    {
+      "id": 4,
+      "name": "Ice House of New Jersey",
+      "city": "Hackensack",
+      "website": "https://www.icehousenj.com/"
+    },
+    {
+      "id": 54,
+      "name": "Rich Korpi Ice Rink",
+      "city": "Bayonne",
+      "website": "https://www.bayonnehockey.org/"
+    },
+    {
+      "id": 55,
+      "name": "The Rink at American Dream",
+      "city": "East Rutherford",
+      "website": "https://www.americandream.com/venue/the-rink"
+    },
+    {
+      "id": 61,
+      "name": "Warinanco Sports Center",
+      "city": "Roselle",
+      "website": "https://www.warinancopark.com/"
+    }
+  ]
+}

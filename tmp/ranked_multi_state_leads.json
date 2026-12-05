@@ -1,0 +1,1432 @@
+[
+  {
+    "state": "NY",
+    "score": 20,
+    "id": 121,
+    "name": "LeFrak Center at Lakeside",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://lakeside.prospectpark.org/master-schedule/",
+      "https://lakeside.prospectpark.org/master-schedule/oval-rink-activities/",
+      "https://lakeside.prospectpark.org/master-schedule/rink-activities/",
+      "https://lakeside.prospectpark.org/activity/adult-public-skate/",
+      "https://lakeside.prospectpark.org/activity-category/hockey/",
+      "https://lakeside.prospectpark.org/activity/open-hockey/",
+      "https://lakeside.prospectpark.org/activity/stick-and-puck/",
+      "https://lakeside.prospectpark.org/activity/adult-hockey-faq/"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 20,
+    "id": 1,
+    "name": "Ice Line Quad Rinks",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://icelinequadrinks.com/public-events/open-hockey/",
+      "https://icelinequadrinks.com/public-events/rink-schedule/",
+      "https://icelinequadrinks.com/leagues/youth-leagues/middle-school-league/schedule-standings/",
+      "https://icelinequadrinks.com/leagues/youth-leagues/middle-school-league/middle-school-league-schedule-2026-27/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/learn-to-play/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/flyers-rookies/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/3x3-cross-ice/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/elementary-school-camp/",
+      "https://icelinequadrinks.com/hockey-clinics-camps/elementary-school-clinic/"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 19,
+    "id": 195,
+    "name": "Champions Skating Center",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.championsskatingcenter.com/hockey",
+      "https://www.championsskatingcenter.com/foundry-adult-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/2937/season/FINAL%20CALL%20FOR%20LIL%20CHAMPS/149279",
+      "https://www.championsskatingcenter.com/schedule",
+      "https://www.championsskatingcenter.com/public-skate-calendar",
+      "https://www.championsskatingcenter.com/extended-public-skate-calendar",
+      "https://schedule.bondsports.co/schedule/Champions-Skating-Center-Schedule",
+      "https://www.championsskatingcenter.com/cold-coast-hockey",
+      "https://blackbearyouthhockeyfoundation.com/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 19,
+    "id": 291,
+    "name": "Paddock Chevrolet Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1/1/2026&amp;To=12/31/2026",
+      "http://tonawandatownny.iqm2.com/Citizens/calendar.aspx?From=1%2f1%2f2021&amp;To=12%2f31%2f2021",
+      "https://www.tonawanda.ny.us/community/community-calendar.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/youth-senior-calendar.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/schedules-standings.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/senior-calendar-bulletin.html",
+      "https://www.tonawanda.ny.us/youth-parks-recreation/hockey.html"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 18,
+    "id": 191,
+    "name": "East Haven Veterans Memorial Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=934",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=987",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=769",
+      "https://www.easthaven-ct.gov/Calendar.aspx?EID=785",
+      "https://www.easthaven-ct.gov/calendar.aspx?CID=14,24",
+      "https://www.easthaven-ct.gov/190/Landfill-Information-Schedule"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 18,
+    "id": 76,
+    "name": "Class of 1923 Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://icerink.business-services.upenn.edu/calendar-page",
+      "https://icerink.business-services.upenn.edu/ice-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/adult-league",
+      "https://icerink.business-services.upenn.edu/ice-hockey/college-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/clinics-and-tournaments",
+      "https://icerink.business-services.upenn.edu/public-sessions/open-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/high-school-hockey",
+      "https://icerink.business-services.upenn.edu/ice-hockey/ed-snider-youth-hockey-foundation",
+      "https://icerink.business-services.upenn.edu/ice-hockey/referee-assignments",
+      "https://icerink.business-services.upenn.edu/public-sessions/fall-winter-schedule-now-effect"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 17,
+    "id": 196,
+    "name": "Newington Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.newingtonarena.com/public-skate",
+      "https://www.newingtonarena.com/travel-hockey",
+      "https://www.newingtonarena.com/spring-hockey",
+      "https://www.newingtonarena.com/hockey",
+      "https://www.newingtonarena.com/foundry-adult-hockey",
+      "https://www.newingtonarena.com/program-calendar",
+      "https://www.newingtonarena.com/public-skate-calendar",
+      "https://www.newingtonarena.com/pick-up-hockey-calendar",
+      "https://schedule.bondsports.co/schedule/Newington-Arena-Schedule"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 17,
+    "id": 176,
+    "name": "Wings Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.wingsarena.com/icehockey",
+      "https://www.wingsarena.com/adult-hockey-classes",
+      "https://www.wingsarena.com/womens-adult-hockey-classes",
+      "https://www.wingsarena.com/adult-lunchtime-hockey",
+      "https://www.wingsarena.com/adulthockey",
+      "https://www.wingsarena.com/open-hockey",
+      "https://www.wingsarena.com/stickandpuck",
+      "https://www.wingsarena.com/mites-bcschedule",
+      "https://www.wingsarena.com/publicskate"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 16,
+    "id": 199,
+    "name": "South Windsor Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.register.southwindsorarena.com/program/open-hockey/32612",
+      "https://www.register.southwindsorarena.com/program/public-skate/32769",
+      "https://www.register.southwindsorarena.com/program/stick-time-pickup-hockey/35652",
+      "https://www.register.southwindsorarena.com/program/ct-valley-hockey-academy/32727",
+      "https://www.register.southwindsorarena.com/program/ct-valley-hockey-mini-camps/34613",
+      "https://www.register.southwindsorarena.com/parent-resources/south-windsor-youth-hockey-assoc/169924",
+      "https://www.register.southwindsorarena.com/events/hockey-camps-at-south-windsor-arena/168632",
+      "https://www.register.southwindsorarena.com.app.crossbar.org/schedule/facilities"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 16,
+    "id": 119,
+    "name": "City Ice Pavilion",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://cityicepavilion.com/master-schedule/",
+      "https://cityicepavilion.com/youth-hockey-programs/",
+      "https://cityicepavilion.com/youth-hockey-holiday-clinic/",
+      "https://cityicepavilion.com/adult-hockey-league/",
+      "https://cityicepavilion.com/adult-learn-to-play-hockey/",
+      "https://cityicepavilion.com/adult-open-hockey/",
+      "https://www.cityicepavilion.com/faq-items/adult-hockey-faqs/",
+      "https://cityicepavilion.com/stick-and-puck-ice/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 16,
+    "id": 165,
+    "name": "Cornerstone CFCU Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.cornerstoneicearena.com/calendar",
+      "https://www.cornerstoneicearena.com/adult-hockey",
+      "https://www.cornerstoneicearena.com/sled-hockey",
+      "https://www.cornerstoneicearena.com/drop-in-hockey",
+      "https://www.cornerstoneicearena.com/lock-monsters-hockey",
+      "https://www.cornerstoneicearena.com/novice-hockey",
+      "https://www.cornerstoneicearena.com/hockey-tournaments",
+      "https://www.cornerstoneicearena.com/travel-hockey",
+      "https://www.cornerstoneicearena.com/summer-youth-hockey",
+      "https://www.cornerstoneicearena.com/canal-sharks-hockey"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 16,
+    "id": 172,
+    "name": "Northwest Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://northwestarena.com/calendar/",
+      "https://northwestarena.com/portfolio-item/hockey/",
+      "https://northwestarena.com/events/family-public-skate-2/",
+      "https://northwestarena.com/events/drop-in-hockey-northwest-arena-2/",
+      "https://fareharbor.com/embeds/book/northwestarena/items/668635/calendar/?flow=no&",
+      "https://fareharbor.com/embeds/book/northwestarena/items/674338/calendar/?flow=no&"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 14,
+    "id": 200,
+    "name": "Bolton Ice Palace",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.boltonicepalace.com/public-skate",
+      "https://www.boltonicepalace.com/take-a-shot-at-hockey",
+      "https://www.boltonicepalace.com/hockey",
+      "https://www.boltonicepalace.com/foundry-adult-hockey",
+      "https://www.boltonicepalace.com/schedule",
+      "https://www.boltonicepalace.com/master-schedule",
+      "https://blackbearyouthhockeyfoundation.com/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/3541"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 14,
+    "id": 100,
+    "name": "Palmer Imaging Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.palmerimagingarena.com/public-skate",
+      "https://www.palmerimagingarena.com/little-penguins-learn-to-play-hockey",
+      "https://www.palmerimagingarena.com/hockey",
+      "https://www.palmerimagingarena.com/foundry-adult-hockey",
+      "https://www.palmerimagingarena.com/travel-hockey",
+      "https://www.palmerimagingarena.com/bardown-inline-and-dek-hockey",
+      "https://www.palmerimagingarena.com/schedule",
+      "https://schedule.bondsports.co/schedule/palmer-imaging-area-schedule"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 14,
+    "id": 26,
+    "name": "Revolution Ice Gardens",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/6655",
+      "https://revolutionicegardens.com/hockey",
+      "https://revolutionicegardens.com/foundry-adult-hockey",
+      "https://revolutionicegardens.com/girls-hockey",
+      "https://shoproyalshockey.breakawaysports.net",
+      "https://royalshockey.breakawaysports.net",
+      "https://revolutionicegardens.com/freestyle-schedule",
+      "https://www.revolutionicegardens.com/program-calendar"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 14,
+    "id": 102,
+    "name": "cfsbank Event Center",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.cfsbankeventcenter.com/hockey",
+      "https://www.cfsbankeventcenter.com/little-penguins-learn-to-play-hockey",
+      "https://www.cfsbankeventcenter.com/foundry-adult-hockey",
+      "https://bondsports.co/org/256/267/schedule",
+      "https://www.cfsbankeventcenter.com/schedule",
+      "https://www.cfsbankeventcenter.com/master-calendar"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 13,
+    "id": 40,
+    "name": "McCann Ice Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.icetimesports.org/mccann-ice-arena/adult-hockey-league",
+      "https://www.icetimesports.org/maccann-hockey-programs/open-hockey",
+      "https://www.icetimesports.org/maccann-hockey-programs/stick-time",
+      "https://www.icetimesports.org/maccann-hockey-programs/in-house-league",
+      "https://www.marist.edu/clubs/ice-hockey",
+      "https://www.arlingtonhockeyclub.com/",
+      "https://www.icetimesports.org/mccann-ice-arena/hockey"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 13,
+    "id": 93,
+    "name": "Printscape Arena at Southpointe",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.printscapearena.com/hockey",
+      "https://www.printscapearena.com/little-penguins-learn-to-play-hockey",
+      "https://www.printscapearena.com/foundry-adult-hockey",
+      "https://www.southpittsburghhockey.org/",
+      "https://www.printscapearena.com/schedule",
+      "https://www.printscapearena.com/master-calendar",
+      "https://blackbearyouthhockeyfoundation.com/"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 12,
+    "id": 189,
+    "name": "Milford Ice Pavilion",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.milfordice.com/public-skate",
+      "https://www.milfordice.com/hockey",
+      "https://www.milfordice.com/foundry-adult-hockey",
+      "https://www.milfordice.com/program-calendar",
+      "https://www.milfordice.com/public-skate-calendar",
+      "https://schedule.bondsports.co/schedule/Milford-Ice-Arena-Schedule"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 12,
+    "id": 202,
+    "name": "RoseGarden Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://rosegardenicearena.com/public-skate/",
+      "https://rosegardenicearena.com/hockey/",
+      "https://rosegardenicearena.com/hockey/stick-timepick-up/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/league-sub-list/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/league-rules/",
+      "https://rosegardenicearena.com/hockey/adult-hockey-league-ahl/suspensions/",
+      "https://rosegardenicearena.com/hockey/adult-instructional-hockey/",
+      "https://rosegardenicearena.com/hockey/youth-instructional-hockey/",
+      "https://rosegardenicearena.com/hockey/over-40/"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 12,
+    "id": 175,
+    "name": "Terry Conners Ice Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.tcrink.com/ice-schedule.aspx",
+      "https://www.tcrink.com/hockey.aspx",
+      "https://www.tcrink.com/open-hockey.aspx",
+      "https://www.tcrink.com/high-school-hockey.aspx",
+      "https://www.tcrink.com/intro-to-hockey-class.aspx",
+      "https://www.tcrink.com/stamford-youth-hockey.aspx"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 12,
+    "id": 82,
+    "name": "Klick Lewis Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/14575",
+      "https://www.klicklewisarena.com/hockey",
+      "https://www.klicklewisarena.com/foundry-adult-hockey",
+      "https://foundryadulthockey.com/kla-stats-widget/",
+      "https://www.klicklewisarena.com/program-calendar",
+      "https://schedule.bondsports.co/schedule/klick-lewis-arena-schedule"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 12,
+    "id": 99,
+    "name": "Pittsburgh Ice Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://pittsburghicearena.com/little-penguins-learn-to-play-hockey",
+      "https://pittsburghicearena.com/hockey",
+      "https://pittsburghicearena.com/foundry-adult-hockey",
+      "https://pittsburghicearena.com/schedule",
+      "https://pittsburghicearena.com/master-calendar",
+      "https://blackbearyouthhockeyfoundation.com/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 11,
+    "id": 27,
+    "name": "Brewster Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.brewstericearena.com/session-schedule",
+      "https://www.brewstericearena.com/hockey-tournaments",
+      "https://www.brewstericearena.com/hockey-tryouts",
+      "https://www.brewstericearena.com/youth-travel-hockey",
+      "https://www.brewstericearena.com/hockey-clinics",
+      "https://www.brewstericearena.com/hockey-summer-camp",
+      "https://www.brewstericearena.com/private-hockey-lessons",
+      "https://tlhockey.com/",
+      "https://www.jrcolonialhockey.net/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 11,
+    "id": 153,
+    "name": "Tim Hortons Iceplex",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://timhortonsiceplex.com/learn-to-play-hockey/",
+      "https://timhortonsiceplex.com/hockey-101/",
+      "https://timhortonsiceplex.com/hockey-201/",
+      "https://timhortonsiceplex.com/adult-skate-shoot/",
+      "https://www.newedgehockey.com/",
+      "https://timhortonsiceplex.com/summer-hockey-camps-rochester-ny/",
+      "https://timhortonsiceplex.com/youth-spring-hockey-league/"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 11,
+    "id": 86,
+    "name": "Toyota SportsPlex",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://toyotasportsplex.com/hockey-2/",
+      "https://toyotasportsplex.com/hockey-2/hockey/",
+      "https://toyotasportsplex.com/hockey-2/in-house-hockey/",
+      "https://toyotasportsplex.com/hockey-2/wb-wings/",
+      "https://toyotasportsplex.com/learn-to-skate/youth-learn-to-play-hockey/",
+      "https://toyotasportsplex.com/tsp-calendar/",
+      "http://www.wbspenguins.com/toyota-sportsplex-dek-hockey/"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 10,
+    "id": 203,
+    "name": "Dayton Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://camelathletics.com/sports/field-hockey",
+      "https://camelathletics.com/sports/field-hockey/schedule",
+      "https://camelathletics.com/sports/field-hockey/roster",
+      "https://camelathletics.com/sports/field-hockey/archives",
+      "https://camelathletics.com/sports/womens-ice-hockey",
+      "https://camelathletics.com/sports/womens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 10,
+    "id": 174,
+    "name": "Stamford Twin Rinks",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://stamfordtwinrinks.com/hockey/",
+      "https://stamfordtwinrinks.com/hockey/hockey-champions/",
+      "https://stamfordtwinrinks.com/hockey/hockey-professionals/",
+      "https://stamfordtwinrinks.com/hockey/skills-center/",
+      "https://stamfordtwinrinks.com/hockey/stick-puck/",
+      "https://stamfordtwinrinks.com/hockey/youth-hockey/",
+      "https://stamfordtwinrinks.com/hockey/adult-hockey/",
+      "https://stamfordtwinrinks.com/hockey/tournaments/",
+      "https://stamfordtwinrinks.com/hockey/schools-out-clinics/",
+      "https://stamfordtwinrinks.com/hockey/fall-winter-clinics/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 10,
+    "id": 117,
+    "name": "Peconic Ice Rinks",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.peconicicerinks.com/adulthockeyleague",
+      "https://www.peconicicerinks.com/adultopenhockey",
+      "https://www.peconicicerinks.com/stickandpuck",
+      "https://www.peconicicerinks.com/hockeyskating"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 10,
+    "id": 105,
+    "name": "1st Summit Arena at Cambria County War Memorial",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://schedule.bondsports.co/schedule/1st-Summit-Arena?layout=list&",
+      "https://schedule.bondsports.co/schedule/North-Central-Recreation-Center-Schedule?layout=list&",
+      "https://1stsummitarena.com/sports-teams/youth-hockey/",
+      "https://1stsummitarena.com/sports-teams/high-school-hockey/",
+      "http://pittjohnstownhockey.pointstreaksites.com/view/pjicecats/",
+      "https://www.pihlhockey.com/"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 10,
+    "id": 16,
+    "name": "Hatfield Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://schedule.bondsports.co/schedule/hatfield-ice-schedule?layout=calendar&",
+      "https://hatfieldice.com/adult-hockey/",
+      "https://hatfieldice.com/hockey/",
+      "https://schedule.bondsports.co/schedule/hatfield-ice-schedule?layout=list&",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/18554/season/Reindeer%20Games%202026/152888",
+      "https://hatfieldice.com/wp-content/uploads/Crush-Hockey-26-27-Programs.pdf"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 10,
+    "id": 47,
+    "name": "IceWorks Skating Complex",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://iceworks.net/calendar",
+      "https://iceworks.net/hockey/",
+      "https://iceworks.net/hockey/hockey-camps-clinics-2/",
+      "https://iceworks.net/hockey/hockey-leagues/",
+      "https://iceworks.net/hockey/iceworks-hockey-tournaments/",
+      "https://iceworks.net/hockey/tournament-team-meals/"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 10,
+    "id": 110,
+    "name": "S&T Bank Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://whitetownshiprec.org/st-bank-arena/kellys-hockey-pro-shop/",
+      "https://whitetownshiprec.org/public-skate/",
+      "https://whitetownshiprec.org/public-stick-time/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/alpha-hockey/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/learn-to-play/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/little-penguins-learn-to-play/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/foundational/",
+      "https://whitetownshiprec.org/keystone-hockey-academy/select-level-1/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 9,
+    "id": 154,
+    "name": "Rochester Ice Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.rochestericecenter.com/publicskate",
+      "https://www.rochestericecenter.com/skateandshoot",
+      "https://www.rochestericecenter.com/hockeyacademy",
+      "http://www.perintonyouthhockey.org/",
+      "http://fairporthockey.org/",
+      "http://www.victorhockey.org/",
+      "https://sjfathletics.com/sports/mens-ice-hockey target="
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 9,
+    "id": 13,
+    "name": "Sport-O-Rama Ice Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.sportorama.com/sunday-public-skate-session",
+      "https://www.sportorama.com/saturday-night-public-skate-session",
+      "https://www.sportorama.com/hockey",
+      "https://www.sportorama.com/rangers-learn-to-play-hockey",
+      "https://bondsports.co/activity/programs/MALE-youth-HOCKEY/10738",
+      "https://www.sportorama.com/foundry-adult-hockey",
+      "https://ramapohockey.com/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 9,
+    "id": 45,
+    "name": "Superior Ice Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.superioricerink.com/Hockey",
+      "https://www.superioricerink.com/Tot-Hockey",
+      "https://www.superioricerink.com/Hockey/LI-Royals",
+      "https://www.superioricerink.com/Hockey/Open-Hockey",
+      "https://www.superioricerink.com/Public-Skate"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 9,
+    "id": 78,
+    "name": "Earl E. Schaffer Bethlehem Municipal Ice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.bethlehem-pa.gov/calendar-planning-zoning",
+      "https://www.bethlehem-pa.gov/Calendar",
+      "https://www.bethlehem-pa.gov/Quicklinks/Seasonal-Work-Schedules"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 9,
+    "id": 83,
+    "name": "Twin Ponds Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.twinponds.com/learn-to-play-hockey",
+      "https://www.twinponds.com/foundry-adult-hockey",
+      "https://www.twinponds.com/drop-in-hockey",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13799/season/Summer%202026/108540/competition?tab=standings",
+      "https://www.twinponds.com/master-schedule-calendar"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 8,
+    "id": 179,
+    "name": "Greenwich Skating Club",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.usahockey.com/",
+      "https://www.greenwichskatingclub.org/program/gsc-boys-travel-hockey/2230",
+      "https://www.greenwichskatingclub.org/program/midget-hockey-u16-u18/32088",
+      "https://www.greenwichskatingclub.org/program/spring-hockey/2445",
+      "https://www.greenwichskatingclub.org/program/stateline-girls-travel-hockey/2288",
+      "https://www.greenwichskatingclub.org/schedule"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 8,
+    "id": 184,
+    "name": "The Rinks at Shelton",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.sportscenterct.com/groups/hockey/",
+      "https://www.sportscenterct.com/groups/hockey-clinics/",
+      "https://www.sportscenterct.com/groups/spring-and-summer-hockey/",
+      "https://www.sportscenterct.com/acitivities/hockey/",
+      "https://www.sportscenterct.com/ice-schedules/",
+      "https://www.sportscenterct.com/hockey-clinics/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 8,
+    "id": 167,
+    "name": "PNY North Sports Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.pnysportsarena.com/events-calendar",
+      "https://quakersicehockey.org/",
+      "https://www.pnysportsarena.com/copy-of-hockey-programs",
+      "http://www.quakersicehockey.org"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 8,
+    "id": 41,
+    "name": "Westchester Skating Academy",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.skatewsa.com/page/show/44938-holiday-hockey-camp",
+      "https://www.skatewsa.com/page/show/2353296-youth-hockey",
+      "https://www.skatewsa.com/page/show/3134588-metro-league-evaluation-schedule?tab=permissions",
+      "https://www.skatewsa.com/page/show/6116225-sticktime?tab=permissions"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 8,
+    "id": 50,
+    "name": "Grundy Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://grundyarena.com/hockey",
+      "https://grundyarena.com/grundy-adult-hockey-league",
+      "https://grundyarena.com/foundry-adult-hockey",
+      "https://bondsports.co/org/322/330/schedule",
+      "https://blackbearyouthhockeyfoundation.com/",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/2821"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 8,
+    "id": 31,
+    "name": "Oaks Center Ice",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.oakscenterice.com/adult-hockey/",
+      "https://www.oakscenterice.com/youth-hockey/",
+      "https://www.oakscenterice.com/youth-hockey/hockey-camps-clinics/",
+      "https://www.oakscenterice.com/youth-hockey/learn-to-play-hockey/",
+      "https://oci.finnlyconnect.com/schedule/510",
+      "https://www.google.com/maps/place/Oaks+Center+Ice+Hockey+Rink/@40.138086,-75.4521705,13z/data=!4m2!3m1!1s0x0:0x57ba97b1381cc935"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 8,
+    "id": 73,
+    "name": "PNY Sports Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.pnysportsarena.com/events-calendar",
+      "https://quakersicehockey.org/",
+      "https://www.pnysportsarena.com/copy-of-hockey-programs",
+      "http://www.quakersicehockey.org"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 7,
+    "id": 183,
+    "name": "Martire Family Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.ticketmaster.com/sacred-heart-pioneers-mens-ice-hockey-tickets/artist/805507",
+      "https://sacredheartpioneers.com/sports/mens-ice-hockey/schedule",
+      "https://sacredheartpioneers.com/sports/womens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 7,
+    "id": 163,
+    "name": "Holiday Twin Rinks",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.holidayrinks.com/spring-hockey-league",
+      "https://www.holidayrinks.com/skate-shoot",
+      "http://www.holidayrinks.com/page/show/3438061-ice-time-calendar"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 7,
+    "id": 157,
+    "name": "Scottsville Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.scottsvilleicearena.com/calendar",
+      "https://www.scottsvilleicearena.com/skate-n-shoot",
+      "https://www.churchvillehockey.org/teams/?u=SAINTSHOCKEY&amp;s=hockey"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 7,
+    "id": 43,
+    "name": "The Rinx at Hidden Pond Park",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.therinx.com/hockey-1",
+      "https://www.therinx.com/hockey-clinics",
+      "https://www.therinx.com/hockey-leagues",
+      "https://www.therinx.com/copy-of-hockey-leagues-2",
+      "https://www.therinx.com/hockey-camp",
+      "https://www.therinx.com/copy-of-hockey-leagues-1",
+      "https://www.therinx.com/copy-of-hockey-leagues"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 7,
+    "id": 85,
+    "name": "Revolution Ice Centre",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://revo-ice.com/youth-learn-to-play-hockey/",
+      "https://revo-ice.com/adult-learn-to-play-hockey/",
+      "https://schedule.bondsports.co/schedule/revolution-ice-centre-schedule?layout=calendar&view=weekly"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 7,
+    "id": 75,
+    "name": "Wissahickon Skating Club",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.wissskating.com/index.php/draft-new-pgl-page/learn-to-programs/middle-high-school-learn-to-play-hockey/",
+      "https://www.wissskating.com/index.php/draft-new-pgl-page/learn-to-programs/adult-learn-to-play-hockey/",
+      "https://www.wissskating.com/index.php/hockey-program/",
+      "https://www.wissskating.com/index.php/hockey-program/youth-hockey/",
+      "https://www.wissskating.com/index.php/hockey-program/youth-hockey/new-youth-hockey-tryouts-info-2026/practice-schedules/"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 6,
+    "id": 198,
+    "name": "Koeppel Community Sports Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://bantamsports.com/sports/mhockey",
+      "https://bantamsports.com/sports/mens-ice-hockey/schedule",
+      "https://bantamsports.com/sports/mens-ice-hockey/roster",
+      "https://bantamsports.com/sports/mens-ice-hockey/archives"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 6,
+    "id": 188,
+    "name": "M&T Bank Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://gobobcats.com/sports/mens-ice-hockey",
+      "https://gobobcats.com/sports/mens-ice-hockey/schedule",
+      "https://gobobcats.com/sports/mens-ice-hockey/roster",
+      "https://gobobcats.com/sports/mens-ice-hockey/archives"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 25,
+    "name": "Chelsea Piers Sky Rink",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.chelseapiers.com/skyrink-chelsea/classes?sport=ice-hockey",
+      "https://www.chelseapiers.com/skyrink-chelsea/travel-hockey",
+      "https://www.chelseapiers.com/skyrink-chelsea/leagues/adult-hockey",
+      "https://www.chelseapiers.com/sports/ice-hockey"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 115,
+    "name": "Emile Francis Memorial Ice Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.longbeachny.gov/seniorcalendar",
+      "https://www.islandershighschoolhockey.net/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 135,
+    "name": "Houston Field House",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://rpiathletics.com/sports/mens-ice-hockey",
+      "https://x.com/@RPI_Hockey",
+      "https://rpiathletics.com/sports/mens-ice-hockey/schedule",
+      "https://rpiathletics.com/sports/mens-ice-hockey/roster"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 307,
+    "name": "Ira S. Wilson Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://geneseoknights.com/sports/field-hockey",
+      "https://geneseoknights.com/sports/field-hockey/schedule",
+      "https://geneseoknights.com/sports/field-hockey/roster",
+      "https://geneseoknights.com/sports/field-hockey/archives"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 134,
+    "name": "Messa Rink at Achilles Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://unionathletics.com/sports/field-hockey",
+      "https://unionathletics.com/sports/field-hockey/schedule",
+      "https://unionathletics.com/sports/field-hockey/roster",
+      "https://unionathletics.com/sports/field-hockey/archives"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 19,
+    "name": "Palisades Center Ice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://palisadescentericerink.com/ice-hockey/hockey-clinics/",
+      "https://palisadescentericerink.com/ice-hockey/hockey-coaching/",
+      "https://palisadescentericerink.com/ice-hockey/",
+      "https://palisadescentericerink.com/skating-schedule/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 127,
+    "name": "Tate Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://goarmywestpoint.com/sports/mens-ice-hockey",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey/schedule",
+      "https://goarmywestpoint.com/sports/mens-ice-hockey/roster",
+      "https://x.com/ArmyWP_Hockey"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 6,
+    "id": 113,
+    "name": "Town of Oyster Bay Ice Skating Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://oysterbaytown.com/calendars/town-board-meetings/",
+      "https://oysterbaytown.com/calendars/"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 6,
+    "id": 72,
+    "name": "Northeast Skate Zone",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://northeastskatezone.com/hockey",
+      "https://www.grundyarena.com/grundy-adult-hockey-league",
+      "https://northeastskatezone.com/private-hockey-lessons",
+      "https://northeastskatezone.com/foundry-adult-hockey"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 6,
+    "id": 111,
+    "name": "PPL Center Practice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.pplcenter.com/home/calendar-and-linked-lists",
+      "https://www.phantomshockey.com/phantoms-premier-membership-2/",
+      "http://www.phantomshockey.com/tickets/mobile-ticketing-guide/",
+      "http://www.phantomshockey.com/media/phantoms365-app/"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 6,
+    "id": 97,
+    "name": "RMU Island Sports Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.rmuislandsports.com/page/show/3557486-hockey",
+      "https://www.rmuislandsports.com/page/show/3559430-youth-inline-hockey",
+      "https://rmuclubsports.com/sports/mens-ice-hockey",
+      "https://www.rmuislandsports.com/page/show/3569213-stick-time-and-pickup"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 5,
+    "id": 201,
+    "name": "Enfield Twin Rinks",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.etrinks.com/public-skate-registration",
+      "https://www.etrinks.com/hockey",
+      "https://www.etrinks.com/foundry-adult-hockey",
+      "https://www.etrinks.com/girls-hockey",
+      "https://www.enfieldhockey.org/"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 5,
+    "id": 22,
+    "name": "SoNo Ice House",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://www.sonoicehouse.com/page/show/1451068-calendar"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 5,
+    "id": 205,
+    "name": "Spurrier-Snyder Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://athletics.wesleyan.edu/sports/mens-ice-hockey",
+      "https://x.com/wes_mhockey",
+      "https://athletics.wesleyan.edu/sports/mens-ice-hockey/schedule"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 5,
+    "id": 204,
+    "name": "Toscano Family Ice Forum",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://uconnhuskies.com/index.aspx?path=mhockey",
+      "https://uconnhuskies.com/sports/mens-ice-hockey/schedule",
+      "https://uconnhuskies.com/sports/mens-ice-hockey/roster"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 5,
+    "id": 150,
+    "name": "JM McDonald Sports Complex",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.jmmcomplex.com/ice-hockey",
+      "https://www.jmmcomplex.com/public-skate",
+      "https://www.jmmcomplex.com/skate-n-shoot"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 5,
+    "id": 161,
+    "name": "LECOM Harborcenter",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13561/season/Varsity%20-%202026%20Catholic%20Hockey%20Season/105930/competition?tab=standings",
+      "https://bondsports.co/activity/programs/CO_ED-adult-HOCKEY/13561/season/JV%20-%202026%20Catholic%20Hockey%20Season/105929/competition?tab=standings",
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/11839",
+      "https://www.hockeyshift.com",
+      "https://admin.hockeyshift.com"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 5,
+    "id": 92,
+    "name": "Alpha Ice Complex",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.deerlakeshockey.org/",
+      "http://www.scirhockey.org/",
+      "http://www.vengeancehockey.com",
+      "http://www.duquesnehockey.pointstreaksites.com/view/duquesnehockey",
+      "http://www.pitthockey.com"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 5,
+    "id": 108,
+    "name": "Flo Fabrizio Ice Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.floicecenter.org/publicskate",
+      "https://www.floicecenter.org/hockey",
+      "https://flofabrizio.finnlyconnect.com/schedule/1077"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 5,
+    "id": 104,
+    "name": "Hess Ice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.hessicerink.com/schedule",
+      "http://www.wilmingtonhockey.com",
+      "http://www.neshannockhockey.com"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 5,
+    "id": 81,
+    "name": "York Ice Arena",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://bondsports.co/activity/programs/CO_ED-youth-HOCKEY/5656",
+      "https://www.yorkskate.com/hockey",
+      "https://www.yorkskate.com/foundry-adult-hockey"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 4,
+    "id": 182,
+    "name": "Danbury Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://danburyice.com/adult-hockey/",
+      "https://www.hattrickshockey.com/",
+      "https://www.usahockey.com/",
+      "http://jrcolonialhockey.net/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 4,
+    "id": 32,
+    "name": "Northwell Health Ice Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.northwellhealthicecenter.com/hockeyprograms",
+      "https://www.nhl.com/islanders/schedule"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 4,
+    "id": 148,
+    "name": "Shove Park Ice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.camillusrecreation.com/camillus-youth-hockey-association",
+      "https://calendar.google.com/calendar/embed?src=camillusparksrec%40gmail.com&ctz=America%2FNew_York"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 4,
+    "id": 142,
+    "name": "Utica University Nexus Center",
+    "url": null,
+    "text_match": true,
+    "candidate_links": [
+      "https://jrcomets.hockeyshift.com",
+      "https://mohawkvalleyyouthhockeyassociation.sportngin.com/register/form/203044593"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 3,
+    "id": 180,
+    "name": "New Canaan Winter Club",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://ncwinterclub.com/mens-hockey/",
+      "https://ncwinterclub.com/nchs-boys-hockey-state-title/",
+      "https://ncwinterclub.com/ncwc-hockey-video/"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 3,
+    "id": 181,
+    "name": "Winter Garden Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.ridgefieldhockey.org/",
+      "https://www.hometeamsonline.com/teams/default.asp?u=TIGERHOCKEY&amp;sport=hockey&amp;t=c&amp;p=home&amp;s=hockey",
+      "http://www.wiltonhockey.org/"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 3,
+    "id": 136,
+    "name": "Knickerbacker Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.troyny.gov/1403/Holiday-Schedule"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 3,
+    "id": 306,
+    "name": "Nassau Veterans Memorial Coliseum",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.nassaucoliseum.com/events/calendar"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 3,
+    "id": 139,
+    "name": "Saranac Lake Civic Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.saranaclakeciviccenter.com/ice-schedule-programs"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 3,
+    "id": 106,
+    "name": "North Central Recreation Center",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://schedule.bondsports.co/schedule/North-Central-Recreation-Center-Schedule?layout=list&"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 2,
+    "id": 177,
+    "name": "Darien Ice House",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.icehousenj.com/youth-hockey",
+      "https://www.icehousenj.com/adult-hockey"
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 2,
+    "id": 185,
+    "name": "Northford Ice Pavilion",
+    "url": null,
+    "text_match": true,
+    "candidate_links": []
+  },
+  {
+    "state": "CT",
+    "score": 2,
+    "id": 23,
+    "name": "Wonderland of Ice",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://wonderlandofice.com/hockey-teams-%26-camps",
+      "https://wonderlandofice.com/hockey-tournaments"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 2,
+    "id": 169,
+    "name": "Dwyer Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://dwyer.niagara.edu/hockey/",
+      "https://purpleeagles.com/sports/mens-ice-hockey"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 2,
+    "id": 151,
+    "name": "LECOM Event Center",
+    "url": null,
+    "text_match": true,
+    "candidate_links": []
+  },
+  {
+    "state": "NY",
+    "score": 2,
+    "id": 170,
+    "name": "The Classic Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.beasthockey.org/program/house-program/18151",
+      "https://beasthockey.org"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 2,
+    "id": 79,
+    "name": "Body Zone Sports and Wellness Complex",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://bodyzonesports.com/adult-ice-hockey-leagues/",
+      "https://bodyzonesports.com/youth-hockey/"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 2,
+    "id": 96,
+    "name": "Ice Castle Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.icecastlearena.com/hockey",
+      "https://www.icecastlearena.com/ichockey"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 2,
+    "id": 49,
+    "name": "Power Play Rinks at Exton",
+    "url": null,
+    "text_match": true,
+    "candidate_links": []
+  },
+  {
+    "state": "CT",
+    "score": 1,
+    "id": 178,
+    "name": "Dorothy Hamill Skating Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.greenwichct.gov/DocumentCenter/View/1312/Youth-Hockey-Clinics-PDF?bidId="
+    ]
+  },
+  {
+    "state": "CT",
+    "score": 1,
+    "id": 2,
+    "name": "International Skating Center of Connecticut",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.isccskate.com/about/iscc-hockey-coaches/9872"
+    ]
+  },
+  {
+    "state": "NY",
+    "score": 1,
+    "id": 129,
+    "name": "Kiwanis Ice Arena",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://www.kiwanisicearena.com/hockey"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 1,
+    "id": 91,
+    "name": "Baierl Ice Complex",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "https://nationalelitehockey.leagueapps.com/events/4784380-skills--games"
+    ]
+  },
+  {
+    "state": "PA",
+    "score": 1,
+    "id": 80,
+    "name": "Lancaster Ice Rink",
+    "url": null,
+    "text_match": false,
+    "candidate_links": [
+      "http://www.millersvilleicehockey.com/"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "rink_id": 11,
+    "state": "NJ",
+    "weekday": "Sunday",
+    "start_time": "07:30",
+    "end_time": "09:00",
+    "session_type": "stick_and_puck",
+    "title": "Family Stick & Puck",
+    "blackout_dates": [
+      "2026-12-25",
+      "2027-01-01"
+    ],
+    "source_url": "https://essexcountyparks.org/south-mountain/codey-arena/calendar",
+    "notes": "Verify against active Essex County Codey Arena calendar before live upsert."
+  }
+]
