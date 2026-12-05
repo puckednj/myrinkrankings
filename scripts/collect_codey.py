@@ -1,5 +1,13 @@
 import os
+BAD_TITLE_RE = re.compile(r"\\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\\.s\\.|practice|scrimmage|game|league)\\b", re.I)
+
 import re
+
+BAD_TITLE_RE = re.compile(
+    r"(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)",
+    re.I,
+)
+
 import requests
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo

@@ -51,7 +51,7 @@ export async function upsertRinkAlert(
   supabase,
   {
     rink_id,
-    session_types = ["stick_and_puck", "open_hockey"],
+    session_types = ["Stick & Puck", "Open Hockey"],
     notify_new_sessions = true,
     notify_cancellations = true,
   }

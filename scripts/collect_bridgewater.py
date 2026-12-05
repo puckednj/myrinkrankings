@@ -1,5 +1,13 @@
 import os
+BAD_TITLE_RE = re.compile(r"\\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\\.s\\.|practice|scrimmage|game|league)\\b", re.I)
+
 import re
+
+BAD_TITLE_RE = re.compile(
+    r"(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)",
+    re.I,
+)
+
 import json
 import requests
 from datetime import datetime, timedelta
@@ -58,6 +66,8 @@ def fetch_bridgewater_events():
     events = {}
     for ev in raw_events:
         raw_name = str(ev.get('name', '')).strip()
+        if BAD_TITLE_RE.search(str(raw_name or '')):
+            continue
         start_iso = str(ev.get('startDate', '')).strip()
         end_iso = str(ev.get('endDate', '')).strip()
         if not raw_name or len(start_iso) < 16 or len(end_iso) < 16:
@@ -70,8 +80,12 @@ def fetch_bridgewater_events():
         start_time = start_iso[11:19] if len(start_iso) >= 19 else start_iso[11:16] + ':00'
         end_time = end_iso[11:19] if len(end_iso) >= 19 else end_iso[11:16] + ':00'
         clean_title = re.sub(r'\s+', ' ', raw_name).strip()
+        if BAD_TITLE_RE.search(str(clean_title or '')):
+            continue
         lower_name = clean_title.lower()
-        session_type = 'Stick Time' if ('stick' in lower_name or 'puck' in lower_name) else 'Open Hockey'
+        if BAD_TITLE_RE.search(str(lower_name or '')):
+            continue
+        session_type = 'Stick & Puck' if ('stick' in lower_name or 'puck' in lower_name) else 'Open Hockey'
 
         offers = ev.get('offers') or {}
         price_val = offers.get('price') if isinstance(offers, dict) else None

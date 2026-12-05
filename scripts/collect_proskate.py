@@ -1,5 +1,13 @@
 import os
+BAD_TITLE_RE = re.compile(r"\\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\\.s\\.|practice|scrimmage|game|league)\\b", re.I)
+
 import re
+
+BAD_TITLE_RE = re.compile(
+    r"(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)",
+    re.I,
+)
+
 import json
 import requests
 from datetime import datetime, timedelta
@@ -62,7 +70,7 @@ def fetch_bond_events():
 
     for chunk in re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', html, re.S):
         text = json.loads('"' + chunk + '"')
-        if 'Stick Time' not in text and 'Cheap Skate' not in text:
+        if 'Stick & Puck' not in text and 'Cheap Skate' not in text:
             continue
 
         idx = 0
@@ -105,7 +113,7 @@ def fetch_bond_events():
 
         rink_surface = (item.get('space') or {}).get('name') or item.get('spaceName') or ''
         is_cheap_skate = 'cheap skate' in title.lower()
-        session_type = 'Stick Time' if 'stick' in title.lower() else 'Open Hockey'
+        session_type = 'Stick & Puck' if 'stick' in title.lower() else 'Open Hockey'
 
         price_note = '$15 Cheap Skate Special' if is_cheap_skate else '$20 online registration'
         full_notes = f"{price_note} ({rink_surface})" if rink_surface else price_note

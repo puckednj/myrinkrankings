@@ -1,5 +1,13 @@
 import os
+BAD_TITLE_RE = re.compile(r"\\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\\.s\\.|practice|scrimmage|game|league)\\b", re.I)
+
 import re
+
+BAD_TITLE_RE = re.compile(
+    r"(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)",
+    re.I,
+)
+
 import requests
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -64,12 +72,14 @@ def fetch_skylands_events():
             continue
 
         lower_name = raw_name.lower()
+        if BAD_TITLE_RE.search(str(lower_name or '')):
+            continue
         is_stick = ('stick' in lower_name and ' vs ' not in lower_name)
         is_open = ('open hockey' in lower_name or 'pickup' in lower_name or 'drop-in' in lower_name)
         if not (is_stick or is_open):
             continue
 
-        session_type = 'Stick Time' if is_stick else 'Open Hockey'
+        session_type = 'Stick & Puck' if is_stick else 'Open Hockey'
         fingerprint = f"skylands-{ev_id}"
         events[fingerprint] = {
             'unique_fingerprint': fingerprint,

@@ -69,7 +69,7 @@ def expand_recurring_rule(
             end_dt = datetime.combine(cur, end_t, tzinfo=tz)
             rows.append({
                 "rink_id": rule["rink_id"],
-                "session_type": rule.get("session_type", "stick_and_puck"),
+                "session_type": normalize_session_type(rule.get("session_type", "Stick & Puck")) or "Stick & Puck",
                 "title": rule.get("title", "Stick & Puck"),
                 "session_date": cur.isoformat(),
                 "start_time": start_t.strftime("%H:%M"),
@@ -104,6 +104,34 @@ import urllib.request as _request
 from pathlib import Path
 
 
+
+NON_DROPIN_SESSION_RE = _re.compile(
+    r"\b(freestyle|freeskate|pre[\s-]*freeskate|figure\s*skat(?:e|ing)|learn\s*to\s*play|\bltp\b|public\s*skat(?:e|ing)|holiday\s*dinner|birthday|party|private\s+(?:ice|session|lesson|rental)|rink\s+rental|sheet\s+rental|contract\s+ice|charter|wedding|varsity|\bjv\b|high\s*school|practice|scrimmage|game|league|clinic|camp|try\s*out|tryout)\b",
+    _re.I,
+)
+
+
+def normalize_session_type(raw: str | None) -> str | None:
+    if raw is None:
+        return None
+    cleaned = sanitize_title(str(raw)).strip()
+    if not cleaned:
+        return None
+    low = cleaned.lower().replace("_", " ")
+    low = _re.sub(r"\s+", " ", low)
+    if cleaned == "Stick & Puck" or low in ("stick & puck", "stick and puck", "stick n puck", "stick time", "stickandpuck"):
+        return "Stick & Puck"
+    if cleaned == "Open Hockey" or low in ("open hockey", "drop in hockey", "drop-in hockey", "pick up hockey", "pickup hockey", "rat hockey", "shinny"):
+        return "Open Hockey"
+    if _re.search(pat for pat in STICK_AND_PUCK_PATTERNS) if False else any(_re.search(pat, low) for pat in STICK_AND_PUCK_PATTERNS):
+        if not NON_DROPIN_SESSION_RE.search(low) and "rental" not in low:
+            return "Stick & Puck"
+    if any(_re.search(pat, low) for pat in OPEN_HOCKEY_PATTERNS):
+        if not NON_DROPIN_SESSION_RE.search(low) and "rental" not in low:
+            return "Open Hockey"
+    return None
+
+
 def sanitize_title(raw: str | None) -> str:
     if not raw:
         return ""
@@ -117,20 +145,7 @@ def is_rental_only_title(raw: str | None) -> bool:
     low = sanitize_title(raw).lower()
     if not low:
         return False
-    rental_tokens = (
-        "birthday",
-        "party",
-        "private rental",
-        "ice rental",
-        "rink rental",
-        "sheet rental",
-        "contract ice",
-        "charter",
-        "wedding",
-    )
-    if any(tok in low for tok in rental_tokens):
-        return True
-    if "rental" in low and not any(k in low for k in ("stick", "puck", "open hockey", "drop-in", "drop in", "shoot")):
+    if "rental" in low or "charter" in low or "contract ice" in low or "private" in low or "birthday" in low or "party" in low or "wedding" in low:
         return True
     return False
 
@@ -159,7 +174,7 @@ OPEN_HOCKEY_PATTERNS = (
 
 def log_unseen_session_title(title: str | None, rink_name: str = "", source_url: str = "", out_path: str = "tmp/unseen_session_titles.json") -> None:
     clean = sanitize_title(title)
-    if not clean or is_rental_only_title(clean):
+    if not clean or is_rental_only_title(clean) or NON_DROPIN_SESSION_RE.search(clean):
         return
     low = clean.lower()
     if "public skate" in low or "public skating" in low or "cheap skate" in low or "bumper car" in low:
@@ -188,6 +203,8 @@ def classify_session_type(raw: str | None, rink_name: str = "", source_url: str 
     low = clean.lower()
     if not low:
         return None
+    if is_rental_only_title(clean) or NON_DROPIN_SESSION_RE.search(low):
+        return None
     if any(_re.search(pat, low) for pat in STICK_AND_PUCK_PATTERNS):
         return "Stick & Puck"
     if any(_re.search(pat, low) for pat in OPEN_HOCKEY_PATTERNS):
@@ -210,7 +227,7 @@ def upsert_rink_sessions(supabase_url: str, headers: dict, rink_id: int | None, 
     payload = []
     for r in rows:
         item = dict(r)
-        stype = item.get("session_type")
+        stype = normalize_session_type(item.get("session_type")) or item.get("session_type")
         if stype not in allowed_types:
             continue
         item["rink_id"] = rink_id

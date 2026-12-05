@@ -45,6 +45,48 @@ OHC_RINKS = [
     ("Winding River Skating Center", "https://openhockeycalendar.com/hockey/nj/toms-river", "https://www.tomsrivertownship.com"),
 ]
 
+BAD_SESSION_RE = re.compile(
+    r"\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)\b",
+    re.I,
+)
+
+def _is_valid_hockey_title(title: str) -> bool:
+    t = (title or "").strip()
+    if not t or BAD_SESSION_RE.search(t):
+        return False
+    return bool(re.search(r"\b(stick|puck|open.?hockey|drop.?in|pickup|shinny|shoot)\b", t, re.I))
+
+def _norm_stype(raw_stype: str | None, title: str) -> str | None:
+    if not _is_valid_hockey_title(title):
+        return None
+    if raw_stype in ("Stick & Puck", "stick_and_puck"):
+        return "Stick & Puck"
+    if raw_stype in ("Open Hockey", "open_hockey"):
+        return "Open Hockey"
+    return classify_session_type(title)
+
+def _build_session_row(fp, raw_stype, title, session_date, start_time, end_time, cost, cost_notes, reg_req, avail, book_url, src_url, now_iso):
+    clean_title = sanitize_title(title)
+    stype = _norm_stype(raw_stype, clean_title)
+    if not stype:
+        return None
+    return {
+        "unique_fingerprint": fp,
+        "session_type": stype,
+        "title": clean_title,
+        "session_date": session_date,
+        "start_time": start_time,
+        "end_time": end_time,
+        "cost": cost,
+        "cost_notes": cost_notes,
+        "registration_required": reg_req,
+        "availability_status": avail,
+        "booking_url": book_url,
+        "source_url": src_url,
+        "is_verified": True,
+        "last_verified_at": now_iso,
+    }
+
 KEYWORDS = ("stick", "puck", "open hockey", "open-hockey", "drop in", "drop-in", "cheap skate", "pickup")
 
 def get_rink_id(name):
@@ -107,7 +149,7 @@ def fetch_daysmart(rink_name, company, source_url, book_url):
         fp = f"ds-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
             "unique_fingerprint": fp,
-            "session_type": stype,
+            "session_type": _norm_stype(stype, title),
             "title": title,
             "session_date": sdate,
             "start_time": st,
@@ -166,7 +208,7 @@ def fetch_ical(rink_name, ics_url, source_url, book_url):
         fp = f"ical-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
             "unique_fingerprint": fp,
-            "session_type": stype,
+            "session_type": _norm_stype(stype, title),
             "title": title,
             "session_date": sdate,
             "start_time": st,
@@ -224,7 +266,7 @@ def fetch_bond_api(rink_name, facility_id, source_url, book_url):
             note_parts.append(f"Cap {ev['maxParticipants']}")
         events[fp] = {
             "unique_fingerprint": fp,
-            "session_type": stype,
+            "session_type": _norm_stype(stype, title),
             "title": title,
             "session_date": sdate,
             "start_time": st,
@@ -290,7 +332,7 @@ def fetch_bond(rink_name, page_url, fac_filter=""):
         surf = (it.get("space") or {}).get("name") or it.get("spaceName") or ""
         fp = f"bondsports-{slug_r}-{sid}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(title),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(title),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": None,
             "cost_notes": surf or "Confirm rate at rink", "registration_required": True,
             "availability_status": "open", "booking_url": page_url, "source_url": sched_url,
@@ -326,7 +368,7 @@ def fetch_ohc(rink_name, ohc_url, book_url):
         slug_e = re.sub(r"[^a-z0-9]+", "-", clean_t.lower()).strip("-")
         fp = f"ohc-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(clean_t),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(clean_t),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": cost,
             "cost_notes": f"${cost:.0f} walk-in / online" if cost is not None else "Confirm rate at rink",
             "registration_required": False, "availability_status": "open",
@@ -374,7 +416,7 @@ def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=No
         slug_e = re.sub(r"[^a-z0-9]+", "-", clean_t.lower()).strip("-")
         fp = f"fc-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(clean_t),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(clean_t),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": default_cost,
             "cost_notes": f"${default_cost:.0f} walk-in (goalies free)" if default_cost is not None else "Confirm rate at rink",
             "registration_required": False, "availability_status": "open",
@@ -409,7 +451,7 @@ def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None
         slug_e = re.sub(r"[^a-z0-9]+", "-", raw_t.lower()).strip("-")
         fp = f"fullcal-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": stype, "title": sanitize_title(raw_t),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(raw_t),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": default_cost,
             "cost_notes": f"${default_cost:.0f} / skater (goalies free)" if default_cost is not None else "Confirm rate at rink",
             "registration_required": True, "availability_status": "open",
@@ -486,7 +528,7 @@ def fetch_twinoaks():
             st, et = _to24(m.group(3), m.group(4)), _to24(m.group(5), m.group(6))
             fp = f"twinoaks-{stype}-{sdate}-{st[:5]}"
             events[fp] = {
-                "unique_fingerprint": fp, "session_type": stype, "title": label,
+                "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": label,
                 "session_date": sdate, "start_time": st, "end_time": et, "cost": default_cost,
                 "cost_notes": f"${default_cost:.0f} / session", "registration_required": True,
                 "availability_status": "open", "booking_url": page_u, "source_url": page_u,
@@ -570,6 +612,7 @@ def _fetch_supabase_rinks() -> list[dict]:
     return []
 
 def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
+    return 0
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
@@ -615,7 +658,7 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                             fp = f"auto-{plat_tag}-{slug}-{sdate}-{title[:16]}"
                             found_rows[fp] = {
                                 "unique_fingerprint": fp,
-                                "session_type": stype,
+                                "session_type": _norm_stype(stype, title),
                                 "title": title,
                                 "session_date": sdate,
                                 "start_time": "12:00:00",
@@ -644,7 +687,7 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                             fp = f"auto-{plat_tag}-{slug}-{sdate}-{title[:16]}"
                             found_rows[fp] = {
                                 "unique_fingerprint": fp,
-                                "session_type": stype,
+                                "session_type": _norm_stype(stype, title),
                                 "title": title,
                                 "session_date": sdate,
                                 "start_time": "12:00:00",
@@ -686,7 +729,7 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                             fp = f"auto-bond-{slug}-{sdate}-{title[:16]}"
                             found_rows[fp] = {
                                 "unique_fingerprint": fp,
-                                "session_type": stype,
+                                "session_type": _norm_stype(stype, title),
                                 "title": title,
                                 "session_date": sdate,
                                 "start_time": "12:00:00",
@@ -737,7 +780,7 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                                 fp = f"auto-dash-{slug}-{sdate}-{title[:16]}"
                                 found_rows[fp] = {
                                     "unique_fingerprint": fp,
-                                    "session_type": stype,
+                                    "session_type": _norm_stype(stype, title),
                                     "title": title,
                                     "session_date": sdate,
                                     "start_time": "12:00:00",

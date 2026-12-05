@@ -1,5 +1,13 @@
 import os
+BAD_TITLE_RE = re.compile(r"\\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\\.s\\.|practice|scrimmage|game|league)\\b", re.I)
+
 import re
+
+BAD_TITLE_RE = re.compile(
+    r"(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)",
+    re.I,
+)
+
 import json
 import requests
 from datetime import datetime, timedelta
@@ -55,7 +63,11 @@ def fetch_icevault_events(days_ahead=14):
 
     for m in re.finditer(r'"title"\s*:\s*"([^"]+)"', rsc):
         raw_title = m.group(1).strip()
+        if BAD_TITLE_RE.search(str(raw_title or '')):
+            continue
         lower_title = raw_title.lower()
+        if BAD_TITLE_RE.search(str(lower_title or '')):
+            continue
 
         is_stick = ('stick' in lower_title and ' vs ' not in lower_title)
         is_open = ('open hockey' in lower_title or 'pickup' in lower_title or 'drop-in' in lower_title)
@@ -96,7 +108,7 @@ def fetch_icevault_events(days_ahead=14):
         space_obj = obj.get('space') if isinstance(obj.get('space'), dict) else {}
         rink_surface = str(space_obj.get('name', 'Main Rink')).strip()
 
-        session_type = 'Stick Time' if is_stick else 'Open Hockey'
+        session_type = 'Stick & Puck' if is_stick else 'Open Hockey'
         cost = 25.00 if is_stick else None
         cost_notes = (
             f"$25 walk-in, full gear + BYO pucks ({rink_surface})"

@@ -1317,6 +1317,51 @@ export default function App() {
     return map;
   }, [sessions, quickFilter, sessionDayFilter, sessionTypeFilter]);
 
+  const stickPuckRinkCount = useMemo(() => {
+    let count = 0;
+    for (const r of rinksWithDistance) {
+      if (countryFilter !== 'ALL' && (r.country || 'US') !== countryFilter) continue;
+      if (stateFilter !== 'ALL' && r.state !== stateFilter) continue;
+      if (facilityTypeFilter !== 'ALL') {
+        const ft = String(r.facility_type || 'Commercial').trim();
+        if (facilityTypeFilter === 'Outdoor') {
+          const notesBlob = [
+            r.facility_type,
+            r.inside_temp_rating,
+            r.sheet_temp_notes,
+            r.viewing_comfort,
+            r.parking_bag_drop,
+            r.nearby_fallback_notes,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          const explicitIndoor = /\b(fully\s+)?indoor\b|\benclosed\b|\bheated\s+indoor\b/.test(notesBlob) && !/outdoor/.test(notesBlob);
+          const isOutdoor =
+            /^outdoor$/i.test(ft) ||
+            /\boutdoor\b|\bopen[ -]air\b|\bno roof\b|\bopen wall|\bmissing wall|\bwall missing\b|\bexposed to wind\b/.test(notesBlob);
+          if (explicitIndoor || !isOutdoor) continue;
+        } else if (ft !== facilityTypeFilter) {
+          continue;
+        }
+      }
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          r.name.toLowerCase().includes(q) ||
+          r.city.toLowerCase().includes(q) ||
+          r.state.toLowerCase().includes(q) ||
+          (Array.isArray(r.aliases) && r.aliases.some((a) => String(a).toLowerCase().includes(q)));
+        if (!matchesSearch) continue;
+      }
+      const rinkSessions = sessionsByRinkId.get(String(r.id)) || [];
+      if (rinkSessions.some((s) => s.session_type === 'Stick & Puck')) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [rinksWithDistance, countryFilter, stateFilter, facilityTypeFilter, searchQuery, sessionsByRinkId]);
+
   const filteredRinks = useMemo(() => {
     return rinksWithDistance
       .filter((r) => {
@@ -3070,7 +3115,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
             >
               {[
                 { id: "ALL", label: "All Rinks", Icon: null },
-                { id: "STICK_PUCK", label: `Stick & Puck (${sessionsByRinkId.size})`, Icon: Snowflake },
+                { id: "STICK_PUCK", label: `Stick & Puck (${stickPuckRinkCount})`, Icon: Snowflake },
                 { id: "WATCHED", label: `Watched (${watchedIds.length})`, Icon: Star },
                 { id: "SHOWCASE", label: "Showcase", Icon: Trophy },
               ].map((chip) => (
