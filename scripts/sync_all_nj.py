@@ -9,11 +9,9 @@ SCRIPTS = [
     "scripts/collect_nj_network.py",
 ]
 
-
 def main():
     python_exe = sys.executable
     failures = []
-
     for script in SCRIPTS:
         print(f"\n=== Running {script} ===")
         try:
@@ -26,11 +24,9 @@ def main():
             msg = f"{script} raised {type(exc).__name__}: {exc}"
             print(f"[WARN] {msg}; continuing with remaining collectors.")
             failures.append(msg)
-
-    print(f"\nCompleted {len(SCRIPTS)} New Jersey rink collector steps ({len(failures)} warnings).")
-    if failures and len(failures) == len(SCRIPTS):
-        raise SystemExit("All New Jersey rink collector steps failed.")
-
+    print(f"\nCompleted {len(SCRIPTS)} New Jersey rink collector steps ({len(failures)} failures).")
+    if failures:
+        raise SystemExit("One or more NJ rink collectors failed: " + "; ".join(failures))
 
 if __name__ == "__main__":
     main()

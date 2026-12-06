@@ -1,10 +1,8 @@
 import os
-BAD_TITLE_RE = re.compile(r"\\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\\.s\\.|practice|scrimmage|game|league)\\b", re.I)
-
 import re
 
 BAD_TITLE_RE = re.compile(
-    r"(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)",
+    r"\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)\b",
     re.I,
 )
 
@@ -81,13 +79,17 @@ def fetch_codey_events():
         start_time = parse_time_12h(t_m.group(1))
         end_time = parse_time_12h(t_m.group(2))
 
+        if BAD_TITLE_RE.search(text):
+            continue
         lower_text = text.lower()
-        if 'open hockey' in lower_text:
+        if any(k in lower_text for k in ('open hockey', 'drop-in hockey', 'drop in hockey', 'pickup', 'shinny')):
             session_type = 'Open Hockey'
             title = 'Adult Open Hockey'
-        else:
+        elif any(k in lower_text for k in ('stick', 'puck', 'shoot')):
             session_type = 'Stick & Puck'
             title = 'Family Stick & Puck'
+        else:
+            continue
 
         is_sold_out = 'sold out' in lower_text or 'full' in lower_text
         avail = 'full' if is_sold_out else 'open'

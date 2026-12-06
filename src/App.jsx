@@ -1487,8 +1487,8 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
     const verified = isProShopVerified(selectedRink);
     if (tier === 3 && verified) return null;
 
-    const hasOnSiteShop = tier >= 2;
-    if (hasOnSiteShop) return null;
+    const hasFullGearShop = tier === 3 && verified;
+    if (hasFullGearShop) return null;
 
     const rinkCountry = selectedRink.country || 'US';
     // 30-minute maximum drive window (~15 miles at ~30 mph average driving speed)
@@ -5230,6 +5230,43 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
               rinkId={selectedRink.id}
               rinkName={selectedRink.name}
             />
+
+            {nearbyGearSupport && (
+              <div
+                className={`rounded-2xl border p-3.5 space-y-1.5 ${
+                  isLight
+                    ? "bg-amber-50/80 border-amber-200/90 text-slate-900"
+                    : "bg-amber-500/10 border-amber-400/25 text-zinc-100"
+                }`}
+              >
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-500">
+                  Nearby Pro Shop &amp; Gear Support (Within 15 mi)
+                </div>
+                {nearbyGearSupport.closestRetailShop ? (
+                  <p className="text-xs font-semibold">
+                    Closest retail shop: {nearbyGearSupport.closestRetailShop.name} (
+                    {formatDriveTimeAndMiles(
+                      nearbyGearSupport.closestRetailShop.milesAway,
+                      nearbyGearSupport.rinkCountry
+                    )}
+                    )
+                  </p>
+                ) : nearbyGearSupport.closestVerifiedRinkShop ? (
+                  <p className="text-xs font-semibold">
+                    Closest verified rink shop: {nearbyGearSupport.closestVerifiedRinkShop.name} (
+                    {formatDriveTimeAndMiles(
+                      nearbyGearSupport.closestVerifiedRinkShop.milesAway,
+                      nearbyGearSupport.rinkCountry
+                    )}
+                    )
+                  </p>
+                ) : (
+                  <p className="text-xs">
+                    Search local options: {nearbyGearSupport.retailChainSearchQuery}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Smart Contextual Gear Recommendations */}
             <div className="space-y-2.5">

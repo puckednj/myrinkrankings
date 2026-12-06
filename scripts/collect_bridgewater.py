@@ -1,14 +1,12 @@
+import json
 import os
-BAD_TITLE_RE = re.compile(r"\\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\\.s\\.|practice|scrimmage|game|league)\\b", re.I)
-
 import re
 
 BAD_TITLE_RE = re.compile(
-    r"(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)",
+    r"\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)\b",
     re.I,
 )
 
-import json
 import requests
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -85,7 +83,12 @@ def fetch_bridgewater_events():
         lower_name = clean_title.lower()
         if BAD_TITLE_RE.search(str(lower_name or '')):
             continue
-        session_type = 'Stick & Puck' if ('stick' in lower_name or 'puck' in lower_name) else 'Open Hockey'
+        if any(k in lower_name for k in ('stick', 'puck')):
+            session_type = 'Stick & Puck'
+        elif any(k in lower_name for k in ('open hockey', 'drop-in hockey', 'drop in hockey', 'pickup', 'shinny')):
+            session_type = 'Open Hockey'
+        else:
+            continue
 
         offers = ev.get('offers') or {}
         price_val = offers.get('price') if isinstance(offers, dict) else None

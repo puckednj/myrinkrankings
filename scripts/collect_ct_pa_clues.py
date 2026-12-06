@@ -244,35 +244,31 @@ def build_candidates(today: date, horizon_days: int = 21) -> list[dict]:
                 })
         cur += timedelta(days=1)
 
-    iceline_raw = [
-        ("December 4", "12:30 pm - 2:00 pm", "Adult Open Hockey 18+"),
-        ("December 8", "10:45 am - 12:15 pm", "Adult Open Hockey 18+"),
-        ("December 9", "12:15 pm - 1:45 pm", "Adult Open Hockey 18+"),
-        ("December 10", "11:15 am - 12:45 pm", "Adult Open Hockey 18+"),
-        ("December 11", "12:30 pm - 2:00 pm", "Adult Open Hockey 18+"),
-        ("December 15", "10:45 am - 12:15 pm", "Adult Open Hockey 18+"),
-        ("December 16", "12:15 pm - 1:45 pm", "Adult Open Hockey 18+"),
-        ("December 17", "11:15 am - 12:45 pm", "Adult Open Hockey 18+"),
-        ("December 18", "12:30 pm - 2:00 pm", "Adult Open Hockey 18+"),
+    iceline_rules = [
+        (1, "10:45 am", "12:15 pm", "Adult Open Hockey 18+"),
+        (2, "12:15 pm", "1:45 pm", "Adult Open Hockey 18+"),
+        (3, "11:15 am", "12:45 pm", "Adult Open Hockey 18+"),
+        (4, "12:30 pm", "2:00 pm", "Adult Open Hockey 18+"),
     ]
-    for d_str, span, raw_title in iceline_raw:
-        if is_rental_only_title(raw_title):
-            continue
-        stype = classify_session_type(raw_title)
-        if stype not in ("Stick & Puck", "Open Hockey"):
-            continue
-        dt = datetime.strptime(f"{d_str} {today.year}", "%B %d %Y").date()
-        if dt < today or dt > end_dt:
-            continue
-        s_part, e_part = [p.strip() for p in span.split("-", 1)]
-        rows.append({
-            "rink_name": "Ice Line Quad Rinks",
-            "session_date": dt.isoformat(),
-            "start_time": to_24h(s_part),
-            "end_time": to_24h(e_part),
-            "session_type": stype,
-            "title": sanitize_title(raw_title),
-        })
+    cur = today
+    while cur <= end_dt:
+        for wd, s_part, e_part, raw_title in iceline_rules:
+            if cur.weekday() != wd:
+                continue
+            if is_rental_only_title(raw_title):
+                continue
+            stype = classify_session_type(raw_title)
+            if stype not in ("Stick & Puck", "Open Hockey"):
+                continue
+            rows.append({
+                "rink_name": "Ice Line Quad Rinks",
+                "session_date": cur.isoformat(),
+                "start_time": to_24h(s_part),
+                "end_time": to_24h(e_part),
+                "session_type": stype,
+                "title": sanitize_title(raw_title),
+            })
+        cur += timedelta(days=1)
 
     rows.extend(fetch_northwest_arena_rows(today, horizon_days=max(horizon_days, 30)))
     rows.extend(fetch_city_ice_pavilion_rows(today, horizon_days=max(horizon_days, 45)))

@@ -81,7 +81,7 @@ def _build_session_row(fp, raw_stype, title, session_date, start_time, end_time,
         "cost_notes": cost_notes,
         "registration_required": reg_req,
         "availability_status": avail,
-        "booking_url": (f"{book_url}&date={sdate}" if "?" in book_url else f"{book_url}?date={sdate}") if ("event-registration" in book_url and sdate and "date=" not in book_url) else book_url,
+        "booking_url": (f"{book_url}&date={session_date}" if "?" in book_url else f"{book_url}?date={session_date}") if ("event-registration" in book_url and session_date and "date=" not in book_url) else book_url,
         "source_url": src_url,
         "is_verified": True,
         "last_verified_at": now_iso,
@@ -136,6 +136,8 @@ def fetch_daysmart(rink_name, company, source_url, book_url):
             continue
         if not any(k in raw_title.lower() for k in ("stick", "puck", "open hockey", "open shoot", "pickup", "shinny")):
             continue
+        if company == "hollydell" and "shinny usa" in raw_title.lower():
+            continue
         stype = "stick_and_puck" if any(k in raw_title.lower() for k in ("stick", "puck", "shoot")) else "open_hockey"
         s_iso = str(attrs.get("start", ""))
         e_iso = str(attrs.get("end", ""))
@@ -149,7 +151,7 @@ def fetch_daysmart(rink_name, company, source_url, book_url):
         fp = f"ds-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
             "unique_fingerprint": fp,
-            "session_type": _norm_stype(stype, title),
+            "session_type": _norm_stype(stype, raw_title),
             "title": title,
             "session_date": sdate,
             "start_time": st,
@@ -208,7 +210,7 @@ def fetch_ical(rink_name, ics_url, source_url, book_url):
         fp = f"ical-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
             "unique_fingerprint": fp,
-            "session_type": _norm_stype(stype, title),
+            "session_type": _norm_stype(stype, raw_title),
             "title": title,
             "session_date": sdate,
             "start_time": st,
@@ -266,7 +268,7 @@ def fetch_bond_api(rink_name, facility_id, source_url, book_url):
             note_parts.append(f"Cap {ev['maxParticipants']}")
         events[fp] = {
             "unique_fingerprint": fp,
-            "session_type": _norm_stype(stype, title),
+            "session_type": _norm_stype(stype, raw_title),
             "title": title,
             "session_date": sdate,
             "start_time": st,
@@ -284,6 +286,7 @@ def fetch_bond_api(rink_name, facility_id, source_url, book_url):
 
 
 def fetch_bond(rink_name, page_url, fac_filter=""):
+    raw_t = ""
     page = requests.get(page_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
     m = re.search(r'https://schedule\.bondsports\.co/schedule/[a-z0-9\-_/t=?&%]+', page.url + " " + page.text, re.I)
     if not m:
@@ -328,11 +331,12 @@ def fetch_bond(rink_name, page_url, fac_filter=""):
         st, etime = str(it.get("startTime", ""))[:8], str(it.get("endTime", ""))[:8]
         if not (sid and sdate and st and etime) or sdate < today or sdate > max_d:
             continue
+        raw_t = title
         stype = classify_session_type(title)
         surf = (it.get("space") or {}).get("name") or it.get("spaceName") or ""
         fp = f"bondsports-{slug_r}-{sid}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(title),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, raw_t), "title": sanitize_title(title),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": None,
             "cost_notes": surf or "Confirm rate at rink", "registration_required": True,
             "availability_status": "open", "booking_url": page_url, "source_url": sched_url,
@@ -361,6 +365,7 @@ def fetch_ohc(rink_name, ohc_url, book_url):
         st = s_iso[11:19] if len(s_iso) >= 19 else s_iso[11:16] + ":00"
         etime = e_iso[11:19] if len(e_iso) >= 19 else e_iso[11:16] + ":00"
         clean_t = re.sub(r"\s+", " ", raw_n).strip()
+        raw_t = clean_t
         stype = classify_session_type(clean_t)
         offers = ev.get("offers") or {}
         pval = offers.get("price") if isinstance(offers, dict) else None
@@ -368,7 +373,7 @@ def fetch_ohc(rink_name, ohc_url, book_url):
         slug_e = re.sub(r"[^a-z0-9]+", "-", clean_t.lower()).strip("-")
         fp = f"ohc-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(clean_t),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, raw_t), "title": sanitize_title(clean_t),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": cost,
             "cost_notes": f"${cost:.0f} walk-in / online" if cost is not None else "Confirm rate at rink",
             "registration_required": False, "availability_status": "open",
@@ -416,7 +421,7 @@ def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=No
         slug_e = re.sub(r"[^a-z0-9]+", "-", clean_t.lower()).strip("-")
         fp = f"fc-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(clean_t),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, raw_t), "title": sanitize_title(clean_t),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": default_cost,
             "cost_notes": f"${default_cost:.0f} walk-in (goalies free)" if default_cost is not None else "Confirm rate at rink",
             "registration_required": False, "availability_status": "open",
@@ -451,7 +456,7 @@ def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None
         slug_e = re.sub(r"[^a-z0-9]+", "-", raw_t.lower()).strip("-")
         fp = f"fullcal-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
         events[fp] = {
-            "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": sanitize_title(raw_t),
+            "unique_fingerprint": fp, "session_type": _norm_stype(stype, raw_t), "title": sanitize_title(raw_t),
             "session_date": sdate, "start_time": st, "end_time": etime, "cost": default_cost,
             "cost_notes": f"${default_cost:.0f} / skater (goalies free)" if default_cost is not None else "Confirm rate at rink",
             "registration_required": True, "availability_status": "open",
@@ -492,9 +497,9 @@ def fetch_twinoaks():
                     sdate = dt.strftime("%Y-%m-%d")
                     fp = f"twinoaks-adult-oh-{sdate}-12:00"
                     events[fp] = {
-                        "unique_fingerprint": fp, "session_type": "open_hockey",
+                        "unique_fingerprint": fp, "session_type": "Open Hockey",
                         "title": "Adult Open Hockey", "session_date": sdate,
-                        "start_time": "12:00:00", "end_time": "14:00:00", "cost": 15.0,
+                        "start_time": None, "end_time": "14:00:00", "cost": 15.0,
                         "cost_notes": "$15 / player (max 4 goalies free, no pre-registration)",
                         "registration_required": False, "availability_status": "open",
                         "booking_url": oh_url, "source_url": oh_url,
@@ -528,7 +533,7 @@ def fetch_twinoaks():
             st, et = _to24(m.group(3), m.group(4)), _to24(m.group(5), m.group(6))
             fp = f"twinoaks-{stype}-{sdate}-{st[:5]}"
             events[fp] = {
-                "unique_fingerprint": fp, "session_type": _norm_stype(stype, title), "title": label,
+                "unique_fingerprint": fp, "session_type": _norm_stype(stype, label), "title": label,
                 "session_date": sdate, "start_time": st, "end_time": et, "cost": default_cost,
                 "cost_notes": f"${default_cost:.0f} / session", "registration_required": True,
                 "availability_status": "open", "booking_url": page_u, "source_url": page_u,
@@ -564,7 +569,7 @@ def fetch_redbank():
             events.append({
                 "unique_fingerprint": fp, "session_type": "open_hockey",
                 "title": "Adult Open Hockey (Rink 1)", "session_date": sdate,
-                "start_time": "12:00:00", "end_time": "13:30:00", "cost": None,
+                "start_time": None, "end_time": None, "cost": None,
                 "cost_notes": "Confirm drop-in fee at rink", "registration_required": False,
                 "availability_status": "open", "booking_url": rba_url, "source_url": rba_url,
                 "is_verified": True, "last_verified_at": now.isoformat(),
@@ -661,8 +666,8 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                                 "session_type": _norm_stype(stype, title),
                                 "title": title,
                                 "session_date": sdate,
-                                "start_time": "12:00:00",
-                                "end_time": "13:30:00",
+                                "start_time": None,
+                                "end_time": None,
                                 "cost": None,
                                 "cost_notes": f"Auto-discovered {plat_tag} feed; confirm fee",
                                 "registration_required": True,
@@ -690,8 +695,8 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                                 "session_type": _norm_stype(stype, title),
                                 "title": title,
                                 "session_date": sdate,
-                                "start_time": "12:00:00",
-                                "end_time": "13:30:00",
+                                "start_time": None,
+                                "end_time": None,
                                 "cost": None,
                                 "cost_notes": f"Auto-discovered {plat_tag} schedule; confirm fee",
                                 "registration_required": True,
@@ -732,8 +737,8 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                                 "session_type": _norm_stype(stype, title),
                                 "title": title,
                                 "session_date": sdate,
-                                "start_time": "12:00:00",
-                                "end_time": "13:30:00",
+                                "start_time": None,
+                                "end_time": None,
                                 "cost": None,
                                 "cost_notes": "Auto-discovered Bond Sports feed; confirm fee",
                                 "registration_required": True,
@@ -783,8 +788,8 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                                     "session_type": _norm_stype(stype, title),
                                     "title": title,
                                     "session_date": sdate,
-                                    "start_time": "12:00:00",
-                                    "end_time": "13:30:00",
+                                    "start_time": None,
+                                    "end_time": None,
                                     "cost": None,
                                     "cost_notes": "Auto-discovered DaySmart Dash feed; confirm fee",
                                     "registration_required": True,
