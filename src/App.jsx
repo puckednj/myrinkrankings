@@ -46,6 +46,7 @@ import {
   Wrench,
   Ticket,
   GraduationCap
+  Accessibility,
 } from 'lucide-react';
 
 // ============================================================================
