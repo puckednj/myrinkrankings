@@ -3634,19 +3634,40 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                             {showColdMood && <span aria-hidden="true">🥶</span>}
                             <span>{shortTemp}</span>
                           </span>
-                          {amenityLabel && (
-                            <>
-                              {dot}
-                              <span className="inline-flex items-center gap-1 shrink-0">
-                                {rink.has_bar_restaurant ? (
-                                  <Utensils className="w-3.5 h-3.5 shrink-0 opacity-80" />
-                                ) : (
-                                  <Dumbbell className="w-3.5 h-3.5 shrink-0 opacity-80" />
-                                )}
-                                <span>{amenityLabel}</span>
-                              </span>
-                            </>
-                          )}
+                          {(() => {
+                            const wcStatus = (rink.wheelchair_accessible_status || '').toLowerCase();
+                            const wcLabel =
+                              wcStatus === 'yes'
+                                ? 'ADA'
+                                : wcStatus === 'partial'
+                                ? 'Partial ADA'
+                                : null;
+                            const fourthLabel = wcLabel || amenityLabel;
+                            if (!fourthLabel) return null;
+                            return (
+                              <>
+                                {dot}
+                                <span
+                                  className={`inline-flex items-center gap-1 shrink-0 ${
+                                    wcLabel
+                                      ? isLight
+                                        ? 'text-emerald-700 font-semibold'
+                                        : 'text-emerald-300 font-semibold'
+                                      : ''
+                                  }`}
+                                >
+                                  {wcLabel ? (
+                                    <Accessibility className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                                  ) : rink.has_bar_restaurant ? (
+                                    <Utensils className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                                  ) : (
+                                    <Dumbbell className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                                  )}
+                                  <span>{fourthLabel}</span>
+                                </span>
+                              </>
+                            );
+                          })()}
                         </>
                       );
                     })()}
