@@ -4745,6 +4745,24 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           {selectedRink.off_ice_training || 'Not Verified'}
                         </span>
                       </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Wheelchair Accessible:</span>
+                        <span className={valClass}>
+                          {(() => {
+                            const status = selectedRink.wheelchair_accessible_status || 'unverified';
+                            const labelMap = {
+                              yes: 'Yes',
+                              partial: 'Partial Access',
+                              no: 'No / Limited Access',
+                              unverified: 'Not Yet Verified',
+                            };
+                            const base = labelMap[status] || 'Not Yet Verified';
+                            return selectedRink.wheelchair_access_notes
+                              ? `${base} — ${selectedRink.wheelchair_access_notes}`
+                              : base;
+                          })()}
+                        </span>
+                      </div>
                     </div>
                   </div>
 

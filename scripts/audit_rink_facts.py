@@ -15,7 +15,7 @@ headers = {
 SELECT_FIELDS = (
     "id,name,city,state,country,latitude,longitude,"
     "sheets,has_mini_rink,sheet_temp_notes,inside_temp_rating,cold_penalty,"
-    "food_options,has_bar_restaurant,nearby_fallback_notes,pro_shop_tier,pro_shop_status,has_hockey_vending"
+    "food_options,has_bar_restaurant,nearby_fallback_notes,pro_shop_tier,pro_shop_status,has_hockey_vending,wheelchair_accessible_status,wheelchair_access_notes,wheelchair_access_verified"
 )
 
 
@@ -95,6 +95,15 @@ def audit_row(row: dict) -> list[str]:
     has_snack_context = any(t in f"{food_low} {nearby_low}" for t in snack_terms) or "vending machines only" in food_low
     if "vending" in food_low and not has_snack_context:
         flags.append("food_options mentions vending without snack/drink/food context")
+
+    wc_status = (row.get("wheelchair_accessible_status") or "unverified").strip().lower()
+    wc_notes = (row.get("wheelchair_access_notes") or "").strip()
+    wc_verified = bool(row.get("wheelchair_access_verified"))
+
+    if wc_status not in {"yes", "partial", "no", "unverified"}:
+        flags.append(f"invalid wheelchair_accessible_status: {wc_status}")
+    if wc_verified and not wc_notes:
+        flags.append("wheelchair_access_verified is true without wheelchair_access_notes")
 
     return flags
 
