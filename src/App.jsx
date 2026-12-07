@@ -864,14 +864,14 @@ export default function App() {
   // Founder Admin Add Standalone Hockey Shop State (US + Canada)
   const [newShop, setNewShop] = useState({
     name: '',
-    chain: 'Pure Hockey',
+    chain: '',
     address: '',
     city: '',
-    state: 'NJ',
+    state: '',
     country: 'US',
     latitude: '',
     longitude: '',
-    notes: 'Skate sharpening & full hockey gear',
+    notes: '',
   });
   const [savingShop, setSavingShop] = useState(false);
   const [geocodingShop, setGeocodingShop] = useState(false);
@@ -2261,6 +2261,32 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
     }
   };
 
+  const lookupShopCoordinates = async (shopData = newShop) => {
+    if (!shopData.city.trim() || !shopData.state) return null;
+    const countryName = shopData.country === 'CA' ? 'Canada' : 'USA';
+    const fullQuery = [shopData.address, shopData.city, shopData.state, countryName]
+      .filter(Boolean)
+      .join(', ');
+    let res = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(fullQuery)}`
+    );
+    let data = await res.json();
+    if ((!data || data.length === 0) && shopData.address) {
+      const cityQuery = [shopData.city, shopData.state, countryName].filter(Boolean).join(', ');
+      res = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(cityQuery)}`
+      );
+      data = await res.json();
+    }
+    if (data && data.length > 0) {
+      return {
+        latitude: Number(Number(data[0].lat).toFixed(5)),
+        longitude: Number(Number(data[0].lon).toFixed(5)),
+      };
+    }
+    return null;
+  };
+
   // Auto-fills Latitude & Longitude from Address + City + State/Province + Country
   const handleAutoGeocodeShop = async () => {
     if (!newShop.city.trim() || !newShop.state) {
@@ -2269,23 +2295,16 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
     }
     setGeocodingShop(true);
     try {
-      const countryName = newShop.country === 'CA' ? 'Canada' : 'USA';
-      const query = [newShop.address, newShop.city, newShop.state, countryName]
-        .filter(Boolean)
-        .join(', ');
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`
-      );
-      const data = await res.json();
-      if (data && data.length > 0) {
+      const coords = await lookupShopCoordinates(newShop);
+      if (coords) {
         setNewShop((prev) => ({
           ...prev,
-          latitude: Number(data[0].lat).toFixed(5),
-          longitude: Number(data[0].lon).toFixed(5),
+          latitude: String(coords.latitude),
+          longitude: String(coords.longitude),
         }));
-        showToast('Coordinates found!');
+        showToast('Coordinates pinned!');
       } else {
-        showToast('Address not matched — try City + State/Province only or paste lat/lng.');
+        showToast('Address not matched — try City + State/Province.');
       }
     } catch {
       showToast('Could not auto-detect coordinates.');
@@ -2296,22 +2315,36 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
 
   const handleAdminAddHockeyShop = async (e) => {
     e.preventDefault();
-    if (!newShop.name.trim() || !newShop.city.trim() || !newShop.latitude || !newShop.longitude) {
-      showToast('Name, city, state/province, and coordinates are required.');
+    if (!newShop.name.trim() || !newShop.city.trim() || !newShop.state) {
+      showToast('Name, city, and state/province are required.');
       return;
     }
     setSavingShop(true);
     try {
+      let latVal = newShop.latitude !== '' ? Number(newShop.latitude) : null;
+      let lngVal = newShop.longitude !== '' ? Number(newShop.longitude) : null;
+
+      if (latVal === null || lngVal === null || Number.isNaN(latVal) || Number.isNaN(lngVal)) {
+        const coords = await lookupShopCoordinates(newShop);
+        if (coords) {
+          latVal = coords.latitude;
+          lngVal = coords.longitude;
+        } else {
+          latVal = null;
+          lngVal = null;
+        }
+      }
+
       const { error } = await supabase.from('hockey_shops').insert([
         {
           name: newShop.name.trim(),
-          chain: newShop.chain,
+          chain: newShop.chain || null,
           address: normalizeCommaString(newShop.address) || null,
           city: normalizeCommaString(newShop.city),
           state: newShop.state,
           country: newShop.country,
-          latitude: Number(newShop.latitude),
-          longitude: Number(newShop.longitude),
+          latitude: latVal,
+          longitude: lngVal,
           has_sharpening: true,
           has_full_gear: true,
           notes: newShop.notes.trim(),
@@ -2320,14 +2353,17 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
       if (error) throw error;
 
       showToast(`Added ${newShop.name} (${newShop.city}, ${newShop.state})!`);
-      setNewShop((prev) => ({
-        ...prev,
+      setNewShop({
         name: '',
+        chain: '',
         address: '',
         city: '',
+        state: '',
+        country: 'US',
         latitude: '',
         longitude: '',
-      }));
+        notes: '',
+      });
       await fetchData();
     } catch (err) {
       showToast('Could not add hockey shop: ' + err.message);
@@ -6271,6 +6307,24 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   )}
                 </div>
 
+                {/* Submitted Hockey Shop Queue / Active Count */}
+                <div
+                  className={`border-t pt-3 flex items-center justify-between text-xs ${
+                    isLight ? 'border-slate-200 text-slate-600' : 'border-white/[0.08] text-zinc-400'
+                  }`}
+                >
+                  <span
+                    className={`font-extrabold uppercase tracking-wider ${
+                      isLight ? 'text-emerald-700' : 'text-emerald-300'
+                    }`}
+                  >
+                    Submitted Hockey Shop Queue
+                  </span>
+                  <span className="font-bold">
+                    {hockeyShops.length} active shop{hockeyShops.length === 1 ? '' : 's'}
+                  </span>
+                </div>
+
                 {/* 3. Edit Rink Info (Unified Sheets, Parking, Pro Shop Tier, Notes & Hours) */}
                 <div
                   className={`space-y-3 border-t pt-4 ${
@@ -6582,7 +6636,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       }`}
                     >
                       <Store className="w-3.5 h-3.5 shrink-0" />
-                      Add Nearby Hockey Shop ({hockeyShops.length} active)
+                      Add Nearby Hockey Shop
                     </span>
                     <ChevronRight
                       className={`w-4 h-4 transition-transform ${
@@ -6596,7 +6650,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       <div className="grid grid-cols-2 gap-2">
                         <input
                           type="text"
-                          placeholder="Shop Name (e.g. Pure Hockey Paramus)"
+                          placeholder="Name (e.g. XHockeyProducts)"
                           value={newShop.name}
                           onChange={(e) => setNewShop({ ...newShop, name: e.target.value })}
                           className={`rounded-2xl px-3 py-2 focus:outline-none border ${
@@ -6609,16 +6663,18 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           value={newShop.chain}
                           onChange={(e) => setNewShop({ ...newShop, chain: e.target.value })}
                           className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                            isLight
+                            !newShop.chain
+                              ? isLight
+                                ? 'bg-slate-50 border-slate-200 text-slate-400'
+                                : 'bg-[#0F1114] border-white/[0.09] text-zinc-400'
+                              : isLight
                               ? 'bg-slate-50 border-slate-200 text-slate-900'
                               : 'bg-[#0F1114] border-white/[0.09] text-white'
                           }`}
                         >
-                          {SHOP_CHAINS.map((ch) => (
-                            <option key={ch} value={ch}>
-                              {ch}
-                            </option>
-                          ))}
+                          <option value="">Store type</option>
+                          <option value="Franchise">Franchise</option>
+                          <option value="Independent">Independent</option>
                         </select>
                       </div>
 
@@ -6657,11 +6713,16 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                             });
                           }}
                           className={`rounded-2xl px-2.5 py-2 focus:outline-none border ${
-                            isLight
+                            !newShop.state
+                              ? isLight
+                                ? 'bg-slate-50 border-slate-200 text-slate-400'
+                                : 'bg-[#0F1114] border-white/[0.09] text-zinc-400'
+                              : isLight
                               ? 'bg-slate-50 border-slate-200 text-slate-900'
                               : 'bg-[#0F1114] border-white/[0.09] text-white'
                           }`}
                         >
+                          <option value="">State / Prov *</option>
                           <optgroup label="US States">
                             {US_STATES.map((st) => (
                               <option key={st} value={st}>
@@ -6691,34 +6752,9 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="text"
-                          placeholder="Latitude (e.g. 40.9165)"
-                          value={newShop.latitude}
-                          onChange={(e) => setNewShop({ ...newShop, latitude: e.target.value })}
-                          className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                            isLight
-                              ? 'bg-slate-50 border-slate-200 text-slate-900'
-                              : 'bg-[#0F1114] border-white/[0.09] text-white'
-                          }`}
-                        />
-                        <input
-                          type="text"
-                          placeholder="Longitude (e.g. -74.0665)"
-                          value={newShop.longitude}
-                          onChange={(e) => setNewShop({ ...newShop, longitude: e.target.value })}
-                          className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                            isLight
-                              ? 'bg-slate-50 border-slate-200 text-slate-900'
-                              : 'bg-[#0F1114] border-white/[0.09] text-white'
-                          }`}
-                        />
-                      </div>
-
                       <input
                         type="text"
-                        placeholder="Services notes (e.g. Skate sharpening & full hockey gear)"
+                        placeholder="Short description"
                         value={newShop.notes}
                         onChange={(e) => setNewShop({ ...newShop, notes: e.target.value })}
                         className={`w-full rounded-2xl px-3 py-2 focus:outline-none border ${
