@@ -1511,8 +1511,13 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
           shop.latitude,
           shop.longitude
         );
+        const sameShopState =
+          !selectedRink.state ||
+          !shop.state ||
+          String(selectedRink.state).trim().toUpperCase() === String(shop.state).trim().toUpperCase();
         if (
           d !== null &&
+          sameShopState &&
           d <= maxThirtyMinDriveMiles &&
           (!closestRetailShop || d < closestRetailShop.milesAway)
         ) {
@@ -1531,8 +1536,13 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
             candidate.latitude,
             candidate.longitude
           );
+          const sameCandidateState =
+            !selectedRink.state ||
+            !candidate.state ||
+            String(selectedRink.state).trim().toUpperCase() === String(candidate.state).trim().toUpperCase();
           if (
             d !== null &&
+            sameCandidateState &&
             d <= maxThirtyMinDriveMiles &&
             (!closestVerifiedRinkShop || d < closestVerifiedRinkShop.milesAway)
           ) {
