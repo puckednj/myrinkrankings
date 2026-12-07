@@ -4872,38 +4872,39 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       </span>
                     </div>
                     <div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>On-Site Pro Shop:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end gap-1`}>
-                          <span>
-                            {(getHockeyServiceTier(selectedRink) >= 3
-                              ? (selectedRink.pro_shop_status || 'Full Pro Shop').replace(
-                                  /\s*&\s*skate\s+sharpening/i,
-                                  ''
-                                )
-                              : selectedRink.pro_shop_status) || 'None Reported'}
-                            {getHockeyServiceTier(selectedRink) === 3 &&
-                              !isProShopVerified(selectedRink) &&
-                              ' (Unverified)'}
+                      <div className={`${rowClass} !flex-col !items-stretch gap-1.5`}>
+                        <div className="flex items-center justify-between gap-2 w-full">
+                          <span className={labelClass}>On-Site Pro Shop:</span>
+                          <span className={`${valClass} inline-flex items-center justify-end gap-1`}>
+                            <span>
+                              {(getHockeyServiceTier(selectedRink) >= 3
+                                ? (selectedRink.pro_shop_status || 'Full Pro Shop').replace(
+                                    /\s*&\s*skate\s+sharpening/i,
+                                    ''
+                                  )
+                                : selectedRink.pro_shop_status) || 'None Reported'}
+                              {getHockeyServiceTier(selectedRink) === 3 &&
+                                !isProShopVerified(selectedRink) &&
+                                ' (Unverified)'}
+                            </span>
+                            {(getHockeyServiceTier(selectedRink) >= 2 ||
+                              Boolean(selectedRink.amenity_hours?.pro_shop?.trim())) && (
+                              <button
+                                type="button"
+                                onClick={() => openHoursPopup('pro_shop')}
+                                aria-label="View Pro Shop hours"
+                                title="Pro Shop Hours"
+                                className={`w-5 h-5 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
+                                  isLight
+                                    ? 'bg-slate-100/90 hover:bg-slate-200/80 text-slate-500 hover:text-slate-800 border-slate-200/90'
+                                    : 'bg-white/[0.05] hover:bg-white/[0.12] text-zinc-400 hover:text-zinc-200 border-white/[0.09]'
+                                }`}
+                              >
+                                <Clock className="w-2.5 h-2.5" />
+                              </button>
+                            )}
                           </span>
-                          {(getHockeyServiceTier(selectedRink) >= 2 ||
-                            Boolean(selectedRink.amenity_hours?.pro_shop?.trim())) && (
-                            <button
-                              type="button"
-                              onClick={() => openHoursPopup('pro_shop')}
-                              aria-label="View Pro Shop hours"
-                              title="Pro Shop Hours"
-                              className={`w-5 h-5 rounded-full border inline-flex items-center justify-center shrink-0 transition active:scale-90 ${
-                                isLight
-                                  ? 'bg-slate-100/90 hover:bg-slate-200/80 text-slate-500 hover:text-slate-800 border-slate-200/90'
-                                  : 'bg-white/[0.05] hover:bg-white/[0.12] text-zinc-400 hover:text-zinc-200 border-white/[0.09]'
-                              }`}
-                            >
-                              <Clock className="w-2.5 h-2.5" />
-                            </button>
-                          )}
-                        </span>
-                      </div>
+                        </div>
                         {nearbyGearSupport && (() => {
                           const backupItems = [];
                           if (nearbyGearSupport.closestRetailShop) {
@@ -4931,7 +4932,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
 
                           if (backupItems.length === 0) {
                             return (
-                              <div className="pt-1 pb-2 flex flex-wrap items-center justify-end gap-1.5">
+                              <div className="flex flex-wrap items-center justify-end gap-1.5 w-full">
                                 <span
                                   className={`max-w-full text-left text-[11px] font-semibold leading-snug line-clamp-2 px-2.5 py-1 rounded-xl border ${
                                     isLight
@@ -4946,7 +4947,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           }
 
                           return (
-                            <div className="pt-1 pb-2 flex flex-wrap items-center justify-end gap-1.5">
+                            <div className="flex flex-wrap items-center justify-end gap-1.5 w-full">
                               {backupItems.map((item) => {
                                 const driveSummary = formatDriveTimeAndMiles(
                                   item.milesAway,
@@ -4976,6 +4977,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                             </div>
                           );
                         })()}
+                      </div>
                       <div className={rowClass}>
                         <span className={labelClass}>24/7 Gear Vending:</span>
                         <span className={valClass}>
