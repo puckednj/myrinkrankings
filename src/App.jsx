@@ -850,6 +850,16 @@ export default function App() {
     bar: '',
   });
   const [savingHours, setSavingHours] = useState(false);
+  const [adminOpenSections, setAdminOpenSections] = useState({
+    editRinkInfo: false,
+    uploadPhoto: false,
+    addShop: false,
+  });
+  const [savingRinkInfo, setSavingRinkInfo] = useState(false);
+
+  const toggleAdminSection = (key) => {
+    setAdminOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   // Founder Admin Add Standalone Hockey Shop State (US + Canada)
   const [newShop, setNewShop] = useState({
@@ -2161,6 +2171,93 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
       showToast('Could not save hours: ' + err.message);
     } finally {
       setSavingHours(false);
+    }
+  };
+
+  const handleSelectAdminRinkInfo = (rinkId) => {
+    setAdminNotesRinkId(rinkId);
+    setAdminHoursRinkId(rinkId);
+    const target = rinks.find((r) => String(r.id) === String(rinkId));
+    setAdminSheetsCount(target?.sheets || 1);
+    setAdminSheetNotesText(target?.sheet_temp_notes || "");
+    setAdminParkingSize(target?.parking_lot_size || "Standard Lot");
+    setAdminProShopTier(getHockeyServiceTier(target));
+    const existing = target?.amenity_hours || {};
+    setAdminHoursForm({
+      building: existing.building || "",
+      pro_shop: existing.pro_shop || "",
+      restaurant: existing.restaurant || "",
+      food: existing.food || existing.snack_bar || "",
+      bar: existing.bar || existing.bar_restaurant || "",
+    });
+  };
+
+  const handleAdminSaveRinkInfo = async (e) => {
+    e.preventDefault();
+    const targetRinkId = adminNotesRinkId || adminHoursRinkId;
+    if (!targetRinkId || savingRinkInfo) return;
+
+    setSavingRinkInfo(true);
+    try {
+      const targetRink = rinks.find((r) => String(r.id) === String(targetRinkId));
+      const oldTier = getHockeyServiceTier(targetRink);
+      const newTier = Number(adminProShopTier);
+      const tierPtDelta = (SHOP_TIER_POINTS[newTier] ?? 0) - (SHOP_TIER_POINTS[oldTier] ?? 0);
+      const nowIso = new Date().toISOString();
+      const monthYear = new Date().toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+      });
+
+      const normalizedSheets = Math.min(12, Math.max(1, Number(adminSheetsCount) || 1));
+      const trimmedNotes = adminSheetNotesText.trim();
+      const hoursPayload = {
+        building: adminHoursForm.building.trim(),
+        pro_shop: adminHoursForm.pro_shop.trim(),
+        restaurant: adminHoursForm.restaurant.trim(),
+        food: adminHoursForm.food.trim(),
+        bar: adminHoursForm.bar.trim(),
+        updated_at: monthYear,
+      };
+
+      const updatePayload = {
+        sheets: normalizedSheets,
+        sheet_temp_notes: trimmedNotes,
+        parking_lot_size: adminParkingSize,
+        amenity_hours: hoursPayload,
+        pro_shop_verified_at: nowIso,
+        updated_at: nowIso,
+      };
+
+      if (/\b(mini|studio|pond|gaudreau)\b/i.test(trimmedNotes) && normalizedSheets > 1) {
+        updatePayload.has_mini_rink = true;
+      }
+
+      if (targetRink && oldTier !== newTier) {
+        updatePayload.pro_shop_tier = newTier;
+        updatePayload.pro_shop_status = SHOP_TIER_STATUS_TEXT[newTier];
+        updatePayload.has_hockey_vending = newTier === 1 ? true : targetRink.has_hockey_vending;
+        updatePayload.baseline_score = Math.max(0, Math.min(100, targetRink.baseline_score + tierPtDelta));
+        updatePayload.live_score = Math.max(0, Math.min(100, targetRink.live_score + tierPtDelta));
+      }
+
+      const { error } = await supabase
+        .from("rinks")
+        .update(updatePayload)
+        .eq("id", targetRinkId);
+
+      if (error) throw error;
+
+      showToast(
+        tierPtDelta !== 0
+          ? `Saved rink info! Pro shop updated (${tierPtDelta > 0 ? `+${tierPtDelta}` : tierPtDelta} pts) & marked verified.`
+          : "Saved rink info, specs & amenity hours!"
+      );
+      await fetchData();
+    } catch (err) {
+      showToast("Could not save rink info: " + err.message);
+    } finally {
+      setSavingRinkInfo(false);
     }
   };
 
@@ -6174,447 +6271,472 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   )}
                 </div>
 
-                {/* 3. Upload Rink Exterior Photo */}
+                {/* 3. Edit Rink Info (Unified Sheets, Parking, Pro Shop Tier, Notes & Hours) */}
                 <div
-                  className={`space-y-2.5 border-t pt-4 ${
+                  className={`space-y-3 border-t pt-4 ${
                     isLight ? 'border-slate-200' : 'border-white/[0.08]'
                   }`}
                 >
-                  <h4
-                    className={`font-extrabold uppercase tracking-wider ${
-                      isLight ? 'text-emerald-700' : 'text-emerald-300'
-                    }`}
+                  <button
+                    type="button"
+                    onClick={() => toggleAdminSection('editRinkInfo')}
+                    className="w-full flex items-center justify-between text-left"
                   >
-                    Upload Rink Exterior Photo
-                  </h4>
-                  <select
-                    value={adminPhotoRinkId}
-                    onChange={(e) => setAdminPhotoRinkId(e.target.value)}
-                    className={`w-full rounded-2xl px-3.5 py-2.5 focus:outline-none border ${
-                      isLight
-                        ? 'bg-slate-50 border-slate-200 text-slate-900'
-                        : 'bg-[#0F1114] border-white/[0.09] text-white'
-                    }`}
-                  >
-                    <option value="">Select a rink to attach photo...</option>
-                    {rinks.map((rk) => (
-                      <option key={rk.id} value={rk.id}>
-                        {rk.name} ({rk.city}, {rk.state})
-                      </option>
-                    ))}
-                  </select>
-                  <label
-                    className={`block w-full text-center cursor-pointer font-extrabold py-2.5 px-4 rounded-2xl border transition ${
-                      !adminPhotoRinkId || uploadingExterior
-                        ? 'bg-zinc-800 text-zinc-500 border-white/[0.05] cursor-not-allowed'
-                        : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/35'
-                    }`}
-                  >
-                    {uploadingExterior
-                      ? 'Compressing & Uploading...'
-                      : 'Choose Exterior Photo (JPG / PNG / WebP)'}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      disabled={!adminPhotoRinkId || uploadingExterior}
-                      onChange={handleAdminUploadExterior}
-                      className="hidden"
+                    <span
+                      className={`font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${
+                        isLight ? 'text-sky-700' : 'text-cyan-300'
+                      }`}
+                    >
+                      <Wrench className="w-3.5 h-3.5 shrink-0" />
+                      Edit Rink Info
+                    </span>
+                    <ChevronRight
+                      className={`w-4 h-4 transition-transform ${
+                        adminOpenSections.editRinkInfo ? 'rotate-90' : ''
+                      }`}
                     />
-                  </label>
-                </div>
+                  </button>
 
-                {/* 4. Edit Sheets, Parking, Pro Shop Tier & Sheet Notes */}
-                <form
-                  onSubmit={handleAdminSaveSheetNotes}
-                  className={`space-y-2.5 border-t pt-4 ${
-                    isLight ? 'border-slate-200' : 'border-white/[0.08]'
-                  }`}
-                >
-                  <h4
-                    className={`font-extrabold uppercase tracking-wider ${
-                      isLight ? 'text-sky-700' : 'text-cyan-300'
-                    }`}
-                  >
-                    Edit Sheets, Parking, Pro Shop Tier &amp; Notes
-                  </h4>
-                  <select
-                    value={adminNotesRinkId}
-                    onChange={(e) => handleSelectAdminNotesRink(e.target.value)}
-                    className={`w-full rounded-2xl px-3.5 py-2.5 focus:outline-none border ${
-                      isLight
-                        ? 'bg-slate-50 border-slate-200 text-slate-900'
-                        : 'bg-[#0F1114] border-white/[0.09] text-white'
-                    }`}
-                  >
-                    <option value="">Select a rink to edit specs...</option>
-                    {rinks.map((rk) => (
-                      <option key={rk.id} value={rk.id}>
-                        {rk.name} ({rk.city}, {rk.state})
-                      </option>
-                    ))}
-                  </select>
-
-                  {adminNotesRinkId && (
-                    <>
-                      <div className="grid grid-cols-3 gap-2">
-                        <div>
-                          <label
-                            className={`block text-[11px] font-bold mb-1 ${
-                              isLight ? 'text-slate-600' : 'text-zinc-400'
-                            }`}
-                          >
-                            Ice Sheets
-                          </label>
-                          <input
-                            type="number"
-                            min="1"
-                            max="12"
-                            value={adminSheetsCount}
-                            onChange={(e) => setAdminSheetsCount(e.target.value)}
-                            className={`w-full rounded-2xl px-3 py-2 focus:outline-none border ${
-                              isLight
-                                ? 'bg-slate-50 border-slate-200 text-slate-900'
-                                : 'bg-[#0F1114] border-white/[0.09] text-white'
-                            }`}
-                          />
-                        </div>
-                        <div>
-                          <label
-                            className={`block text-[11px] font-bold mb-1 ${
-                              isLight ? 'text-slate-600' : 'text-zinc-400'
-                            }`}
-                          >
-                            Parking Lot
-                          </label>
-                          <select
-                            value={adminParkingSize}
-                            onChange={(e) => setAdminParkingSize(e.target.value)}
-                            className={`w-full rounded-2xl px-2.5 py-2 focus:outline-none border ${
-                              isLight
-                                ? 'bg-slate-50 border-slate-200 text-slate-900'
-                                : 'bg-[#0F1114] border-white/[0.09] text-white'
-                            }`}
-                          >
-                            {PARKING_SIZE_OPTIONS.map((p) => (
-                              <option key={p} value={p}>
-                                {p}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                        <div>
-                          <label
-                            className={`block text-[11px] font-bold mb-1 ${
-                              isLight ? 'text-slate-600' : 'text-zinc-400'
-                            }`}
-                          >
-                            Pro Shop Tier
-                          </label>
-                          <select
-                            value={adminProShopTier}
-                            onChange={(e) => setAdminProShopTier(Number(e.target.value))}
-                            className={`w-full rounded-2xl px-2.5 py-2 focus:outline-none border ${
-                              isLight
-                                ? 'bg-slate-50 border-slate-200 text-slate-900'
-                                : 'bg-[#0F1114] border-white/[0.09] text-white'
-                            }`}
-                          >
-                            <option value={3}>Tier 3: Full Pro Shop</option>
-                            <option value={2}>Tier 2: Sharp &amp; Ess.</option>
-                            <option value={1}>Tier 1: Vending Only</option>
-                            <option value={0}>Tier 0: None</option>
-                          </select>
-                        </div>
-                      </div>
-                      <textarea
-                        rows="2"
-                        placeholder="Sheet & ice notes (e.g., 2 NHL + 1 Studio Sheet, crisp ice)..."
-                        value={adminSheetNotesText}
-                        onChange={(e) => setAdminSheetNotesText(e.target.value)}
+                  {adminOpenSections.editRinkInfo && (
+                    <form onSubmit={handleAdminSaveRinkInfo} className="space-y-2.5 pt-1">
+                      <select
+                        value={adminNotesRinkId || adminHoursRinkId}
+                        onChange={(e) => handleSelectAdminRinkInfo(e.target.value)}
                         className={`w-full rounded-2xl px-3.5 py-2.5 focus:outline-none border ${
                           isLight
                             ? 'bg-slate-50 border-slate-200 text-slate-900'
                             : 'bg-[#0F1114] border-white/[0.09] text-white'
                         }`}
-                      />
-                      <button
-                        type="submit"
-                        disabled={savingSheetNotes}
-                        className="w-full bg-cyan-400 hover:bg-cyan-300 text-zinc-950 font-extrabold py-2.5 rounded-2xl transition"
                       >
-                        {savingSheetNotes ? 'Saving...' : 'Save Specs & Verify Shop'}
-                      </button>
-                    </>
-                  )}
-                </form>
+                        <option value="">Select a rink to edit info...</option>
+                        {[...rinks]
+                          .sort((a, b) => (a.name || '').localeCompare(b.name || ''))
+                          .map((rk) => (
+                            <option key={rk.id} value={rk.id}>
+                              {rk.name} ({rk.city}, {rk.state})
+                            </option>
+                          ))}
+                      </select>
 
-                {/* 5. Edit Facility & Amenity Hours */}
-                <form
-                  onSubmit={handleAdminSaveHours}
+                      {(adminNotesRinkId || adminHoursRinkId) && (
+                        <>
+                          <div className="grid grid-cols-3 gap-2">
+                            <div>
+                              <label
+                                className={`block text-[11px] font-bold mb-1 ${
+                                  isLight ? 'text-slate-600' : 'text-zinc-400'
+                                }`}
+                              >
+                                Ice Sheets
+                              </label>
+                              <input
+                                type="number"
+                                min="1"
+                                max="12"
+                                value={adminSheetsCount}
+                                onChange={(e) => setAdminSheetsCount(e.target.value)}
+                                className={`w-full rounded-2xl px-3 py-2 focus:outline-none border ${
+                                  isLight
+                                    ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                    : 'bg-[#0F1114] border-white/[0.09] text-white'
+                                }`}
+                              />
+                            </div>
+                            <div>
+                              <label
+                                className={`block text-[11px] font-bold mb-1 ${
+                                  isLight ? 'text-slate-600' : 'text-zinc-400'
+                                }`}
+                              >
+                                Parking Lot
+                              </label>
+                              <select
+                                value={adminParkingSize}
+                                onChange={(e) => setAdminParkingSize(e.target.value)}
+                                className={`w-full rounded-2xl px-2.5 py-2 focus:outline-none border ${
+                                  isLight
+                                    ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                    : 'bg-[#0F1114] border-white/[0.09] text-white'
+                                }`}
+                              >
+                                {PARKING_SIZE_OPTIONS.map((p) => (
+                                  <option key={p} value={p}>
+                                    {p}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label
+                                className={`block text-[11px] font-bold mb-1 ${
+                                  isLight ? 'text-slate-600' : 'text-zinc-400'
+                                }`}
+                              >
+                                Pro Shop Tier
+                              </label>
+                              <select
+                                value={adminProShopTier}
+                                onChange={(e) => setAdminProShopTier(Number(e.target.value))}
+                                className={`w-full rounded-2xl px-2.5 py-2 focus:outline-none border ${
+                                  isLight
+                                    ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                    : 'bg-[#0F1114] border-white/[0.09] text-white'
+                                }`}
+                              >
+                                <option value={3}>Tier 3: Full Pro Shop</option>
+                                <option value={2}>Tier 2: Sharp &amp; Ess.</option>
+                                <option value={1}>Tier 1: Vending Only</option>
+                                <option value={0}>Tier 0: None</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <textarea
+                            rows="2"
+                            placeholder="Sheet & ice notes (e.g., 2 NHL + 1 Studio Sheet, crisp ice)..."
+                            value={adminSheetNotesText}
+                            onChange={(e) => setAdminSheetNotesText(e.target.value)}
+                            className={`w-full rounded-2xl px-3.5 py-2.5 focus:outline-none border ${
+                              isLight
+                                ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                : 'bg-[#0F1114] border-white/[0.09] text-white'
+                            }`}
+                          />
+
+                          <div className="space-y-2 pt-1">
+                            <p
+                              className={`text-[11px] font-extrabold uppercase tracking-wider ${
+                                isLight ? 'text-amber-700' : 'text-amber-300'
+                              }`}
+                            >
+                              Facility &amp; Amenity Hours
+                            </p>
+                            <input
+                              type="text"
+                              placeholder="Building hours (e.g. Daily 6:00 AM – 11:00 PM)"
+                              value={adminHoursForm.building}
+                              onChange={(e) =>
+                                setAdminHoursForm({ ...adminHoursForm, building: e.target.value })
+                              }
+                              className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
+                                isLight
+                                  ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                  : 'bg-[#0F1114] border-white/[0.09] text-white'
+                              }`}
+                            />
+                            <input
+                              type="text"
+                              placeholder="Pro shop & sharpening hours"
+                              value={adminHoursForm.pro_shop}
+                              onChange={(e) =>
+                                setAdminHoursForm({ ...adminHoursForm, pro_shop: e.target.value })
+                              }
+                              className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
+                                isLight
+                                  ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                  : 'bg-[#0F1114] border-white/[0.09] text-white'
+                              }`}
+                            />
+                            <input
+                              type="text"
+                              placeholder="Restaurant / dining hours"
+                              value={adminHoursForm.restaurant}
+                              onChange={(e) =>
+                                setAdminHoursForm({ ...adminHoursForm, restaurant: e.target.value })
+                              }
+                              className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
+                                isLight
+                                  ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                  : 'bg-[#0F1114] border-white/[0.09] text-white'
+                              }`}
+                            />
+                            <input
+                              type="text"
+                              placeholder="Snack bar / food counter hours"
+                              value={adminHoursForm.food}
+                              onChange={(e) =>
+                                setAdminHoursForm({ ...adminHoursForm, food: e.target.value })
+                              }
+                              className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
+                                isLight
+                                  ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                  : 'bg-[#0F1114] border-white/[0.09] text-white'
+                              }`}
+                            />
+                            <input
+                              type="text"
+                              placeholder="Bar / lounge hours"
+                              value={adminHoursForm.bar}
+                              onChange={(e) =>
+                                setAdminHoursForm({ ...adminHoursForm, bar: e.target.value })
+                              }
+                              className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
+                                isLight
+                                  ? 'bg-slate-50 border-slate-200 text-slate-900'
+                                  : 'bg-[#0F1114] border-white/[0.09] text-white'
+                              }`}
+                            />
+                          </div>
+
+                          <button
+                            type="submit"
+                            disabled={savingRinkInfo}
+                            className="w-full bg-cyan-400 hover:bg-cyan-300 text-zinc-950 font-extrabold py-2.5 rounded-2xl transition"
+                          >
+                            {savingRinkInfo ? 'Saving Rink Info...' : 'Save Rink Info'}
+                          </button>
+                        </>
+                      )}
+                    </form>
+                  )}
+                </div>
+
+                {/* 4. Upload Rink Exterior Photo */}
+                <div
                   className={`space-y-2.5 border-t pt-4 ${
                     isLight ? 'border-slate-200' : 'border-white/[0.08]'
                   }`}
                 >
-                  <h4
-                    className={`font-extrabold uppercase tracking-wider ${
-                      isLight ? 'text-amber-700' : 'text-amber-300'
-                    }`}
+                  <button
+                    type="button"
+                    onClick={() => toggleAdminSection('uploadPhoto')}
+                    className="w-full flex items-center justify-between text-left"
                   >
-                    Edit Facility &amp; Amenity Hours
-                  </h4>
-                  <select
-                    value={adminHoursRinkId}
-                    onChange={(e) => handleSelectAdminHoursRink(e.target.value)}
-                    className={`w-full rounded-2xl px-3.5 py-2.5 focus:outline-none border ${
-                      isLight
-                        ? 'bg-slate-50 border-slate-200 text-slate-900'
-                        : 'bg-[#0F1114] border-white/[0.09] text-white'
-                    }`}
-                  >
-                    <option value="">Select a rink to edit hours...</option>
-                    {rinks.map((rk) => (
-                      <option key={rk.id} value={rk.id}>
-                        {rk.name} ({rk.city}, {rk.state})
-                      </option>
-                    ))}
-                  </select>
+                    <span
+                      className={`font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${
+                        isLight ? 'text-emerald-700' : 'text-emerald-300'
+                      }`}
+                    >
+                      <Layers className="w-3.5 h-3.5 shrink-0" />
+                      Upload Rink Exterior Photo
+                    </span>
+                    <ChevronRight
+                      className={`w-4 h-4 transition-transform ${
+                        adminOpenSections.uploadPhoto ? 'rotate-90' : ''
+                      }`}
+                    />
+                  </button>
 
-                  {adminHoursRinkId && (
-                    <div className="space-y-2">
-                      <input
-                        type="text"
-                        placeholder="Building hours (e.g. Daily 6:00 AM – 11:00 PM)"
-                        value={adminHoursForm.building}
-                        onChange={(e) =>
-                          setAdminHoursForm({ ...adminHoursForm, building: e.target.value })
-                        }
-                        className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
+                  {adminOpenSections.uploadPhoto && (
+                    <div className="space-y-2.5 pt-1">
+                      <select
+                        value={adminPhotoRinkId}
+                        onChange={(e) => setAdminPhotoRinkId(e.target.value)}
+                        className={`w-full rounded-2xl px-3.5 py-2.5 focus:outline-none border ${
                           isLight
                             ? 'bg-slate-50 border-slate-200 text-slate-900'
                             : 'bg-[#0F1114] border-white/[0.09] text-white'
                         }`}
-                      />
-                      <input
-                        type="text"
-                        placeholder="Pro shop & sharpening hours"
-                        value={adminHoursForm.pro_shop}
-                        onChange={(e) =>
-                          setAdminHoursForm({ ...adminHoursForm, pro_shop: e.target.value })
-                        }
-                        className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
-                          isLight
-                            ? 'bg-slate-50 border-slate-200 text-slate-900'
-                            : 'bg-[#0F1114] border-white/[0.09] text-white'
-                        }`}
-                      />
-                      <input
-                        type="text"
-                        placeholder="Restaurant / dining hours"
-                        value={adminHoursForm.restaurant}
-                        onChange={(e) =>
-                          setAdminHoursForm({ ...adminHoursForm, restaurant: e.target.value })
-                        }
-                        className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
-                          isLight
-                            ? 'bg-slate-50 border-slate-200 text-slate-900'
-                            : 'bg-[#0F1114] border-white/[0.09] text-white'
-                        }`}
-                      />
-                      <input
-                        type="text"
-                        placeholder="Snack bar / food counter hours"
-                        value={adminHoursForm.food}
-                        onChange={(e) =>
-                          setAdminHoursForm({ ...adminHoursForm, food: e.target.value })
-                        }
-                        className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
-                          isLight
-                            ? 'bg-slate-50 border-slate-200 text-slate-900'
-                            : 'bg-[#0F1114] border-white/[0.09] text-white'
-                        }`}
-                      />
-                      <input
-                        type="text"
-                        placeholder="Bar / lounge hours"
-                        value={adminHoursForm.bar}
-                        onChange={(e) =>
-                          setAdminHoursForm({ ...adminHoursForm, bar: e.target.value })
-                        }
-                        className={`w-full rounded-2xl px-3.5 py-2 focus:outline-none border ${
-                          isLight
-                            ? 'bg-slate-50 border-slate-200 text-slate-900'
-                            : 'bg-[#0F1114] border-white/[0.09] text-white'
-                        }`}
-                      />
-                      <button
-                        type="submit"
-                        disabled={savingHours}
-                        className="w-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold py-2.5 rounded-2xl transition"
                       >
-                        {savingHours ? 'Saving Hours...' : 'Save Rink & Amenity Hours'}
-                      </button>
+                        <option value="">Select a rink to attach photo...</option>
+                        {[...rinks]
+                          .sort((a, b) => (a.name || '').localeCompare(b.name || ''))
+                          .map((rk) => {
+                            const hasPhoto = Boolean(
+                              rk.exterior_image_url || rk.photo_url || rk.image_url
+                            );
+                            return (
+                              <option key={rk.id} value={rk.id}>
+                                {hasPhoto ? '✓' : '○'} {rk.name} ({rk.city}, {rk.state})
+                              </option>
+                            );
+                          })}
+                      </select>
+                      <label
+                        className={`block w-full text-center cursor-pointer font-extrabold py-2.5 px-4 rounded-2xl border transition ${
+                          !adminPhotoRinkId || uploadingExterior
+                            ? 'bg-zinc-800 text-zinc-500 border-white/[0.05] cursor-not-allowed'
+                            : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-400/35'
+                        }`}
+                      >
+                        {uploadingExterior
+                          ? 'Compressing & Uploading...'
+                          : 'Choose Exterior Photo (JPG / PNG / WebP)'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          disabled={!adminPhotoRinkId || uploadingExterior}
+                          onChange={handleAdminUploadExterior}
+                          className="hidden"
+                        />
+                      </label>
                     </div>
                   )}
-                </form>
+                </div>
 
-                {/* 6. Add Nearby Retail Hockey Shop (US + Canada) */}
+                {/* 5. Add Nearby Retail Hockey Shop (US + Canada) */}
                 <form
                   onSubmit={handleAdminAddHockeyShop}
                   className={`space-y-2.5 border-t pt-4 ${
                     isLight ? 'border-slate-200' : 'border-white/[0.08]'
                   }`}
                 >
-                  <h4
-                    className={`font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${
-                      isLight ? 'text-emerald-700' : 'text-emerald-300'
-                    }`}
-                  >
-                    <Store className="w-3.5 h-3.5" /> Add Nearby Hockey Shop ({hockeyShops.length}{' '}
-                    active)
-                  </h4>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      placeholder="Shop Name (e.g. Pure Hockey Paramus)"
-                      value={newShop.name}
-                      onChange={(e) => setNewShop({ ...newShop, name: e.target.value })}
-                      className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                        isLight
-                          ? 'bg-slate-50 border-slate-200 text-slate-900'
-                          : 'bg-[#0F1114] border-white/[0.09] text-white'
-                      }`}
-                    />
-                    <select
-                      value={newShop.chain}
-                      onChange={(e) => setNewShop({ ...newShop, chain: e.target.value })}
-                      className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                        isLight
-                          ? 'bg-slate-50 border-slate-200 text-slate-900'
-                          : 'bg-[#0F1114] border-white/[0.09] text-white'
-                      }`}
-                    >
-                      {SHOP_CHAINS.map((ch) => (
-                        <option key={ch} value={ch}>
-                          {ch}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <input
-                    type="text"
-                    placeholder="Street Address (optional for auto-pin)"
-                    value={newShop.address}
-                    onChange={(e) => setNewShop({ ...newShop, address: e.target.value })}
-                    className={`w-full rounded-2xl px-3 py-2 focus:outline-none border ${
-                      isLight
-                        ? 'bg-slate-50 border-slate-200 text-slate-900'
-                        : 'bg-[#0F1114] border-white/[0.09] text-white'
-                    }`}
-                  />
-
-                  <div className="grid grid-cols-3 gap-2">
-                    <input
-                      type="text"
-                      placeholder="City *"
-                      value={newShop.city}
-                      onChange={(e) => setNewShop({ ...newShop, city: e.target.value })}
-                      className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                        isLight
-                          ? 'bg-slate-50 border-slate-200 text-slate-900'
-                          : 'bg-[#0F1114] border-white/[0.09] text-white'
-                      }`}
-                    />
-                    <select
-                      value={newShop.state}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setNewShop({
-                          ...newShop,
-                          state: val,
-                          country: CA_PROVINCES.includes(val) ? 'CA' : 'US',
-                        });
-                      }}
-                      className={`rounded-2xl px-2.5 py-2 focus:outline-none border ${
-                        isLight
-                          ? 'bg-slate-50 border-slate-200 text-slate-900'
-                          : 'bg-[#0F1114] border-white/[0.09] text-white'
-                      }`}
-                    >
-                      <optgroup label="US States">
-                        {US_STATES.map((st) => (
-                          <option key={st} value={st}>
-                            {st} (US)
-                          </option>
-                        ))}
-                      </optgroup>
-                      <optgroup label="Canada Provinces">
-                        {CA_PROVINCES.map((pr) => (
-                          <option key={pr} value={pr}>
-                            {pr} (CA)
-                          </option>
-                        ))}
-                      </optgroup>
-                    </select>
-                    <button
-                      type="button"
-                      onClick={handleAutoGeocodeShop}
-                      disabled={geocodingShop}
-                      className={`rounded-2xl px-2.5 py-2 font-extrabold border transition ${
-                        isLight
-                          ? 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-200'
-                          : 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border-cyan-400/30'
-                      }`}
-                    >
-                      {geocodingShop ? 'Finding...' : '📍 Auto-Pin'}
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      placeholder="Latitude (e.g. 40.9165)"
-                      value={newShop.latitude}
-                      onChange={(e) => setNewShop({ ...newShop, latitude: e.target.value })}
-                      className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                        isLight
-                          ? 'bg-slate-50 border-slate-200 text-slate-900'
-                          : 'bg-[#0F1114] border-white/[0.09] text-white'
-                      }`}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Longitude (e.g. -74.0665)"
-                      value={newShop.longitude}
-                      onChange={(e) => setNewShop({ ...newShop, longitude: e.target.value })}
-                      className={`rounded-2xl px-3 py-2 focus:outline-none border ${
-                        isLight
-                          ? 'bg-slate-50 border-slate-200 text-slate-900'
-                          : 'bg-[#0F1114] border-white/[0.09] text-white'
-                      }`}
-                    />
-                  </div>
-
-                  <input
-                    type="text"
-                    placeholder="Shop notes (sharpening, tape, sticks, hours)"
-                    value={newShop.notes}
-                    onChange={(e) => setNewShop({ ...newShop, notes: e.target.value })}
-                    className={`w-full rounded-2xl px-3 py-2 focus:outline-none border ${
-                      isLight
-                        ? 'bg-slate-50 border-slate-200 text-slate-900'
-                        : 'bg-[#0F1114] border-white/[0.09] text-white'
-                    }`}
-                  />
-
                   <button
-                    type="submit"
-                    disabled={savingShop}
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-2.5 rounded-2xl transition"
+                    type="button"
+                    onClick={() => toggleAdminSection('addShop')}
+                    className="w-full flex items-center justify-between text-left"
                   >
-                    {savingShop ? 'Adding Shop...' : 'Save Hockey Shop'}
+                    <span
+                      className={`font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${
+                        isLight ? 'text-emerald-700' : 'text-emerald-300'
+                      }`}
+                    >
+                      <Store className="w-3.5 h-3.5 shrink-0" />
+                      Add Nearby Hockey Shop ({hockeyShops.length} active)
+                    </span>
+                    <ChevronRight
+                      className={`w-4 h-4 transition-transform ${
+                        adminOpenSections.addShop ? 'rotate-90' : ''
+                      }`}
+                    />
                   </button>
+
+                  {adminOpenSections.addShop && (
+                    <div className="space-y-2.5 pt-1">
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          placeholder="Shop Name (e.g. Pure Hockey Paramus)"
+                          value={newShop.name}
+                          onChange={(e) => setNewShop({ ...newShop, name: e.target.value })}
+                          className={`rounded-2xl px-3 py-2 focus:outline-none border ${
+                            isLight
+                              ? 'bg-slate-50 border-slate-200 text-slate-900'
+                              : 'bg-[#0F1114] border-white/[0.09] text-white'
+                          }`}
+                        />
+                        <select
+                          value={newShop.chain}
+                          onChange={(e) => setNewShop({ ...newShop, chain: e.target.value })}
+                          className={`rounded-2xl px-3 py-2 focus:outline-none border ${
+                            isLight
+                              ? 'bg-slate-50 border-slate-200 text-slate-900'
+                              : 'bg-[#0F1114] border-white/[0.09] text-white'
+                          }`}
+                        >
+                          {SHOP_CHAINS.map((ch) => (
+                            <option key={ch} value={ch}>
+                              {ch}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <input
+                        type="text"
+                        placeholder="Street Address (optional for auto-pin)"
+                        value={newShop.address}
+                        onChange={(e) => setNewShop({ ...newShop, address: e.target.value })}
+                        className={`w-full rounded-2xl px-3 py-2 focus:outline-none border ${
+                          isLight
+                            ? 'bg-slate-50 border-slate-200 text-slate-900'
+                            : 'bg-[#0F1114] border-white/[0.09] text-white'
+                        }`}
+                      />
+
+                      <div className="grid grid-cols-3 gap-2">
+                        <input
+                          type="text"
+                          placeholder="City *"
+                          value={newShop.city}
+                          onChange={(e) => setNewShop({ ...newShop, city: e.target.value })}
+                          className={`rounded-2xl px-3 py-2 focus:outline-none border ${
+                            isLight
+                              ? 'bg-slate-50 border-slate-200 text-slate-900'
+                              : 'bg-[#0F1114] border-white/[0.09] text-white'
+                          }`}
+                        />
+                        <select
+                          value={newShop.state}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setNewShop({
+                              ...newShop,
+                              state: val,
+                              country: CA_PROVINCES.includes(val) ? 'CA' : 'US',
+                            });
+                          }}
+                          className={`rounded-2xl px-2.5 py-2 focus:outline-none border ${
+                            isLight
+                              ? 'bg-slate-50 border-slate-200 text-slate-900'
+                              : 'bg-[#0F1114] border-white/[0.09] text-white'
+                          }`}
+                        >
+                          <optgroup label="US States">
+                            {US_STATES.map((st) => (
+                              <option key={st} value={st}>
+                                {st} (US)
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Canada Provinces">
+                            {CA_PROVINCES.map((pr) => (
+                              <option key={pr} value={pr}>
+                                {pr} (CA)
+                              </option>
+                            ))}
+                          </optgroup>
+                        </select>
+                        <button
+                          type="button"
+                          onClick={handleAutoGeocodeShop}
+                          disabled={geocodingShop}
+                          className={`rounded-2xl px-2.5 py-2 font-extrabold border transition ${
+                            isLight
+                              ? 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-200'
+                              : 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border-cyan-400/30'
+                          }`}
+                        >
+                          {geocodingShop ? 'Finding...' : '📍 Auto-Pin'}
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          placeholder="Latitude (e.g. 40.9165)"
+                          value={newShop.latitude}
+                          onChange={(e) => setNewShop({ ...newShop, latitude: e.target.value })}
+                          className={`rounded-2xl px-3 py-2 focus:outline-none border ${
+                            isLight
+                              ? 'bg-slate-50 border-slate-200 text-slate-900'
+                              : 'bg-[#0F1114] border-white/[0.09] text-white'
+                          }`}
+                        />
+                        <input
+                          type="text"
+                          placeholder="Longitude (e.g. -74.0665)"
+                          value={newShop.longitude}
+                          onChange={(e) => setNewShop({ ...newShop, longitude: e.target.value })}
+                          className={`rounded-2xl px-3 py-2 focus:outline-none border ${
+                            isLight
+                              ? 'bg-slate-50 border-slate-200 text-slate-900'
+                              : 'bg-[#0F1114] border-white/[0.09] text-white'
+                          }`}
+                        />
+                      </div>
+
+                      <input
+                        type="text"
+                        placeholder="Services notes (e.g. Skate sharpening & full hockey gear)"
+                        value={newShop.notes}
+                        onChange={(e) => setNewShop({ ...newShop, notes: e.target.value })}
+                        className={`w-full rounded-2xl px-3 py-2 focus:outline-none border ${
+                          isLight
+                            ? 'bg-slate-50 border-slate-200 text-slate-900'
+                            : 'bg-[#0F1114] border-white/[0.09] text-white'
+                        }`}
+                      />
+
+                      <button
+                        type="submit"
+                        disabled={savingShop}
+                        className="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-2.5 rounded-2xl transition"
+                      >
+                        {savingShop ? 'Adding Shop...' : 'Save Hockey Shop'}
+                      </button>
+                    </div>
+                  )}
                 </form>
               </div>
             )}
