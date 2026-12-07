@@ -6307,23 +6307,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   )}
                 </div>
 
-                {/* Submitted Hockey Shop Queue / Active Count */}
-                <div
-                  className={`border-t pt-3 flex items-center justify-between text-xs ${
-                    isLight ? 'border-slate-200 text-slate-600' : 'border-white/[0.08] text-zinc-400'
-                  }`}
-                >
-                  <span
-                    className={`font-extrabold uppercase tracking-wider ${
-                      isLight ? 'text-emerald-700' : 'text-emerald-300'
-                    }`}
-                  >
-                    Submitted Hockey Shop Queue
-                  </span>
-                  <span className="font-bold">
-                    {hockeyShops.length} active shop{hockeyShops.length === 1 ? '' : 's'}
-                  </span>
-                </div>
 
                 {/* 3. Edit Rink Info (Unified Sheets, Parking, Pro Shop Tier, Notes & Hours) */}
                 <div
@@ -6763,6 +6746,14 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                             : 'bg-[#0F1114] border-white/[0.09] text-white'
                         }`}
                       />
+
+                      <p
+                        className={`text-[11px] ${
+                          isLight ? 'text-slate-500' : 'text-zinc-400'
+                        }`}
+                      >
+                        {hockeyShops.length} shop{hockeyShops.length === 1 ? '' : 's'} currently in directory
+                      </p>
 
                       <button
                         type="submit"
