@@ -4931,16 +4931,21 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           }
 
                           if (backupItems.length === 0) {
+                            const hasOnSiteShopOrSharpening =
+                              getHockeyServiceTier(selectedRink) >= 2 ||
+                              Boolean(selectedRink.has_skate_sharpening);
+                            if (hasOnSiteShopOrSharpening) return null;
+
                             return (
                               <div className="flex flex-wrap items-center justify-end gap-1.5 w-full">
                                 <span
-                                  className={`max-w-full text-left text-[11px] font-semibold leading-snug line-clamp-2 px-2.5 py-1 rounded-xl border ${
+                                  className={`max-w-full text-left text-[11px] font-semibold leading-snug whitespace-nowrap px-2.5 py-1 rounded-xl border ${
                                     isLight
                                       ? "bg-rose-50/95 text-rose-800 border-rose-200/90"
                                       : "bg-rose-500/12 text-rose-200 border-rose-400/30"
                                   }`}
                                 >
-                                  No shop within 15 mi · {nearbyGearSupport.retailChainSearchQuery}
+                                  No shop within 15 mi
                                 </span>
                               </div>
                             );
