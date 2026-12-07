@@ -4904,63 +4904,79 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           )}
                         </span>
                       </div>
-                      {nearbyGearSupport && nearbyGearSupport.hasThirtyMinShopOption && (() => {
-                        const backupItems = [];
-                        if (nearbyGearSupport.closestRetailShop) {
-                          backupItems.push({
-                            key: `retail-${nearbyGearSupport.closestRetailShop.id || nearbyGearSupport.closestRetailShop.name}`,
-                            label: nearbyGearSupport.closestRetailShop.name,
-                            milesAway: nearbyGearSupport.closestRetailShop.milesAway,
-                            target: nearbyGearSupport.closestRetailShop,
-                          });
-                        }
-                        if (nearbyGearSupport.closestVerifiedRinkShop) {
-                          const rShop = nearbyGearSupport.closestVerifiedRinkShop;
-                          const hasVerifiedShopOrSharpening =
-                            isProShopVerified(rShop) &&
-                            (getHockeyServiceTier(rShop) >= 2 || Boolean(rShop.has_skate_sharpening));
-                          if (hasVerifiedShopOrSharpening) {
+                        {nearbyGearSupport && (() => {
+                          const backupItems = [];
+                          if (nearbyGearSupport.closestRetailShop) {
                             backupItems.push({
-                              key: `rink-${rShop.id || rShop.name}`,
-                              label: rShop.name,
-                              milesAway: rShop.milesAway,
-                              target: rShop,
+                              key: `retail-${nearbyGearSupport.closestRetailShop.id || nearbyGearSupport.closestRetailShop.name}`,
+                              label: nearbyGearSupport.closestRetailShop.name,
+                              milesAway: nearbyGearSupport.closestRetailShop.milesAway,
+                              target: nearbyGearSupport.closestRetailShop,
                             });
                           }
-                        }
-                        if (backupItems.length === 0) return null;
+                          if (nearbyGearSupport.closestVerifiedRinkShop) {
+                            const rShop = nearbyGearSupport.closestVerifiedRinkShop;
+                            const hasVerifiedShopOrSharpening =
+                              isProShopVerified(rShop) &&
+                              (getHockeyServiceTier(rShop) >= 2 || Boolean(rShop.has_skate_sharpening));
+                            if (hasVerifiedShopOrSharpening) {
+                              backupItems.push({
+                                key: `rink-${rShop.id || rShop.name}`,
+                                label: rShop.name,
+                                milesAway: rShop.milesAway,
+                                target: rShop,
+                              });
+                            }
+                          }
 
-                        return (
-                          <div className="py-1.5 flex flex-wrap items-center justify-end gap-1.5">
-                            {backupItems.map((item) => {
-                              const driveSummary = formatDriveTimeAndMiles(
-                                item.milesAway,
-                                nearbyGearSupport.rinkCountry
-                              );
-                              return (
-                                <button
-                                  key={item.key}
-                                  type="button"
-                                  onClick={() => openBackupDestinationNav(item.target)}
-                                  className={`max-w-full text-left text-[11px] font-semibold leading-snug line-clamp-2 sm:whitespace-nowrap px-2.5 py-1 rounded-xl border transition active:scale-[0.98] ${
+                          if (backupItems.length === 0) {
+                            return (
+                              <div className="pt-1 pb-2 flex flex-wrap items-center justify-end gap-1.5">
+                                <span
+                                  className={`max-w-full text-left text-[11px] font-semibold leading-snug line-clamp-2 px-2.5 py-1 rounded-xl border ${
                                     isLight
-                                      ? 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200/90'
-                                      : 'bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-200 border-cyan-400/25'
+                                      ? "bg-rose-50/95 text-rose-800 border-rose-200/90"
+                                      : "bg-rose-500/12 text-rose-200 border-rose-400/30"
                                   }`}
                                 >
-                                  <span>{item.label}</span>
-                                  {driveSummary ? (
-                                    <span className={isLight ? 'text-sky-700/85' : 'text-cyan-300/80'}>
-                                      {' · '}
-                                      {driveSummary}
-                                    </span>
-                                  ) : null}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        );
-                      })()}
+                                  No shop within 15 mi · {nearbyGearSupport.retailChainSearchQuery}
+                                </span>
+                              </div>
+                            );
+                          }
+
+                          return (
+                            <div className="pt-1 pb-2 flex flex-wrap items-center justify-end gap-1.5">
+                              {backupItems.map((item) => {
+                                const driveSummary = formatDriveTimeAndMiles(
+                                  item.milesAway,
+                                  nearbyGearSupport.rinkCountry
+                                );
+                                return (
+                                  <button
+                                    key={item.key}
+                                    type="button"
+                                    onClick={() => openBackupDestinationNav(item.target)}
+                                    className={`max-w-full text-left text-[11px] font-semibold leading-snug line-clamp-2 sm:whitespace-nowrap px-2.5 py-1 rounded-xl border transition active:scale-[0.98] ${
+                                      isLight
+                                        ? "bg-sky-50/90 hover:bg-sky-100 text-sky-900 border-sky-200/90"
+                                        : "bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-200 border-cyan-400/25"
+                                    }`}
+                                  >
+                                    <span>{item.label}</span>
+                                    {driveSummary ? (
+                                      <span className={isLight ? "text-sky-700/85" : "text-cyan-300/80"}>
+                                        {" · "}
+                                        {driveSummary}
+                                      </span>
+                                    ) : null}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          );
+                        })()}
+                      </div>
                       <div className={rowClass}>
                         <span className={labelClass}>24/7 Gear Vending:</span>
                         <span className={valClass}>
@@ -5281,42 +5297,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
               rinkName={selectedRink.name}
             />
 
-            {nearbyGearSupport && (
-              <div
-                className={`rounded-2xl border p-3.5 space-y-1.5 ${
-                  isLight
-                    ? "bg-amber-50/80 border-amber-200/90 text-slate-900"
-                    : "bg-amber-500/10 border-amber-400/25 text-zinc-100"
-                }`}
-              >
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-500">
-                  Nearby Pro Shop &amp; Gear Support (Within 15 mi)
-                </div>
-                {nearbyGearSupport.closestRetailShop ? (
-                  <p className="text-xs font-semibold">
-                    Closest retail shop: {nearbyGearSupport.closestRetailShop.name} (
-                    {formatDriveTimeAndMiles(
-                      nearbyGearSupport.closestRetailShop.milesAway,
-                      nearbyGearSupport.rinkCountry
-                    )}
-                    )
-                  </p>
-                ) : nearbyGearSupport.closestVerifiedRinkShop ? (
-                  <p className="text-xs font-semibold">
-                    Closest verified rink shop: {nearbyGearSupport.closestVerifiedRinkShop.name} (
-                    {formatDriveTimeAndMiles(
-                      nearbyGearSupport.closestVerifiedRinkShop.milesAway,
-                      nearbyGearSupport.rinkCountry
-                    )}
-                    )
-                  </p>
-                ) : (
-                  <p className="text-xs">
-                    Search local options: {nearbyGearSupport.retailChainSearchQuery}
-                  </p>
-                )}
-              </div>
-            )}
 
             {/* Smart Contextual Gear Recommendations */}
             <div className="space-y-2.5">
