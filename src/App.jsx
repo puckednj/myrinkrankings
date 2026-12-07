@@ -4976,7 +4976,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                             </div>
                           );
                         })()}
-                      </div>
                       <div className={rowClass}>
                         <span className={labelClass}>24/7 Gear Vending:</span>
                         <span className={valClass}>
