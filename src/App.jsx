@@ -629,20 +629,30 @@ class DetailSheetErrorBoundary extends React.Component {
   }
 }
 
+function normalizeCommaString(value) {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/\s*,\s*/g, ", ")
+    .replace(/(?:,\s*){2,}/g, ", ")
+    .replace(/^(?:,\s*)+|(?:\s*,)+$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function formatRinkDisplayAddress(rink) {
   if (!rink) return "";
-  const rawAddr = (rink.address || "").trim();
-  const city = (rink.city || "").trim();
+  const rawAddr = normalizeCommaString(rink.address || "");
+  const city = normalizeCommaString(rink.city || "");
   const state = (rink.state || "").trim().toUpperCase();
   if (!rawAddr) {
-    return [city, state].filter(Boolean).join(", ");
+    return normalizeCommaString([city, state].filter(Boolean).join(", "));
   }
   const hasCity = city && rawAddr.toLowerCase().includes(city.toLowerCase());
   const hasState = state && new RegExp(`\\b${state}\\b`, "i").test(rawAddr);
   const parts = [rawAddr];
   if (!hasCity && city) parts.push(city);
   if (!hasState && state) parts.push(state);
-  return parts.join(", ");
+  return normalizeCommaString(parts.join(", "));
 }
 
 export default function App() {
@@ -2199,8 +2209,8 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
         {
           name: newShop.name.trim(),
           chain: newShop.chain,
-          address: newShop.address.trim() || null,
-          city: newShop.city.trim(),
+          address: normalizeCommaString(newShop.address) || null,
+          city: normalizeCommaString(newShop.city),
           state: newShop.state,
           country: newShop.country,
           latitude: Number(newShop.latitude),
@@ -2288,7 +2298,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
         {
           name: newRink.name.trim(),
           address: formatRinkDisplayAddress({ address: newRink.address, city: newRink.city, state: newRink.state }),
-          city: newRink.city.trim(),
+          city: normalizeCommaString(newRink.city),
           state: newRink.state,
           country: detectedCountry,
           sheets: Math.min(12, Math.max(1, Number(newRink.sheets) || 1)),
@@ -3455,7 +3465,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                               }`}
                             />
                             <span>
-                              {rink.city}, {rink.state}
+                              {normalizeCommaString(`${rink.city || ''}, ${rink.state || ''}`)}
                               {(rink.country || 'US') === 'CA' ? ' · Canada' : ''}
                             </span>
                           </button>
@@ -3972,7 +3982,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         </p>
 
                         <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                          {target ? `${target.city}, ${target.state} · ` : ''}
+                          {target ? `${normalizeCommaString(`${target.city || ''}, ${target.state || ''}`)} · ` : ''}
                           {formatTimeAgo(al.created_at)}
                           {meta.confirmations > 1 ? ` · Confirmed by ${meta.confirmations}` : ''}
                         </p>
@@ -4085,7 +4095,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                     <button
                       type="button"
                       onClick={() => openRinkNavigation(selectedRink, true)}
-                      title={`Navigate to ${selectedRink.address}`}
+                      title={`Navigate to ${formatRinkDisplayAddress(selectedRink)}`}
                       className={`text-left text-xs font-semibold underline-offset-2 hover:underline flex items-center gap-1.5 mt-1 transition ${
                         isLight ? 'text-sky-700 hover:text-sky-900' : 'text-cyan-300 hover:text-cyan-200'
                       }`}
