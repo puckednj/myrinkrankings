@@ -45,7 +45,7 @@ import {
   Dumbbell,
   Wrench,
   Ticket,
-  GraduationCap
+  GraduationCap,
   Accessibility,
 } from 'lucide-react';
 
