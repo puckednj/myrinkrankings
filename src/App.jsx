@@ -5392,31 +5392,52 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                               {s.session_date}
                             </span>
                           )}
-                          {(s.booking_url || s.source_url) && (
-                            <a
-                              href={(() => {
-                                const rawUrl = s.booking_url || s.source_url;
-                                if (!s.session_date || !/daysmartrecreation\.com|event-registration/i.test(rawUrl)) {
-                                  return rawUrl;
-                                }
-                                if (/[?&]date=\d{4}-\d{2}-\d{2}/.test(rawUrl)) {
-                                  return rawUrl.replace(/([?&]date=)\d{4}-\d{2}-\d{2}/, `$1${s.session_date}`);
-                                }
-                                return `${rawUrl}${rawUrl.includes('?') ? '&' : '?'}date=${encodeURIComponent(s.session_date)}`;
-                              })()}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title={s.session_date ? `Session date: ${s.session_date} (opens booking page)` : 'Open booking page'}
-                              onClick={(e) => e.stopPropagation()}
-                              className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
-                                isLight
-                                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
-                                  : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
-                              }`}
-                            >
-                              Details
-                            </a>
-                          )}
+                          {(s.booking_url || s.source_url) && (() => {
+                            const hasExplicitBooking = Boolean(
+                              s.booking_url && (!s.source_url || s.booking_url.trim() !== s.source_url.trim())
+                            );
+                            const baseUrl = (hasExplicitBooking ? s.booking_url : (s.booking_url || s.source_url)).trim();
+                            const looksLikeScheduleOnly =
+                              /(?:\/schedule|schedule\.|\/calendar|calendar-page|master-schedule|stick-puck\.php|info\.aspx\?eventid=)/i.test(baseUrl) &&
+                              !/(?:event-registration|\/form\/|\/register|booking|checkout|reservations)/i.test(baseUrl);
+                            const looksLikeBooking =
+                              /(?:event-registration|\/form\/|\/register|booking|checkout|reservations|daysmartrecreation\.com)/i.test(baseUrl) ||
+                              (hasExplicitBooking && !looksLikeScheduleOnly);
+                            const isDirectBooking = Boolean(looksLikeBooking && !looksLikeScheduleOnly);
+
+                            const supportsDateParam =
+                              Boolean(s.session_date) &&
+                              (/daysmartrecreation\.com|event-registration/i.test(baseUrl) || /[?&]date=\d{4}-\d{2}-\d{2}/i.test(baseUrl));
+
+                            const href = supportsDateParam
+                              ? (/[?&]date=\d{4}-\d{2}-\d{2}/.test(baseUrl)
+                                  ? baseUrl.replace(/([?&]date=)\d{4}-\d{2}-\d{2}/, `$1${s.session_date}`)
+                                  : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}date=${encodeURIComponent(s.session_date)}`)
+                              : baseUrl;
+
+                            const label = isDirectBooking ? 'Book' : 'Schedule';
+                            const dateSuffix = s.session_date ? ` for ${s.session_date}` : '';
+                            const title = isDirectBooking
+                              ? `Direct booking${dateSuffix} (rink login may be required)`
+                              : `Rink schedule${dateSuffix} (rink login may be required to book)`;
+
+                            return (
+                              <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={title}
+                                onClick={(e) => e.stopPropagation()}
+                                className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
+                                  isLight
+                                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                                    : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
+                                }`}
+                              >
+                                {label}
+                              </a>
+                            );
+                          })()}
                         </div>
                       </div>
                     ))}
