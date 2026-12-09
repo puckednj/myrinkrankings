@@ -4871,11 +4871,11 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
 
               return (
                 <div className="space-y-3 text-xs">
-                  {/* BOX 1: FACILITY & ICE */}
+                  {/* BOX 1: FACILITY */}
                   <div className={cardClass}>
                     <div className={headerClass}>
                       <span className="inline-flex items-center gap-1.5">
-                        <Snowflake className="w-4 h-4" /> Facility &amp; Ice
+                        <Building2 className="w-4 h-4 shrink-0" /> Facility
                       </span>
                       <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
                         Operations
@@ -4883,41 +4883,54 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                     </div>
                     <div>
                       <div className={rowClass}>
-                        <span className={labelClass}>Ice Sheets:</span>
-                        <span className={valClass}>
-                          {sheetCount} {sheetCount === 1 ? 'Sheet' : 'Sheets'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
                         <span className={labelClass}>Parking:</span>
                         <span className={valClass}>{formattedParking}</span>
                       </div>
                       <div className={rowClass}>
-                        <span className={labelClass}>Skate Floors:</span>
+                        <span className={labelClass}>Rubber Flooring:</span>
                         <span className={valClass}>
-                          {selectedRink.skate_friendly_floors || 'Not Verified'}
+                          {selectedRink.skate_friendly_floors || 'Baseline pending'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Gym &amp; Training:</span>
+                        <span className={valClass}>
+                          {(() => {
+                            const hasGym = Boolean(selectedRink.has_gym || selectedRink.weight_room);
+                            const hasTraining = Boolean(selectedRink.has_synthetic_ice || selectedRink.shooting_room);
+                            if (hasGym && hasTraining) return 'Gym & synthetic/shooting area';
+                            if (hasGym) return 'Gym & stretching area';
+                            if (hasTraining) return 'Synthetic ice / shooting area';
+                            return selectedRink.off_ice_training || 'Baseline pending';
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Wi-Fi &amp; Outlets:</span>
+                        <span className={valClass}>
+                          {selectedRink.wifi_outlets_status || 'Available — outlets vary'}
                         </span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Water Bottle Filler:</span>
                         <span className={valClass}>
-                          {selectedRink.water_bottle_fillers ? 'Yes' : 'Check Lobby'}
+                          {selectedRink.water_bottle_fillers ? 'Bottle fillers available' : 'Check lobby'}
                         </span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Lobby Monitors:</span>
-                        <span className={valClass}>{formattedMonitors}</span>
+                        <span className={valClass}>
+                          {typeof formattedMonitors === 'string'
+                            ? formattedMonitors
+                                .replace(/^Yess*((.*))$/i, '$1')
+                                .replace(/Locker(s)?/gi, 'LR')
+                            : 'Live rink & LR assignments'}
+                        </span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Cleanliness &amp; Air:</span>
                         <span className={valClass}>
-                          {selectedRink.cleanliness_smell || 'Not Verified'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Off-Ice Warmup:</span>
-                        <span className={valClass}>
-                          {selectedRink.off_ice_training || 'Not Verified'}
+                          {selectedRink.cleanliness_smell || 'Baseline pending'}
                         </span>
                       </div>
                       <div className={rowClass}>
@@ -4926,12 +4939,12 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           {(() => {
                             const status = selectedRink.wheelchair_accessible_status || 'unverified';
                             const labelMap = {
-                              yes: 'Yes',
-                              partial: 'Partial Access',
-                              no: 'No / Limited Access',
-                              unverified: 'Not Yet Verified',
+                              yes: 'Accessible entry & routes',
+                              partial: 'Partial access',
+                              no: 'Limited access',
+                              unverified: 'Baseline pending',
                             };
-                            const base = labelMap[status] || 'Not Yet Verified';
+                            const base = labelMap[status] || 'Baseline pending';
                             return selectedRink.wheelchair_access_notes
                               ? `${base} — ${selectedRink.wheelchair_access_notes}`
                               : base;
@@ -4945,7 +4958,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                   <div className={cardClass}>
                     <div className={headerClass}>
                       <span className="inline-flex items-center gap-1.5">
-                        <Eye className="w-4 h-4" /> Viewing &amp; Comfort
+                        <Eye className="w-4 h-4 shrink-0" /> Viewing &amp; Comfort
                       </span>
                       <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
                         Spectator Info
@@ -4955,12 +4968,9 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       <div className={rowClass}>
                         <span className={labelClass}>Rink Temp:</span>
                         <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
-                          {isWarmTemp ? (
-                            <Flame className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-amber-500' : 'text-amber-400'}`} />
-                          ) : isColdTemp ? (
-                            <Snowflake className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-sky-600' : 'text-cyan-400'}`} />
-                          ) : (
-                            <Thermometer className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-slate-400' : 'text-zinc-400'}`} />
+                          {isColdTemp && <span aria-hidden="true">🥶</span>}
+                          {(/hot|sweltering|very warm|stifling/i.test(lowerTemp) || isWarmTemp && /hot|warm/i.test(lowerTemp) && !/mild|comfortable|pleasant|cozy|decent/i.test(lowerTemp)) && (
+                            <span aria-hidden="true">🥵</span>
                           )}
                           <span>{cleanTemp}</span>
                         </span>
@@ -4968,27 +4978,61 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       <div className={rowClass}>
                         <span className={labelClass}>Viewing Setup:</span>
                         <span className={valClass}>
-                          {selectedRink.viewing_comfort || 'Not Verified'}
+                          {selectedRink.viewing_comfort || 'Bleachers / rinkside seating'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Heated Viewing:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>{selectedRink.heated_viewing_setup || 'Indoor / lounge view varies'}</span>
+                          {(() => {
+                            const count = Number(selectedRink.heated_viewing_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.heated_viewing_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
                         </span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Corner Standing Mats:</span>
-                        <span className={valClass}>
-                          {selectedRink.corner_padded_mats
-                            ? `Yes (${selectedRink.corner_mats_confirmations || CORNER_MATS_THRESHOLD}+ Verified)`
-                            : `Unverified (${selectedRink.corner_mats_confirmations || 0}/${CORNER_MATS_THRESHOLD})`}
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>{selectedRink.corner_padded_mats ? 'Padded corner mats' : 'Mat coverage'}</span>
+                          {(() => {
+                            const count = Number(selectedRink.corner_mats_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.corner_padded_mats) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
                         </span>
                       </div>
                       <div className={rowClass}>
-                        <span className={labelClass}>Glass &amp; Sightlines:</span>
+                        <span className={labelClass}>Glass:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>{selectedRink.glass_clarity || 'Glass condition'}</span>
+                          {(() => {
+                            const count = Number(selectedRink.glass_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.glass_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Sightlines:</span>
                         <span className={valClass}>
-                          {selectedRink.glass_clarity || 'Not Verified'}
+                          {selectedRink.sightlines_notes || 'Netting / sightlines vary'}
                         </span>
                       </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Scoreboard:</span>
                         <span className={valClass}>
-                          {selectedRink.corner_scoreboard || 'Not Verified'}
+                          {selectedRink.corner_scoreboard || 'Working / status varies'}
                         </span>
                       </div>
                       <div className={rowClass}>
@@ -4998,7 +5042,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                             ? `${selectedRink.streaming_provider}${
                                 selectedRink.streaming_status ? ` (${selectedRink.streaming_status})` : ''
                               }`
-                            : 'None Reported'}
+                            : 'None reported'}
                         </span>
                       </div>
                     </div>
