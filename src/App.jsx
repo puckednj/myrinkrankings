@@ -5380,18 +5380,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                               </button>
                             );
                           })()}
-                          {s.session_date && (
-                            <span
-                              title={`Session date: ${s.session_date}`}
-                              className={`hidden sm:inline-flex items-center text-[10px] font-bold px-2 py-1 rounded-lg border ${
-                                isLight
-                                  ? 'bg-slate-50 text-slate-600 border-slate-200'
-                                  : 'bg-white/[0.03] text-zinc-400 border-white/[0.08]'
-                              }`}
-                            >
-                              {s.session_date}
-                            </span>
-                          )}
                           {(s.booking_url || s.source_url) && (() => {
                             const hasExplicitBooking = Boolean(
                               s.booking_url && (!s.source_url || s.booking_url.trim() !== s.source_url.trim())
