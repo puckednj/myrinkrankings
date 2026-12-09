@@ -130,6 +130,11 @@ export default function RinkAlertsAndStatusPanel({ rinkId, rinkName, compact = f
               label: 'Canceled',
               activeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/50',
             },
+            {
+              id: 'FLAGGED',
+              label: 'Flag Session',
+              activeClass: 'bg-orange-500/20 text-orange-200 border-orange-400/50',
+            },
           ].map((opt) => (
             <button
               key={opt.id}
