@@ -5359,27 +5359,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         <div className="shrink-0 flex items-center gap-1.5">
                           {(() => {
                             const fKey = String(s.id || s.unique_fingerprint);
-                            const fState = flaggedSessionIds[fKey];
-                            return (
-                              <button
-                                type="button"
-                                onClick={(e) => handleFlagSessionChange(e, selectedRink, s)}
-                                disabled={fState === 'saving' || fState === 'done'}
-                                title="Report if this session was canceled or moved"
-                                className={`text-[10px] font-extrabold px-2 py-1.5 rounded-lg border transition active:scale-95 ${
-                                  fState === 'done'
-                                    ? isLight
-                                      ? 'bg-amber-100 text-amber-900 border-amber-300'
-                                      : 'bg-amber-400/20 text-amber-200 border-amber-400/40'
-                                    : isLight
-                                    ? 'bg-slate-50 hover:bg-amber-50 text-slate-600 hover:text-amber-800 border-slate-200'
-                                    : 'bg-white/[0.04] hover:bg-amber-400/15 text-zinc-400 hover:text-amber-200 border-white/[0.08]'
-                                }`}
-                              >
-                                {fState === 'done' ? 'Flagged' : fState === 'saving' ? '...' : 'Flag'}
-                              </button>
-                            );
-                          })()}
+                            })()}
                           {(s.booking_url || s.source_url) && (() => {
                             const hasExplicitBooking = Boolean(
                               s.booking_url && (!s.source_url || s.booking_url.trim() !== s.source_url.trim())
