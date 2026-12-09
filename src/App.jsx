@@ -4870,6 +4870,189 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                 : '';
 
               return (
+                <div className="space-y-3">
+            {/* UPCOMING STICK & PUCK / OPEN HOCKEY SCHEDULE */}
+            {(() => {
+              const modalSessions = sessions.filter((s) => String(s.rink_id) === String(selectedRink.id));
+              if (modalSessions.length === 0) return null;
+              const visibleSessions = expandRinkSessions ? modalSessions : modalSessions.slice(0, 1);
+              const latestVerified = modalSessions.reduce((latest, cur) => {
+                if (!cur.last_verified_at) return latest;
+                return !latest || cur.last_verified_at > latest ? cur.last_verified_at : latest;
+              }, null);
+              return (
+                <div
+                  className={`rounded-2xl border p-3.5 space-y-2.5 ${
+                    isLight
+                      ? 'bg-emerald-50/70 border-emerald-200/90'
+                      : 'bg-[#121C19] border-emerald-400/25'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm">🏒</span>
+                      <h3
+                        className={`text-xs font-extrabold uppercase tracking-wider ${
+                          isLight ? 'text-emerald-900' : 'text-emerald-300'
+                        }`}
+                      >
+                        Stick &amp; Puck / Open Ice ({modalSessions.length})
+                      </h3>
+                    </div>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        isLight
+                          ? 'bg-white text-emerald-700 border border-emerald-200'
+                          : 'bg-emerald-400/15 text-emerald-200'
+                      }`}
+                    >
+                      {formatSessionFreshness(latestVerified)}
+                    </span>
+                  </div>
+
+                  {selectedRinkAlerts.length > 0 && (
+                    <div
+                      className={`mb-2.5 px-3 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 ${
+                        isLight
+                          ? 'bg-amber-50 border-amber-300 text-amber-900'
+                          : 'bg-amber-500/10 border-amber-400/35 text-amber-200'
+                      }`}
+                    >
+                      <span>⚠️</span>
+                      <span>Active Rink Alert: {selectedRinkAlerts[0].message}</span>
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    {visibleSessions.map((s) => (
+                      <div
+                        key={s.id || s.unique_fingerprint}
+                        className={`flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 border ${
+                          isLight
+                            ? 'bg-white border-emerald-200/70'
+                            : 'bg-[#0E1312] border-white/[0.07]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
+                                String(s.session_type).toLowerCase().includes('stick')
+                                  ? isLight
+                                    ? 'bg-sky-100 text-sky-800'
+                                    : 'bg-cyan-400/15 text-cyan-200'
+                                  : isLight
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-emerald-400/15 text-emerald-300'
+                              }`}
+                            >
+                              {s.session_type}
+                            </span>
+                            <span
+                              className={`text-xs font-extrabold ${
+                                isLight ? 'text-slate-900' : 'text-zinc-100'
+                              }`}
+                            >
+                              {formatSessionDayLabel(s.session_date)} · {formatSessionTime12h(s.start_time)} – {formatSessionTime12h(s.end_time)}
+                            </span>
+                          </div>
+                          <p
+                            className={`text-[11px] mt-0.5 truncate ${
+                              isLight ? 'text-slate-600' : 'text-zinc-400'
+                            }`}
+                          >
+                            {s.title}
+                            {s.cost_notes ? ` · ${s.cost_notes}` : ''}
+                          </p>
+                        </div>
+
+                        <div className="shrink-0 flex items-center gap-1.5">
+                          {(() => {
+                            const fKey = String(s.id || s.unique_fingerprint);
+                            })()}
+                          {(s.booking_url || s.source_url) && (() => {
+                            const hasExplicitBooking = Boolean(
+                              s.booking_url && (!s.source_url || s.booking_url.trim() !== s.source_url.trim())
+                            );
+                            const baseUrl = (hasExplicitBooking ? s.booking_url : (s.booking_url || s.source_url)).trim();
+                            const looksLikeScheduleOnly =
+                              /(?:\/schedule|schedule\.|\/calendar|calendar-page|master-schedule|stick-puck\.php|info\.aspx\?eventid=)/i.test(baseUrl) &&
+                              !/(?:event-registration|\/form\/|\/register|booking|checkout|reservations)/i.test(baseUrl);
+                            const looksLikeBooking =
+                              /(?:event-registration|\/form\/|\/register|booking|checkout|reservations|daysmartrecreation\.com)/i.test(baseUrl) ||
+                              (hasExplicitBooking && !looksLikeScheduleOnly);
+                            const isDirectBooking = Boolean(looksLikeBooking && !looksLikeScheduleOnly);
+
+                            const supportsDateParam =
+                              Boolean(s.session_date) &&
+                              (/daysmartrecreation\.com|event-registration/i.test(baseUrl) || /[?&]date=\d{4}-\d{2}-\d{2}/i.test(baseUrl));
+
+                            const href = supportsDateParam
+                              ? (/[?&]date=\d{4}-\d{2}-\d{2}/.test(baseUrl)
+                                  ? baseUrl.replace(/([?&]date=)\d{4}-\d{2}-\d{2}/, `$1${s.session_date}`)
+                                  : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}date=${encodeURIComponent(s.session_date)}`)
+                              : baseUrl;
+
+                            const label = isDirectBooking ? 'Book' : 'Calendar';
+                            const dateSuffix = s.session_date ? ` for ${s.session_date}` : '';
+                            const title = isDirectBooking
+                              ? `Direct booking${dateSuffix} (rink login may be required)`
+                              : `Rink schedule${dateSuffix} (rink login may be required to book)`;
+
+                            return (
+                              <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={title}
+                                onClick={(e) => e.stopPropagation()}
+                                className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
+                                  isLight
+                                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                                    : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
+                                }`}
+                              >
+                                {label}
+                              </a>
+                            );
+                          })()}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {modalSessions.length > 2 && (
+                    <button
+                      type="button"
+                      onClick={() => setExpandRinkSessions((prev) => !prev)}
+                      className={`mt-2.5 w-full text-center text-xs font-extrabold py-1.5 rounded-xl border transition ${
+                        isLight
+                          ? 'bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-white/[0.04] hover:bg-white/[0.08] text-emerald-300 border-white/[0.08]'
+                      }`}
+                    >
+                      {expandRinkSessions
+                        ? 'Show Fewer Sessions'
+                        : `Show All ${modalSessions.length} Upcoming Sessions`}
+                    </button>
+                  )}
+
+                  {expandRinkSessions && (
+                    <div className="mt-2.5">
+                      <RinkAlertsAndStatusPanel
+                        rinkId={selectedRink.id}
+                        rinkName={selectedRink.name}
+                        compact
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
+
+
+
                 <div className="space-y-3 text-xs">
                   {/* BOX 3: PRO SHOP & FOOD */}
                   <div className={cardClass}>
@@ -5326,189 +5509,9 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
 
 
                 </div>
-              );
-            })()}
-
-            {/* UPCOMING STICK & PUCK / OPEN HOCKEY SCHEDULE */}
-            {(() => {
-              const modalSessions = sessions.filter((s) => String(s.rink_id) === String(selectedRink.id));
-              if (modalSessions.length === 0) return null;
-              const visibleSessions = expandRinkSessions ? modalSessions : modalSessions.slice(0, 2);
-              const latestVerified = modalSessions.reduce((latest, cur) => {
-                if (!cur.last_verified_at) return latest;
-                return !latest || cur.last_verified_at > latest ? cur.last_verified_at : latest;
-              }, null);
-              return (
-                <div
-                  className={`rounded-2xl border p-3.5 space-y-2.5 ${
-                    isLight
-                      ? 'bg-emerald-50/70 border-emerald-200/90'
-                      : 'bg-[#121C19] border-emerald-400/25'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm">🏒</span>
-                      <h3
-                        className={`text-xs font-extrabold uppercase tracking-wider ${
-                          isLight ? 'text-emerald-900' : 'text-emerald-300'
-                        }`}
-                      >
-                        Stick &amp; Puck / Open Ice ({modalSessions.length})
-                      </h3>
-                    </div>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isLight
-                          ? 'bg-white text-emerald-700 border border-emerald-200'
-                          : 'bg-emerald-400/15 text-emerald-200'
-                      }`}
-                    >
-                      {formatSessionFreshness(latestVerified)}
-                    </span>
-                  </div>
-
-                  {selectedRinkAlerts.length > 0 && (
-                    <div
-                      className={`mb-2.5 px-3 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 ${
-                        isLight
-                          ? 'bg-amber-50 border-amber-300 text-amber-900'
-                          : 'bg-amber-500/10 border-amber-400/35 text-amber-200'
-                      }`}
-                    >
-                      <span>⚠️</span>
-                      <span>Active Rink Alert: {selectedRinkAlerts[0].message}</span>
-                    </div>
-                  )}
-
-                  <div className="space-y-2">
-                    {visibleSessions.map((s) => (
-                      <div
-                        key={s.id || s.unique_fingerprint}
-                        className={`flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 border ${
-                          isLight
-                            ? 'bg-white border-emerald-200/70'
-                            : 'bg-[#0E1312] border-white/[0.07]'
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
-                                String(s.session_type).toLowerCase().includes('stick')
-                                  ? isLight
-                                    ? 'bg-sky-100 text-sky-800'
-                                    : 'bg-cyan-400/15 text-cyan-200'
-                                  : isLight
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-emerald-400/15 text-emerald-300'
-                              }`}
-                            >
-                              {s.session_type}
-                            </span>
-                            <span
-                              className={`text-xs font-extrabold ${
-                                isLight ? 'text-slate-900' : 'text-zinc-100'
-                              }`}
-                            >
-                              {formatSessionDayLabel(s.session_date)} · {formatSessionTime12h(s.start_time)} – {formatSessionTime12h(s.end_time)}
-                            </span>
-                          </div>
-                          <p
-                            className={`text-[11px] mt-0.5 truncate ${
-                              isLight ? 'text-slate-600' : 'text-zinc-400'
-                            }`}
-                          >
-                            {s.title}
-                            {s.cost_notes ? ` · ${s.cost_notes}` : ''}
-                          </p>
-                        </div>
-
-                        <div className="shrink-0 flex items-center gap-1.5">
-                          {(() => {
-                            const fKey = String(s.id || s.unique_fingerprint);
-                            })()}
-                          {(s.booking_url || s.source_url) && (() => {
-                            const hasExplicitBooking = Boolean(
-                              s.booking_url && (!s.source_url || s.booking_url.trim() !== s.source_url.trim())
-                            );
-                            const baseUrl = (hasExplicitBooking ? s.booking_url : (s.booking_url || s.source_url)).trim();
-                            const looksLikeScheduleOnly =
-                              /(?:\/schedule|schedule\.|\/calendar|calendar-page|master-schedule|stick-puck\.php|info\.aspx\?eventid=)/i.test(baseUrl) &&
-                              !/(?:event-registration|\/form\/|\/register|booking|checkout|reservations)/i.test(baseUrl);
-                            const looksLikeBooking =
-                              /(?:event-registration|\/form\/|\/register|booking|checkout|reservations|daysmartrecreation\.com)/i.test(baseUrl) ||
-                              (hasExplicitBooking && !looksLikeScheduleOnly);
-                            const isDirectBooking = Boolean(looksLikeBooking && !looksLikeScheduleOnly);
-
-                            const supportsDateParam =
-                              Boolean(s.session_date) &&
-                              (/daysmartrecreation\.com|event-registration/i.test(baseUrl) || /[?&]date=\d{4}-\d{2}-\d{2}/i.test(baseUrl));
-
-                            const href = supportsDateParam
-                              ? (/[?&]date=\d{4}-\d{2}-\d{2}/.test(baseUrl)
-                                  ? baseUrl.replace(/([?&]date=)\d{4}-\d{2}-\d{2}/, `$1${s.session_date}`)
-                                  : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}date=${encodeURIComponent(s.session_date)}`)
-                              : baseUrl;
-
-                            const label = isDirectBooking ? 'Book' : 'Calendar';
-                            const dateSuffix = s.session_date ? ` for ${s.session_date}` : '';
-                            const title = isDirectBooking
-                              ? `Direct booking${dateSuffix} (rink login may be required)`
-                              : `Rink schedule${dateSuffix} (rink login may be required to book)`;
-
-                            return (
-                              <a
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title={title}
-                                onClick={(e) => e.stopPropagation()}
-                                className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
-                                  isLight
-                                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
-                                    : 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/35'
-                                }`}
-                              >
-                                {label}
-                              </a>
-                            );
-                          })()}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {modalSessions.length > 2 && (
-                    <button
-                      type="button"
-                      onClick={() => setExpandRinkSessions((prev) => !prev)}
-                      className={`mt-2.5 w-full text-center text-xs font-extrabold py-1.5 rounded-xl border transition ${
-                        isLight
-                          ? 'bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200'
-                          : 'bg-white/[0.04] hover:bg-white/[0.08] text-emerald-300 border-white/[0.08]'
-                      }`}
-                    >
-                      {expandRinkSessions
-                        ? 'Show Fewer Sessions'
-                        : `Show All ${modalSessions.length} Upcoming Sessions`}
-                    </button>
-                  )}
-
-                  {expandRinkSessions && (
-                    <div className="mt-2.5">
-                      <RinkAlertsAndStatusPanel
-                        rinkId={selectedRink.id}
-                        rinkName={selectedRink.name}
-                        compact
-                      />
-                    </div>
-                  )}
                 </div>
               );
             })()}
-
-
 
             {/* Smart Contextual Gear Recommendations */}
             <div className="space-y-2.5">
