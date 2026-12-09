@@ -145,17 +145,6 @@ export default function RinkAlertsAndStatusPanel({ rinkId, rinkName, compact = f
             </button>
           ))}
 
-          <button
-            type="button"
-            onClick={handleToggleAlerts}
-            className={`px-2.5 py-1 rounded-lg font-extrabold text-[10px] border transition active:scale-95 ${
-              alertsEnabled
-                ? 'bg-cyan-400 text-zinc-950 border-cyan-300'
-                : 'bg-white/5 hover:bg-white/10 text-zinc-300 border-white/15'
-            }`}
-          >
-            {alertsEnabled ? 'Alerts On' : 'Alerts'}
-          </button>
         </div>
       </div>
 
