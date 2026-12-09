@@ -5406,6 +5406,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                               })()}
                               target="_blank"
                               rel="noopener noreferrer"
+                              title={s.session_date ? `Session date: ${s.session_date} (opens booking page)` : 'Open booking page'}
                               onClick={(e) => e.stopPropagation()}
                               className={`text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
                                 isLight
@@ -5436,15 +5437,20 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         : `Show All ${modalSessions.length} Upcoming Sessions`}
                     </button>
                   )}
+
+                  {expandRinkSessions && (
+                    <div className="mt-2.5">
+                      <RinkAlertsAndStatusPanel
+                        rinkId={selectedRink.id}
+                        rinkName={selectedRink.name}
+                        compact
+                      />
+                    </div>
+                  )}
                 </div>
               );
             })()}
 
-            {/* ACCOUNT RINK ALERTS & LIVE SESSION CANCELLATION REPORTS */}
-            <RinkAlertsAndStatusPanel
-              rinkId={selectedRink.id}
-              rinkName={selectedRink.name}
-            />
 
 
             {/* Smart Contextual Gear Recommendations */}
