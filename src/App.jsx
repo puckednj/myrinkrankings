@@ -3276,7 +3276,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                 <button
                   key={chip.id}
                   onClick={() => setQuickFilter(chip.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
+                  className={`inline-flex items-center justify-center leading-none px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
                     quickFilter === chip.id
                       ? isLight
                         ? "bg-sky-600 text-white border-sky-600 shadow-sm"
@@ -3286,9 +3286,9 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       : "bg-[#14161A] text-zinc-400 hover:text-zinc-200 border-white/[0.07]"
                   }`}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    {chip.Icon && <chip.Icon className="w-3.5 h-3.5 shrink-0" />}
-                    <span>{chip.label}</span>
+                  <span className="inline-flex items-center justify-center gap-1.5 leading-none">
+                    {chip.Icon && <chip.Icon className="w-3.5 h-3.5 shrink-0 block" />}
+                    <span className="leading-none">{chip.label}</span>
                   </span>
                 </button>
               ))}
@@ -3307,7 +3307,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                     setOpenFilterMenu("streaming");
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
+                className={`inline-flex items-center gap-1.5 inline-flex items-center justify-center leading-none px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
                   ["LIVEBARN", "BLACKBEAR", "FLOHOCKEY"].includes(quickFilter)
                     ? isLight
                       ? "bg-sky-600 text-white border-sky-600 shadow-sm"
@@ -3346,7 +3346,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                     setOpenFilterMenu("amenities");
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
+                className={`inline-flex items-center gap-1.5 inline-flex items-center justify-center leading-none px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 border ${
                   ["SHOP", "MULTISHEET", "BAR", "OFF_ICE", "COLD"].includes(quickFilter)
                     ? isLight
                       ? "bg-sky-600 text-white border-sky-600 shadow-sm"
