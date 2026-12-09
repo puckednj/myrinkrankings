@@ -115,9 +115,21 @@ export default function RinkAlertsAndStatusPanel({ rinkId, rinkName, compact = f
 
         <div className="flex items-center gap-1">
           {[
-            { id: 'ON_TIME', label: 'On Time' },
-            { id: 'DELAYED', label: 'Delayed' },
-            { id: 'CANCELED', label: 'Canceled' },
+            {
+              id: 'ON_TIME',
+              label: 'On Time',
+              activeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
+            },
+            {
+              id: 'DELAYED',
+              label: 'Delayed',
+              activeClass: 'bg-amber-400/20 text-amber-200 border-amber-400/50',
+            },
+            {
+              id: 'CANCELED',
+              label: 'Canceled',
+              activeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/50',
+            },
           ].map((opt) => (
             <button
               key={opt.id}
@@ -125,7 +137,7 @@ export default function RinkAlertsAndStatusPanel({ rinkId, rinkName, compact = f
               onClick={() => setSessionStatus(opt.id)}
               className={`px-2 py-1 rounded-lg font-bold border text-[10px] transition ${
                 sessionStatus === opt.id
-                  ? 'bg-amber-400/20 text-amber-200 border-amber-400/50'
+                  ? opt.activeClass
                   : 'bg-black/30 text-zinc-400 border-white/10 hover:text-zinc-200'
               }`}
             >
