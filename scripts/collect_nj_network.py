@@ -499,7 +499,7 @@ def fetch_twinoaks():
                     events[fp] = {
                         "unique_fingerprint": fp, "session_type": "Open Hockey",
                         "title": "Adult Open Hockey", "session_date": sdate,
-                        "start_time": None, "end_time": "14:00:00", "cost": 15.0,
+                        "start_time": "12:00:00", "end_time": "14:00:00", "cost": 15.0,
                         "cost_notes": "$15 / player (max 4 goalies free, no pre-registration)",
                         "registration_required": False, "availability_status": "open",
                         "booking_url": oh_url, "source_url": oh_url,
@@ -569,7 +569,7 @@ def fetch_redbank():
             events.append({
                 "unique_fingerprint": fp, "session_type": "open_hockey",
                 "title": "Adult Open Hockey (Rink 1)", "session_date": sdate,
-                "start_time": None, "end_time": None, "cost": None,
+                "start_time": "12:00:00", "end_time": "14:00:00", "cost": None,
                 "cost_notes": "Confirm drop-in fee at rink", "registration_required": False,
                 "availability_status": "open", "booking_url": rba_url, "source_url": rba_url,
                 "is_verified": True, "last_verified_at": now.isoformat(),

@@ -257,9 +257,18 @@ def upsert_rink_sessions(supabase_url: str, headers: dict, rink_id: int | None, 
             headers=req_headers,
             method="POST",
         )
-        with _request.urlopen(req, timeout=20) as resp:
-            if resp.status in (200, 201, 204):
-                upserted += len(chunk)
+        try:
+            with _request.urlopen(req, timeout=20) as resp:
+                if resp.status in (200, 201, 204):
+                    upserted += len(chunk)
+        except _request.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace")
+            except Exception:
+                pass
+            print(f"[UPSERT_ERR] {label or rink_id}: HTTP {exc.code} {exc.reason} — {err_body}")
+            raise
 
     print(f"[UPSERTED] {label or rink_id}: {upserted} sessions")
     return upserted
