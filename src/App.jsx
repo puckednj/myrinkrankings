@@ -4893,15 +4893,38 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                         </span>
                       </div>
                       <div className={rowClass}>
-                        <span className={labelClass}>Gym &amp; Training:</span>
-                        <span className={valClass}>
+                        <span className={labelClass}>Gym:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>
+                            {selectedRink.has_gym || selectedRink.weight_room
+                              ? 'Weights & conditioning'
+                              : selectedRink.gym_status || 'Baseline pending'}
+                          </span>
                           {(() => {
-                            const hasGym = Boolean(selectedRink.has_gym || selectedRink.weight_room);
-                            const hasTraining = Boolean(selectedRink.has_synthetic_ice || selectedRink.shooting_room);
-                            if (hasGym && hasTraining) return 'Gym & synthetic/shooting area';
-                            if (hasGym) return 'Gym & stretching area';
-                            if (hasTraining) return 'Synthetic ice / shooting area';
-                            return selectedRink.off_ice_training || 'Baseline pending';
+                            const count = Number(selectedRink.gym_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.has_gym || selectedRink.weight_room || selectedRink.gym_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Training:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>
+                            {selectedRink.has_synthetic_ice || selectedRink.shooting_room
+                              ? 'Synthetic ice / shooting'
+                              : selectedRink.training_status || selectedRink.off_ice_training || 'Baseline pending'}
+                          </span>
+                          {(() => {
+                            const count = Number(selectedRink.training_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.has_synthetic_ice || selectedRink.shooting_room || selectedRink.training_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
                           })()}
                         </span>
                       </div>
