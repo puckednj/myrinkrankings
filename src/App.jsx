@@ -4871,206 +4871,6 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
 
               return (
                 <div className="space-y-3 text-xs">
-                  {/* BOX 1: FACILITY */}
-                  <div className={cardClass}>
-                    <div className={headerClass}>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Building2 className="w-4 h-4 shrink-0" /> Facility
-                      </span>
-                      <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
-                        Operations
-                      </span>
-                    </div>
-                    <div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Parking:</span>
-                        <span className={valClass}>{formattedParking}</span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Rubber Flooring:</span>
-                        <span className={valClass}>
-                          {selectedRink.skate_friendly_floors || 'Baseline pending'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Gym:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end`}>
-                          <span>
-                            {selectedRink.has_gym || selectedRink.weight_room
-                              ? 'Weights & conditioning'
-                              : selectedRink.gym_status || 'Baseline pending'}
-                          </span>
-                          {(() => {
-                            const count = Number(selectedRink.gym_confirmations) || 0;
-                            const threshold = CORNER_MATS_THRESHOLD || 3;
-                            const verified = Boolean(selectedRink.has_gym || selectedRink.weight_room || selectedRink.gym_verified) || count >= threshold;
-                            return verified
-                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                          })()}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Training:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end`}>
-                          <span>
-                            {selectedRink.has_synthetic_ice || selectedRink.shooting_room
-                              ? 'Synthetic ice / shooting'
-                              : selectedRink.training_status || selectedRink.off_ice_training || 'Baseline pending'}
-                          </span>
-                          {(() => {
-                            const count = Number(selectedRink.training_confirmations) || 0;
-                            const threshold = CORNER_MATS_THRESHOLD || 3;
-                            const verified = Boolean(selectedRink.has_synthetic_ice || selectedRink.shooting_room || selectedRink.training_verified) || count >= threshold;
-                            return verified
-                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                          })()}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Wi-Fi &amp; Outlets:</span>
-                        <span className={valClass}>
-                          {selectedRink.wifi_outlets_status || 'Available — outlets vary'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Water Bottle Filler:</span>
-                        <span className={valClass}>
-                          {selectedRink.water_bottle_fillers ? 'Bottle fillers available' : 'Check lobby'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Lobby Monitors:</span>
-                        <span className={valClass}>
-                          {typeof formattedMonitors === 'string'
-                            ? formattedMonitors
-                                .replace(/^Yess*((.*))$/i, '$1')
-                                .replace(/Locker(s)?/gi, 'LR')
-                            : 'Live rink & LR assignments'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Cleanliness &amp; Air:</span>
-                        <span className={valClass}>
-                          {selectedRink.cleanliness_smell || 'Baseline pending'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Wheelchair Accessible:</span>
-                        <span className={valClass}>
-                          {(() => {
-                            const status = selectedRink.wheelchair_accessible_status || 'unverified';
-                            const labelMap = {
-                              yes: 'Accessible entry & routes',
-                              partial: 'Partial access',
-                              no: 'Limited access',
-                              unverified: 'Baseline pending',
-                            };
-                            const base = labelMap[status] || 'Baseline pending';
-                            return selectedRink.wheelchair_access_notes
-                              ? `${base} — ${selectedRink.wheelchair_access_notes}`
-                              : base;
-                          })()}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* BOX 2: VIEWING & COMFORT */}
-                  <div className={cardClass}>
-                    <div className={headerClass}>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Eye className="w-4 h-4 shrink-0" /> Viewing &amp; Comfort
-                      </span>
-                      <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
-                        Spectator Info
-                      </span>
-                    </div>
-                    <div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Rink Temp:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
-                          {isColdTemp && <span aria-hidden="true">🥶</span>}
-                          {(/hot|sweltering|very warm|stifling/i.test(lowerTemp) || isWarmTemp && /hot|warm/i.test(lowerTemp) && !/mild|comfortable|pleasant|cozy|decent/i.test(lowerTemp)) && (
-                            <span aria-hidden="true">🥵</span>
-                          )}
-                          <span>{cleanTemp}</span>
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Viewing Setup:</span>
-                        <span className={valClass}>
-                          {selectedRink.viewing_comfort || 'Bleachers / rinkside seating'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Heated Viewing:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end`}>
-                          <span>{selectedRink.heated_viewing_setup || 'Indoor / lounge view varies'}</span>
-                          {(() => {
-                            const count = Number(selectedRink.heated_viewing_confirmations) || 0;
-                            const threshold = CORNER_MATS_THRESHOLD || 3;
-                            const verified = Boolean(selectedRink.heated_viewing_verified) || count >= threshold;
-                            return verified
-                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                          })()}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Corner Standing Mats:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end`}>
-                          <span>{selectedRink.corner_padded_mats ? 'Padded corner mats' : 'Mat coverage'}</span>
-                          {(() => {
-                            const count = Number(selectedRink.corner_mats_confirmations) || 0;
-                            const threshold = CORNER_MATS_THRESHOLD || 3;
-                            const verified = Boolean(selectedRink.corner_padded_mats) || count >= threshold;
-                            return verified
-                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                          })()}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Glass:</span>
-                        <span className={`${valClass} inline-flex items-center justify-end`}>
-                          <span>{selectedRink.glass_clarity || 'Glass condition'}</span>
-                          {(() => {
-                            const count = Number(selectedRink.glass_confirmations) || 0;
-                            const threshold = CORNER_MATS_THRESHOLD || 3;
-                            const verified = Boolean(selectedRink.glass_verified) || count >= threshold;
-                            return verified
-                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                          })()}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Sightlines:</span>
-                        <span className={valClass}>
-                          {selectedRink.sightlines_notes || 'Netting / sightlines vary'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Scoreboard:</span>
-                        <span className={valClass}>
-                          {selectedRink.corner_scoreboard || 'Working / status varies'}
-                        </span>
-                      </div>
-                      <div className={rowClass}>
-                        <span className={labelClass}>Live Stream:</span>
-                        <span className={valClass}>
-                          {selectedRink.streaming_provider
-                            ? `${selectedRink.streaming_provider}${
-                                selectedRink.streaming_status ? ` (${selectedRink.streaming_status})` : ''
-                              }`
-                            : 'None reported'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
                   {/* BOX 3: PRO SHOP & FOOD */}
                   <div className={cardClass}>
                     <div className={headerClass}>
@@ -5324,6 +5124,207 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                     </div>
 
                   </div>
+                  {/* BOX 2: VIEWING & COMFORT */}
+                  <div className={cardClass}>
+                    <div className={headerClass}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Eye className="w-4 h-4 shrink-0" /> Viewing &amp; Comfort
+                      </span>
+                      <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
+                        Spectator Info
+                      </span>
+                    </div>
+                    <div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Rink Temp:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
+                          {isColdTemp && <span aria-hidden="true">🥶</span>}
+                          {(/hot|sweltering|very warm|stifling/i.test(lowerTemp) || isWarmTemp && /hot|warm/i.test(lowerTemp) && !/mild|comfortable|pleasant|cozy|decent/i.test(lowerTemp)) && (
+                            <span aria-hidden="true">🥵</span>
+                          )}
+                          <span>{cleanTemp}</span>
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Viewing Setup:</span>
+                        <span className={valClass}>
+                          {selectedRink.viewing_comfort || 'Bleachers / rinkside seating'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Heated Viewing:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>{selectedRink.heated_viewing_setup || 'Indoor / lounge view varies'}</span>
+                          {(() => {
+                            const count = Number(selectedRink.heated_viewing_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.heated_viewing_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Corner Standing Mats:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>{selectedRink.corner_padded_mats ? 'Padded corner mats' : 'Mat coverage'}</span>
+                          {(() => {
+                            const count = Number(selectedRink.corner_mats_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.corner_padded_mats) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Glass:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>{selectedRink.glass_clarity || 'Glass condition'}</span>
+                          {(() => {
+                            const count = Number(selectedRink.glass_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.glass_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Sightlines:</span>
+                        <span className={valClass}>
+                          {selectedRink.sightlines_notes || 'Netting / sightlines vary'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Scoreboard:</span>
+                        <span className={valClass}>
+                          {selectedRink.corner_scoreboard || 'Working / status varies'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Live Stream:</span>
+                        <span className={valClass}>
+                          {selectedRink.streaming_provider
+                            ? `${selectedRink.streaming_provider}${
+                                selectedRink.streaming_status ? ` (${selectedRink.streaming_status})` : ''
+                              }`
+                            : 'None reported'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* BOX 1: FACILITY */}
+                  <div className={cardClass}>
+                    <div className={headerClass}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Building2 className="w-4 h-4 shrink-0" /> Facility
+                      </span>
+                      <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
+                        Operations
+                      </span>
+                    </div>
+                    <div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Parking:</span>
+                        <span className={valClass}>{formattedParking}</span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Rubber Flooring:</span>
+                        <span className={valClass}>
+                          {selectedRink.skate_friendly_floors || 'Baseline pending'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Gym:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>
+                            {selectedRink.has_gym || selectedRink.weight_room
+                              ? 'Weights & conditioning'
+                              : selectedRink.gym_status || 'Baseline pending'}
+                          </span>
+                          {(() => {
+                            const count = Number(selectedRink.gym_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.has_gym || selectedRink.weight_room || selectedRink.gym_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Training:</span>
+                        <span className={`${valClass} inline-flex items-center justify-end`}>
+                          <span>
+                            {selectedRink.has_synthetic_ice || selectedRink.shooting_room
+                              ? 'Synthetic ice / shooting'
+                              : selectedRink.training_status || selectedRink.off_ice_training || 'Baseline pending'}
+                          </span>
+                          {(() => {
+                            const count = Number(selectedRink.training_confirmations) || 0;
+                            const threshold = CORNER_MATS_THRESHOLD || 3;
+                            const verified = Boolean(selectedRink.has_synthetic_ice || selectedRink.shooting_room || selectedRink.training_verified) || count >= threshold;
+                            return verified
+                              ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                              : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                          })()}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Wi-Fi &amp; Outlets:</span>
+                        <span className={valClass}>
+                          {selectedRink.wifi_outlets_status || 'Available — outlets vary'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Water Bottle Filler:</span>
+                        <span className={valClass}>
+                          {selectedRink.water_bottle_fillers ? 'Bottle fillers available' : 'Check lobby'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Lobby Monitors:</span>
+                        <span className={valClass}>
+                          {typeof formattedMonitors === 'string'
+                            ? formattedMonitors
+                                .replace(/^Yess*((.*))$/i, '$1')
+                                .replace(/Locker(s)?/gi, 'LR')
+                            : 'Live rink & LR assignments'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Cleanliness &amp; Air:</span>
+                        <span className={valClass}>
+                          {selectedRink.cleanliness_smell || 'Baseline pending'}
+                        </span>
+                      </div>
+                      <div className={rowClass}>
+                        <span className={labelClass}>Wheelchair Accessible:</span>
+                        <span className={valClass}>
+                          {(() => {
+                            const status = selectedRink.wheelchair_accessible_status || 'unverified';
+                            const labelMap = {
+                              yes: 'Accessible entry & routes',
+                              partial: 'Partial access',
+                              no: 'Limited access',
+                              unverified: 'Baseline pending',
+                            };
+                            const base = labelMap[status] || 'Baseline pending';
+                            return selectedRink.wheelchair_access_notes
+                              ? `${base} — ${selectedRink.wheelchair_access_notes}`
+                              : base;
+                          })()}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+
                 </div>
               );
             })()}
