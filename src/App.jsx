@@ -5415,7 +5415,7 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                                   : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}date=${encodeURIComponent(s.session_date)}`)
                               : baseUrl;
 
-                            const label = isDirectBooking ? 'Book' : 'Schedule';
+                            const label = isDirectBooking ? 'Book' : 'Calendar';
                             const dateSuffix = s.session_date ? ` for ${s.session_date}` : '';
                             const title = isDirectBooking
                               ? `Direct booking${dateSuffix} (rink login may be required)`
