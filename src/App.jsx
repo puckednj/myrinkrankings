@@ -4210,6 +4210,14 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                       <ShieldCheck className="w-3.5 h-3.5" />
                       {selectedRink.verification_status}
                     </span>
+                    {/* FULL RINK SURVEY LINK (TO BE BUILT LATER) */}
+                    <button
+                      type="button"
+                      onClick={() => { /* Full survey flow queued for later */ }}
+                      className="ml-auto text-[11px] font-semibold underline underline-offset-2 opacity-80 hover:opacity-100"
+                    >
+                      Full rink survey
+                    </button>
                     
                   </div>
                   <h2
@@ -5334,6 +5342,40 @@ function formatDriveTimeAndMiles(miles, country = 'US') {
                           {selectedRink.viewing_comfort || 'Bleachers / rinkside seating'}
                         </span>
                       </div>
+                        <div className={rowClass}>
+                          <span className={labelClass}>Bleacher Setup:</span>
+                          <span className={`${valClass} inline-flex items-center justify-end`}>
+                            <span>{selectedRink.bleacher_setup || 'Bleacher layout varies'}</span>
+                            {(() => {
+                              const count = Number(selectedRink.bleacher_setup_confirmations) || 0;
+                              const threshold = CORNER_MATS_THRESHOLD || 3;
+                              const verified = Boolean(selectedRink.bleacher_setup_verified) || count >= threshold;
+                              return verified
+                                ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                                : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                            })()}
+                          </span>
+                        </div>
+                        <div className={rowClass}>
+                          <span className={labelClass}>Overhead Bleacher Heaters:</span>
+                          <span className={`${valClass} inline-flex items-center justify-end`}>
+                            <span>
+                              {selectedRink.overhead_bleacher_heaters === true
+                                ? 'Overhead heaters'
+                                : selectedRink.overhead_bleacher_heaters === false
+                                ? 'No overhead heaters'
+                                : 'Heater status varies'}
+                            </span>
+                            {(() => {
+                              const count = Number(selectedRink.overhead_bleacher_heaters_confirmations) || 0;
+                              const threshold = CORNER_MATS_THRESHOLD || 3;
+                              const verified = Boolean(selectedRink.overhead_bleacher_heaters_verified) || count >= threshold;
+                              return verified
+                                ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
+                                : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
+                            })()}
+                          </span>
+                        </div>
                       <div className={rowClass}>
                         <span className={labelClass}>Heated Viewing:</span>
                         <span className={`${valClass} inline-flex items-center justify-end`}>
