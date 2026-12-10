@@ -1431,6 +1431,46 @@ function getOutdoorScopeLabel(rink) {
   return 'Outdoor';
 }
 
+function OutdoorSheetAsterisk({ rink, scopeKey, activeKey, setActiveKey, isLight }) {
+  const tipText = getOutdoorTooltipText(rink);
+  if (!tipText || !String(getOutdoorScopeLabel(rink) || '').startsWith('Partial')) return null;
+  const isOpen = activeKey === scopeKey;
+  return (
+    <span className="relative inline-flex items-center align-baseline">
+      <button
+        type="button"
+        aria-label="Outdoor sheet details"
+        aria-expanded={isOpen}
+        onClick={(e) => { e.stopPropagation(); setActiveKey(isOpen ? null : scopeKey); }}
+        onMouseEnter={() => setActiveKey(scopeKey)}
+        onMouseLeave={() => setActiveKey((cur) => (cur === scopeKey ? null : cur))}
+        onFocus={() => setActiveKey(scopeKey)}
+        onBlur={() => setActiveKey((cur) => (cur === scopeKey ? null : cur))}
+        className={`ml-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full font-mono-score text-sm font-black leading-none cursor-pointer transition ${isLight ? 'text-amber-600 hover:bg-amber-100' : 'text-amber-400 hover:bg-amber-400/15'}`}
+      >*</button>
+      {isOpen && (
+        <span
+          role="tooltip"
+          onClick={(e) => e.stopPropagation()}
+          className={`absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 z-40 w-60 rounded-xl px-2.5 py-2 text-[11px] font-medium leading-snug shadow-xl border pointer-events-none ${isLight ? 'bg-slate-900 text-slate-100 border-slate-700' : 'bg-[#181B22] text-zinc-100 border-amber-400/35'}`}
+        >{tipText}</span>
+      )}
+    </span>
+  );
+}
+
+function getOutdoorTooltipText(rink) {
+  const label = getOutdoorScopeLabel(rink);
+  if (!label) return '';
+  const _k = [rink && rink.name, rink && rink.city, rink && rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
+  const _notes = String((rink && rink.sheet_temp_notes) || '').trim();
+  if (label.startsWith('Partial')) {
+    if (_k === 'brewster ice arena|brewster|ny') return '1 sheet at this facility is outdoor (The Pond); remaining sheets are indoor.';
+    return _notes || '1 sheet at this facility is outdoor; remaining sheets are indoor.';
+  }
+  return _notes || 'Outdoor ice surface at this facility.';
+}
+
 function isOutdoorRink(rink) {
   if (!rink) return false;
   const _exKey = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
@@ -3577,7 +3617,10 @@ function isOutdoorRink(rink) {
                               isLight ? 'text-sky-600' : 'text-cyan-400'
                             }`}
                           />
-                          <span>{formatMainCardSheets(rink)}</span>
+                          <span>
+                            {formatMainCardSheets(rink)}
+                            <OutdoorSheetAsterisk rink={rink} scopeKey={`card-${rink.id}`} activeKey={activeOutdoorTipKey} setActiveKey={setActiveOutdoorTipKey} isLight={isLight} />
+                          </span>
                         </p>
                         {(() => {
                           const rinkSessions = sessionsByRinkId.get(String(rink.id));
@@ -4065,7 +4108,6 @@ function isOutdoorRink(rink) {
                         </p>
 
                         <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                          {target ? `${normalizeCommaString(`${target.city || ''}, ${target.state || ''}`)} · ` : ''}{target && getOutdoorScopeLabel(target) ? `${getOutdoorScopeLabel(target)} · ` : ''}
                           {formatTimeAgo(al.created_at)}
                           {meta.confirmations > 1 ? ` · Confirmed by ${meta.confirmations}` : ''}
                         </p>
@@ -4260,7 +4302,6 @@ function isOutdoorRink(rink) {
                     >
                       <Clock className="w-4 h-4" />
                     </button>
-                    {getOutdoorScopeLabel(selectedRink) && (<span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${getOutdoorScopeLabel(selectedRink).startsWith('Partial') ? (isLight ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-amber-400/15 text-amber-300 border-amber-400/30') : (isLight ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-cyan-400/12 text-cyan-300 border-cyan-400/25')}`}>{getOutdoorScopeLabel(selectedRink)}</span>)}
                   </div>
                 </div>
 
@@ -4306,7 +4347,10 @@ function isOutdoorRink(rink) {
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5 shrink-0" />
-                  <span>{formatMainCardSheets(selectedRink)}</span>
+                  <span>
+                    {formatMainCardSheets(selectedRink)}
+                    <OutdoorSheetAsterisk rink={selectedRink} scopeKey={`modal-${selectedRink.id}`} activeKey={activeOutdoorTipKey} setActiveKey={setActiveOutdoorTipKey} isLight={isLight} />
+                  </span>
                 </p>
 
                 <button
