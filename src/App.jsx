@@ -551,6 +551,7 @@ function formatRinkDisplayAddress(rink) {
 }
 
 export default function App() {
+  const [activeOutdoorTipKey, setActiveOutdoorTipKey] = useState(null);
   const [rinks, setRinks] = useState([]);
   const [hockeyShops, setHockeyShops] = useState([]);
   const [sessions, setSessions] = useState([]);
@@ -3619,7 +3620,7 @@ function isOutdoorRink(rink) {
                           />
                           <span>
                             {formatMainCardSheets(rink)}
-                            <OutdoorSheetAsterisk rink={rink} scopeKey={`card-${rink.id}`} activeKey={activeOutdoorTipKey} setActiveKey={setActiveOutdoorTipKey} isLight={isLight} />
+                            <OutdoorSheetAsterisk rink={rink} scopeKey={`card-${rink.id}`} activeKey={typeof activeOutdoorTipKey !== 'undefined' ? activeOutdoorTipKey : null} setActiveKey={typeof setActiveOutdoorTipKey === 'function' ? setActiveOutdoorTipKey : () => {}} isLight={isLight} />
                           </span>
                         </p>
                         {(() => {
@@ -4349,7 +4350,7 @@ function isOutdoorRink(rink) {
                   <Layers className="w-3.5 h-3.5 shrink-0" />
                   <span>
                     {formatMainCardSheets(selectedRink)}
-                    <OutdoorSheetAsterisk rink={selectedRink} scopeKey={`modal-${selectedRink.id}`} activeKey={activeOutdoorTipKey} setActiveKey={setActiveOutdoorTipKey} isLight={isLight} />
+                    <OutdoorSheetAsterisk rink={selectedRink} scopeKey={`modal-${selectedRink.id}`} activeKey={typeof activeOutdoorTipKey !== 'undefined' ? activeOutdoorTipKey : null} setActiveKey={typeof setActiveOutdoorTipKey === 'function' ? setActiveOutdoorTipKey : () => {}} isLight={isLight} />
                   </span>
                 </p>
 
