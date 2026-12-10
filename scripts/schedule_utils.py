@@ -294,7 +294,7 @@ EXCLUDED_OUTDOOR_RINK_KEYS = {
     'joseph a. scanlon ice rink|philadelphia|pa',
 }
 
-PARTIAL_OUTDOOR_RINK_KEYS = {"brewster ice arena|brewster|ny"}
+PARTIAL_OUTDOOR_RINK_KEYS = {"brewster ice arena|brewster|ny", "centene community ice center|maryland heights|mo"}
 
 def get_outdoor_scope_label(rink: dict) -> str:
     if not rink or not is_outdoor_rink(rink):

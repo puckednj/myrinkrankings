@@ -1423,7 +1423,7 @@ const EXCLUDED_OUTDOOR_RINK_KEYS = new Set([
   'joseph a. scanlon ice rink|philadelphia|pa',
 ]);
 
-const PARTIAL_OUTDOOR_RINK_KEYS = new Set(['brewster ice arena|brewster|ny']);
+const PARTIAL_OUTDOOR_RINK_KEYS = new Set(['brewster ice arena|brewster|ny', 'centene community ice center|maryland heights|mo']);
 function getOutdoorScopeLabel(rink) {
   if (!rink || !isOutdoorRink(rink)) return null;
   const _k = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
@@ -1447,7 +1447,7 @@ function OutdoorSheetAsterisk({ rink, scopeKey, activeKey, setActiveKey, isLight
         onMouseLeave={() => setActiveKey((cur) => (cur === scopeKey ? null : cur))}
         onFocus={() => setActiveKey(scopeKey)}
         onBlur={() => setActiveKey((cur) => (cur === scopeKey ? null : cur))}
-        className={`ml-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full font-mono-score text-sm font-black leading-none cursor-pointer transition ${isLight ? 'text-amber-600 hover:bg-amber-100' : 'text-amber-400 hover:bg-amber-400/15'}`}
+        className={`ml-0.5 inline-flex items-center justify-center w-6 h-6 -my-1 rounded-full font-mono-score text-base font-black leading-none cursor-pointer transition ${isLight ? 'text-amber-600 hover:bg-amber-100' : 'text-amber-400 hover:bg-amber-400/15'}`}
       >*</button>
       {isOpen && (
         <span
@@ -1467,6 +1467,7 @@ function getOutdoorTooltipText(rink) {
   const _notes = String((rink && rink.sheet_temp_notes) || '').trim();
   if (label.startsWith('Partial')) {
     if (_k === 'brewster ice arena|brewster|ny') return '1 sheet at this facility is outdoor (The Pond); remaining sheets are indoor.';
+    if (_k === 'centene community ice center|maryland heights|mo') return '1 seasonal outdoor rink in winter; remaining sheets are indoor.';
     return _notes || '1 sheet at this facility is outdoor; remaining sheets are indoor.';
   }
   return _notes || 'Outdoor ice surface at this facility.';
@@ -3620,7 +3621,6 @@ function isOutdoorRink(rink) {
                           />
                           <span>
                             {formatMainCardSheets(rink)}
-                            <OutdoorSheetAsterisk rink={rink} scopeKey={`card-${rink.id}`} activeKey={typeof activeOutdoorTipKey !== 'undefined' ? activeOutdoorTipKey : null} setActiveKey={typeof setActiveOutdoorTipKey === 'function' ? setActiveOutdoorTipKey : () => {}} isLight={isLight} />
                           </span>
                         </p>
                         {(() => {
