@@ -1415,9 +1415,18 @@ const KNOWN_OUTDOOR_RINK_KEYS = new Set([
   'beacon hill club|summit|nj',
   'englewood field club|englewood|nj',
   'town of secaucus ice rink|secaucus|nj',
+  'brewster ice arena|brewster|ny',
+]);
+
+const EXCLUDED_OUTDOOR_RINK_KEYS = new Set([
+  'joseph a. scanlon ice rink|philadelphia|pa',
 ]);
 
 function isOutdoorRink(rink) {
+  if (!rink) return false;
+  const _exKey = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
+  if (EXCLUDED_OUTDOOR_RINK_KEYS.has(_exKey)) return false;
+
   if (!rink) return false;
   const _key = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
   if (KNOWN_OUTDOOR_RINK_KEYS.has(_key)) return true;
@@ -1426,7 +1435,7 @@ function isOutdoorRink(rink) {
   const ft = String(rink.facility_type || "").trim();
   if (/^outdoor$/i.test(ft)) return true;
   const blob = [rink.facility_type, rink.inside_temp_rating, rink.sheet_temp_notes, rink.viewing_comfort].filter(Boolean).join(" ");
-  return /\boutdoor\b|\bopen[- ]air\b|\bsemi[- ]open\b|\bpartially\s+open\b|\bno roof\b|\broofless\b|\bopen[- ]sided?\b|\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind\b/i.test(blob);
+  return /\boutdoor\b|\bopen[- ]air\b|\bsemi[- ]open\b|\bpartially\s+open\b|\bno roof\b|\broofless\b|\bopen[- ]sided?\b|\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind\b|\bthe pond\b|\boutdoor sheet\b|\b1 outdoor\b|\bone outdoor\b/i.test(blob);
 }
 
   const stickPuckRinkCount = useMemo(() => {
@@ -1476,7 +1485,7 @@ function isOutdoorRink(rink) {
           const tempBlob = `${r.inside_temp_rating || ''} ${r.sheet_temp_notes || ''}`.toLowerCase();
           const hasColdSignal =
             Number(r.cold_penalty || 0) < 0 ||
-            /\bcold\b|\bicebox\b|\bfreezing\b|\bfrigid\b|\bexposed to wind\b/.test(tempBlob);
+            /\bcold\b|\bicebox\b|\bfreezing\b|\bfrigid\b|\bexposed to wind\b|\bthe pond\b|\boutdoor sheet\b|\b1 outdoor\b|\bone outdoor\b/.test(tempBlob);
           if (!hasColdSignal) return false;
         }
         if (quickFilter === 'BAR' && !r.has_bar_restaurant) return false;
