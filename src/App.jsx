@@ -1425,9 +1425,11 @@ function isOutdoorRink(rink) {
       if (countryFilter !== 'ALL' && (r.country || 'US') !== countryFilter) continue;
       if (stateFilter !== 'ALL' && r.state !== stateFilter) continue;
       if (facilityTypeFilter !== 'ALL') {
-        const ft = String(r.facility_type || 'Commercial').trim();
-        if (!isOutdoorRink(r)) continue; else if (ft !== facilityTypeFilter) {
-          continue;
+        if (facilityTypeFilter === 'Outdoor') {
+          if (!isOutdoorRink(r)) continue;
+        } else {
+          const ft = String(r.facility_type || 'Commercial').trim();
+          if (ft !== facilityTypeFilter) continue;
         }
       }
       if (searchQuery.trim() !== '') {
@@ -1451,9 +1453,11 @@ function isOutdoorRink(rink) {
         if (countryFilter !== 'ALL' && (r.country || 'US') !== countryFilter) return false;
         if (stateFilter !== 'ALL' && r.state !== stateFilter) return false;
         if (facilityTypeFilter !== 'ALL') {
-          const ft = String(r.facility_type || 'Commercial').trim();
-          if (!isOutdoorRink(r)) return false; else if (ft !== facilityTypeFilter) {
-            return false;
+          if (facilityTypeFilter === 'Outdoor') {
+            if (!isOutdoorRink(r)) return false;
+          } else {
+            const ft = String(r.facility_type || 'Commercial').trim();
+            if (ft !== facilityTypeFilter) return false;
           }
         }
         if (quickFilter === 'WATCHED' && !watchedIds.includes(r.id)) return false;
