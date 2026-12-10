@@ -20,3 +20,8 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+::selection {
+  background-color: #22d3ee;
+  color: #09090b;
+}

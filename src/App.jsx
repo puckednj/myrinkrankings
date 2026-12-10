@@ -1423,7 +1423,7 @@ const EXCLUDED_OUTDOOR_RINK_KEYS = new Set([
   'joseph a. scanlon ice rink|philadelphia|pa',
 ]);
 
-const PARTIAL_OUTDOOR_RINK_KEYS = new Set(['brewster ice arena|brewster|ny', 'centene community ice center|maryland heights|mo', 'northwell health ice center|east meadow|ny']);
+const PARTIAL_OUTDOOR_RINK_KEYS = new Set(['brewster ice arena|brewster|ny', 'centene community ice center|maryland heights|mo', 'northwell health ice center|east meadow|ny', 'winding river skating center|toms river|nj']);
 function getOutdoorScopeLabel(rink) {
   if (!rink || !isOutdoorRink(rink)) return null;
   const _k = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
@@ -1469,6 +1469,7 @@ function getOutdoorTooltipText(rink) {
     if (_k === 'brewster ice arena|brewster|ny') return '1 sheet at this facility is outdoor (The Pond); remaining sheets are indoor.';
     if (_k === 'centene community ice center|maryland heights|mo') return '1 seasonal outdoor rink in winter; remaining sheets are indoor.';
     if (_k === 'northwell health ice center|east meadow|ny') return '2 NHL sheets (Rink 1 & Rink 2) plus a seasonal outdoor sheet.';
+    if (_k === 'winding river skating center|toms river|nj') return '1 indoor NHL sheet plus 1 covered/outdoor sheet exposed to wind.';
     return _notes || '1 sheet at this facility is outdoor; remaining sheets are indoor.';
   }
   return _notes || 'Outdoor ice surface at this facility.';
