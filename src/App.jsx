@@ -363,7 +363,7 @@ function formatMainCardSheets(rink) {
   const notes = (rink?.sheet_temp_notes || '').toLowerCase();
   const hasMiniSignal =
     Boolean(rink?.has_mini_rink) ||
-    /\b(mini|studio|pond|gaudreau|puddle)\b/.test(notes);
+    /\b(training|mini|studio|pond|gaudreau|puddle)\b/.test(notes);
 
   const regLabel = `${regCount} ${regCount === 1 ? 'Sheet' : 'Sheets'}`;
   if (!hasMiniSignal) {
@@ -371,10 +371,10 @@ function formatMainCardSheets(rink) {
   }
 
   const miniMatch = notes.match(
-    /(?:\+|incl\.?|plus|and)?\s*(\d+)\s*(?:studio\/|mini\/|training\/)*(?:mini|studio|pond|puddle)/
+    /(?:\+|incl\.?|plus|and)?\s*(\d+)\s*(?:studio\/|mini\/|training\/)*(?:training|mini|studio|pond|puddle)/
   );
   const miniCount = miniMatch ? Math.max(1, Number(miniMatch[1])) : 1;
-  const miniLabel = miniCount === 1 ? 'Mini' : 'Minis';
+  const miniLabel = miniCount === 1 ? 'Training' : 'Trainings';
   return `${regLabel} · ${miniCount} ${miniLabel}`;
 }
 
@@ -2057,7 +2057,7 @@ function isOutdoorRink(rink) {
           state: pendingItem.state || 'NJ',
           country: detectedCountry,
           sheets: Math.min(12, Math.max(1, sheetsCount)),
-          has_mini_rink: /\b(mini|studio|pond|gaudreau)\b/i.test(pendingItem.submitted_notes || ''),
+          has_mini_rink: /\b(training|mini|studio|pond|gaudreau)\b/i.test(pendingItem.submitted_notes || ''),
           phone: pendingItem.phone || null,
           email: pendingItem.email || null,
           website: pendingItem.website || null,
@@ -2228,7 +2228,7 @@ function isOutdoorRink(rink) {
         updated_at: nowIso,
       };
 
-      if (/\b(mini|studio|pond|gaudreau)\b/i.test(trimmedNotes) && normalizedSheets > 1) {
+      if (/\b(training|mini|studio|pond|gaudreau)\b/i.test(trimmedNotes) && normalizedSheets > 1) {
         updatePayload.has_mini_rink = true;
       }
 
@@ -6330,7 +6330,7 @@ function isOutdoorRink(rink) {
 
                       <input
                         type="text"
-                        placeholder="Sheet & temp notes (e.g., 2 NHL + 1 Studio · ~56°F)"
+                        placeholder="Sheet & temp notes (e.g., 2 NHL + 1 Training · ~56°F)"
                         value={adminSheetNotesText}
                         onChange={(e) => setAdminSheetNotesText(e.target.value)}
                         className={`w-full rounded-xl px-3 py-2 text-xs border ${
