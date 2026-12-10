@@ -1,5 +1,6 @@
 import os
 import re
+import time
 
 BAD_TITLE_RE = re.compile(
     r"\b(freestyle|learn to play|ltp|figure skating|public skate|public skating|holiday dinner|birthday|rental|private ice|varsity|jv|high school|h\.s\.|practice|scrimmage|game|league)\b",
@@ -51,10 +52,52 @@ def parse_time_12h(t_str):
     return dt.strftime("%H:%M:%S")
 
 
+def _fetch_mennen_html():
+    browser_headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Connection": "keep-alive",
+        "Upgrade-Insecure-Requests": "1",
+    }
+    urls = [
+        SOURCE_URL,
+        "https://njmorris.myvscloud.com/webtrac/web/search.html?module=AR&display=calendar&type=Hockey&category=MENN",
+    ]
+    last_err = None
+    with requests.Session() as sess:
+        sess.headers.update(browser_headers)
+        for url in urls:
+            for attempt in range(1, 4):
+                try:
+                    resp = sess.get(url, timeout=25, allow_redirects=True)
+                    if resp.status_code in (403, 429, 500, 502, 503, 504):
+                        last_err = requests.HTTPError(
+                            f"{resp.status_code} response from {resp.url}",
+                            response=resp,
+                        )
+                        time.sleep(2 * attempt)
+                        continue
+                    resp.raise_for_status()
+                    return resp.text
+                except requests.RequestException as exc:
+                    last_err = exc
+                    time.sleep(2 * attempt)
+    if last_err:
+        raise last_err
+    raise RuntimeError("Failed to fetch Mennen schedule HTML")
+
+
 def fetch_mennen_events():
-    resp = requests.get(SOURCE_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
-    resp.raise_for_status()
-    html = resp.text
+    try:
+        html = _fetch_mennen_html()
+    except Exception as exc:
+        print(f"[WARN] Mennen fetch blocked/failed ({exc}); skipping Mennen update and preserving existing rows.")
+        return None
 
     eastern = ZoneInfo("America/New_York")
     now_et = datetime.now(eastern)
@@ -151,6 +194,8 @@ def fetch_mennen_events():
 def sync_to_supabase():
     rink_id = get_mennen_rink_id()
     sessions = fetch_mennen_events()
+    if sessions is None:
+        return
     print(f"Found {len(sessions)} upcoming sessions for Mennen Sports Arena:")
     for s in sessions[:12]:
         print(f"  -> {s['session_date']} | {s['start_time']} - {s['end_time']} | {s['session_type']} | {s['title']}")

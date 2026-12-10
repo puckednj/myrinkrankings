@@ -1,4 +1,4 @@
-name: Sync NJ Rink Schedules
+name: Sync Rink Schedules
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: sync-nj-rink-schedules
+  group: sync-rink-schedules
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests python-dotenv beautifulsoup4 tzdata
 
-      - name: Run NJ rink sync orchestrator
+      - name: Run rink sync orchestrator
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
