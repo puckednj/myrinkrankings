@@ -366,7 +366,8 @@ function formatMainCardSheets(rink) {
     /\b(training|mini|studio|pond|gaudreau|puddle)\b/.test(notes);
 
   const regLabel = `${regCount} ${regCount === 1 ? 'Sheet' : 'Sheets'}`;
-  if (!hasMiniSignal) {
+  const notesAlreadyCountTotalSurfaces = /^\d+\s+(?:outdoor\s+)?skating\s+surfaces?\b/.test(notes);
+  if (!hasMiniSignal || notesAlreadyCountTotalSurfaces) {
     return regLabel;
   }
 
@@ -374,8 +375,7 @@ function formatMainCardSheets(rink) {
     /(?:\+|incl\.?|plus|and)?\s*(\d+)\s*(?:studio\/|mini\/|training\/)*(?:training|mini|studio|pond|puddle)/
   );
   const miniCount = miniMatch ? Math.max(1, Number(miniMatch[1])) : 1;
-  const miniLabel = miniCount === 1 ? 'Training' : 'Trainings';
-  return `${regLabel} · ${miniCount} ${miniLabel}`;
+  return `${regLabel} · ${miniCount} Training`;
 }
 
 function normalizeFoodTierLabel(rink) {
