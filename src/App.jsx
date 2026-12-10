@@ -4065,7 +4065,7 @@ function isOutdoorRink(rink) {
                         </p>
 
                         <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
-                          {target ? `${normalizeCommaString(`${target.city || ''}, ${target.state || ''}`)} · ` : ''}
+                          {target ? `${normalizeCommaString(`${target.city || ''}, ${target.state || ''}`)} · ` : ''}{target && getOutdoorScopeLabel(target) ? `${getOutdoorScopeLabel(target)} · ` : ''}
                           {formatTimeAgo(al.created_at)}
                           {meta.confirmations > 1 ? ` · Confirmed by ${meta.confirmations}` : ''}
                         </p>
