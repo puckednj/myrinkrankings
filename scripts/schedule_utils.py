@@ -294,14 +294,14 @@ EXCLUDED_OUTDOOR_RINK_KEYS = {
     'joseph a. scanlon ice rink|philadelphia|pa',
 }
 
-PARTIAL_OUTDOOR_RINK_KEYS = {"brewster ice arena|brewster|ny", "centene community ice center|maryland heights|mo"}
+PARTIAL_OUTDOOR_RINK_KEYS = {"brewster ice arena|brewster|ny", "centene community ice center|maryland heights|mo", "northwell health ice center|east meadow|ny"}
 
 def get_outdoor_scope_label(rink: dict) -> str:
     if not rink or not is_outdoor_rink(rink):
         return ""
     _k = "|".join(str(rink.get(k) or "").strip().lower() for k in ("name", "city", "state"))
     _txt = str(rink.get("sheet_temp_notes") or "")
-    if _k in PARTIAL_OUTDOOR_RINK_KEYS or "the pond" in _txt.lower():
+    if _k in PARTIAL_OUTDOOR_RINK_KEYS:
         return "Partial Outdoor (1 sheet)"
     return "Outdoor"
 

@@ -1423,12 +1423,12 @@ const EXCLUDED_OUTDOOR_RINK_KEYS = new Set([
   'joseph a. scanlon ice rink|philadelphia|pa',
 ]);
 
-const PARTIAL_OUTDOOR_RINK_KEYS = new Set(['brewster ice arena|brewster|ny', 'centene community ice center|maryland heights|mo']);
+const PARTIAL_OUTDOOR_RINK_KEYS = new Set(['brewster ice arena|brewster|ny', 'centene community ice center|maryland heights|mo', 'northwell health ice center|east meadow|ny']);
 function getOutdoorScopeLabel(rink) {
   if (!rink || !isOutdoorRink(rink)) return null;
   const _k = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
   const _txt = String(rink.sheet_temp_notes || '');
-  if (PARTIAL_OUTDOOR_RINK_KEYS.has(_k) || /\b(?:1|one)\s+(?:of\s+\d+\s+)?sheets?\b.*\boutdoor\b|\bthe pond\b/i.test(_txt)) return 'Partial Outdoor (1 sheet)';
+  if (PARTIAL_OUTDOOR_RINK_KEYS.has(_k) || /\b(?:1|one)\s+(?:of\s+\d+\s+)?sheets?\b.*\boutdoor\b/i.test(_txt)) return 'Partial Outdoor (1 sheet)';
   return 'Outdoor';
 }
 
@@ -1468,6 +1468,7 @@ function getOutdoorTooltipText(rink) {
   if (label.startsWith('Partial')) {
     if (_k === 'brewster ice arena|brewster|ny') return '1 sheet at this facility is outdoor (The Pond); remaining sheets are indoor.';
     if (_k === 'centene community ice center|maryland heights|mo') return '1 seasonal outdoor rink in winter; remaining sheets are indoor.';
+    if (_k === 'northwell health ice center|east meadow|ny') return 'Includes an outdoor dek hockey rink alongside two indoor NHL sheets.';
     return _notes || '1 sheet at this facility is outdoor; remaining sheets are indoor.';
   }
   return _notes || 'Outdoor ice surface at this facility.';
@@ -1486,7 +1487,7 @@ function isOutdoorRink(rink) {
   const ft = String(rink.facility_type || "").trim();
   if (/^outdoor$/i.test(ft)) return true;
   const blob = [rink.facility_type, rink.inside_temp_rating, rink.sheet_temp_notes, rink.viewing_comfort].filter(Boolean).join(" ");
-  return /\boutdoor\b|\bopen[- ]air\b|\bsemi[- ]open\b|\bpartially\s+open\b|\bno roof\b|\broofless\b|\bopen[- ]sided?\b|\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind\b|\bthe pond\b|\boutdoor sheet\b|\b1 outdoor\b|\bone outdoor\b/i.test(blob);
+  return /\boutdoor\b|\bopen[- ]air\b|\bsemi[- ]open\b|\bpartially\s+open\b|\bno roof\b|\broofless\b|\bopen[- ]sided?\b|\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind\b|\boutdoor sheet\b|\b1 outdoor\b|\bone outdoor\b/i.test(blob);
 }
 
   const stickPuckRinkCount = useMemo(() => {
@@ -1536,7 +1537,7 @@ function isOutdoorRink(rink) {
           const tempBlob = `${r.inside_temp_rating || ''} ${r.sheet_temp_notes || ''}`.toLowerCase();
           const hasColdSignal =
             Number(r.cold_penalty || 0) < 0 ||
-            /\bcold\b|\bicebox\b|\bfreezing\b|\bfrigid\b|\bexposed to wind\b|\bthe pond\b|\boutdoor sheet\b|\b1 outdoor\b|\bone outdoor\b/.test(tempBlob);
+            /\bcold\b|\bicebox\b|\bfreezing\b|\bfrigid\b|\bexposed to wind\b|\boutdoor sheet\b|\b1 outdoor\b|\bone outdoor\b/.test(tempBlob);
           if (!hasColdSignal) return false;
         }
         if (quickFilter === 'BAR' && !r.has_bar_restaurant) return false;
