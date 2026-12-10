@@ -279,7 +279,7 @@ import re as _re
 _OUTDOOR_CUE_RE = _re.compile(
     r"\boutdoor\b|\bopen[- ]air\b|\bsemi[- ]open\b|\bpartially\s+open\b|"
     r"\bno roof\b|\broofless\b|\bopen[- ]sided?\b|"
-    r"\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind|the pond|outdoor sheet|1 outdoor|one outdoor\b",
+    r"\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind|outdoor sheet|1 outdoor|one outdoor\b",
     _re.IGNORECASE,
 )
 
