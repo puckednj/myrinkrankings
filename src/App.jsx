@@ -4260,6 +4260,7 @@ function isOutdoorRink(rink) {
                     >
                       <Clock className="w-4 h-4" />
                     </button>
+                    {getOutdoorScopeLabel(selectedRink) && (<span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${getOutdoorScopeLabel(selectedRink).startsWith('Partial') ? (isLight ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-amber-400/15 text-amber-300 border-amber-400/30') : (isLight ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-cyan-400/12 text-cyan-300 border-cyan-400/25')}`}>{getOutdoorScopeLabel(selectedRink)}</span>)}
                   </div>
                 </div>
 
