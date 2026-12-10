@@ -1326,7 +1326,12 @@ export default function App() {
         }
       }
 
-      setRinks(workingRinks);
+      const activeRinks = workingRinks.filter(
+        (r) =>
+          r?.is_active !== false &&
+          !['closed', 'non_existent', 'inactive'].includes(String(r?.status || '').toLowerCase())
+      );
+      setRinks(activeRinks);
       setAlerts(validAlerts);
 
       if (selectedRink) {
