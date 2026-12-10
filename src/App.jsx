@@ -1468,7 +1468,7 @@ function getOutdoorTooltipText(rink) {
   if (label.startsWith('Partial')) {
     if (_k === 'brewster ice arena|brewster|ny') return '1 sheet at this facility is outdoor (The Pond); remaining sheets are indoor.';
     if (_k === 'centene community ice center|maryland heights|mo') return '1 seasonal outdoor rink in winter; remaining sheets are indoor.';
-    if (_k === 'northwell health ice center|east meadow|ny') return 'Includes an outdoor dek hockey rink alongside two indoor NHL sheets.';
+    if (_k === 'northwell health ice center|east meadow|ny') return '2 NHL sheets (Rink 1 & Rink 2) plus a seasonal outdoor sheet.';
     return _notes || '1 sheet at this facility is outdoor; remaining sheets are indoor.';
   }
   return _notes || 'Outdoor ice surface at this facility.';
