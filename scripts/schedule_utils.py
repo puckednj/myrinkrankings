@@ -294,6 +294,17 @@ EXCLUDED_OUTDOOR_RINK_KEYS = {
     'joseph a. scanlon ice rink|philadelphia|pa',
 }
 
+PARTIAL_OUTDOOR_RINK_KEYS = {"brewster ice arena|brewster|ny"}
+
+def get_outdoor_scope_label(rink: dict) -> str:
+    if not rink or not is_outdoor_rink(rink):
+        return ""
+    _k = "|".join(str(rink.get(k) or "").strip().lower() for k in ("name", "city", "state"))
+    _txt = str(rink.get("sheet_temp_notes") or "")
+    if _k in PARTIAL_OUTDOOR_RINK_KEYS or "the pond" in _txt.lower():
+        return "Partial Outdoor (1 sheet)"
+    return "Outdoor"
+
 def is_outdoor_rink(rink: dict) -> bool:
     """True for outdoor rinks, open-air/no-roof rinks, or rinks missing at least one wall."""
     ft = str((rink or {}).get("facility_type") or "").strip()

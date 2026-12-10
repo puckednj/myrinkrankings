@@ -1422,6 +1422,15 @@ const EXCLUDED_OUTDOOR_RINK_KEYS = new Set([
   'joseph a. scanlon ice rink|philadelphia|pa',
 ]);
 
+const PARTIAL_OUTDOOR_RINK_KEYS = new Set(['brewster ice arena|brewster|ny']);
+function getOutdoorScopeLabel(rink) {
+  if (!rink || !isOutdoorRink(rink)) return null;
+  const _k = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
+  const _txt = String(rink.sheet_temp_notes || '');
+  if (PARTIAL_OUTDOOR_RINK_KEYS.has(_k) || /\b(?:1|one)\s+(?:of\s+\d+\s+)?sheets?\b.*\boutdoor\b|\bthe pond\b/i.test(_txt)) return 'Partial Outdoor (1 sheet)';
+  return 'Outdoor';
+}
+
 function isOutdoorRink(rink) {
   if (!rink) return false;
   const _exKey = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
