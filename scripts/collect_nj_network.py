@@ -54,7 +54,7 @@ def _is_valid_hockey_title(title: str) -> bool:
     t = (title or "").strip()
     if not t or BAD_SESSION_RE.search(t):
         return False
-    return bool(re.search(r"\b(stick|puck|open.?hockey|drop.?in|pickup|shinny|shoot)\b", t, re.I))
+    return bool(re.search(r"\b(stick[\s_-]*time|stick|puck|open.?hockey|drop.?in|pickup|shinny|shoot)\b", t, re.I))
 
 def _norm_stype(raw_stype: str | None, title: str) -> str | None:
     if not _is_valid_hockey_title(title):

@@ -1,0 +1,45 @@
+import subprocess
+import sys
+
+# Add additional states or Canadian provinces here as collectors are enabled
+REGIONS_AND_COLLECTORS = {
+    "NJ": [
+        "scripts/collect_mennen.py",
+        "scripts/collect_codey.py",
+        "scripts/collect_bridgewater.py",
+        "scripts/collect_proskate.py",
+        "scripts/collect_nj_network.py",
+    ],
+}
+
+def get_collector_scripts(regions=None):
+    selected = regions or list(REGIONS_AND_COLLECTORS.keys())
+    scripts = []
+    for region in selected:
+        for script in REGIONS_AND_COLLECTORS.get(region, []):
+            if script not in scripts:
+                scripts.append(script)
+    return scripts
+
+def main(regions=None):
+    scripts = get_collector_scripts(regions)
+    python_exe = sys.executable
+    failures = []
+    for script in scripts:
+        print(f"\n=== Running {script} ===")
+        try:
+            res = subprocess.run([python_exe, script], check=False)
+            if res.returncode != 0:
+                msg = f"{script} exited with code {res.returncode}"
+                print(f"[WARN] {msg}; continuing with remaining collectors.")
+                failures.append(msg)
+        except Exception as exc:
+            msg = f"{script} raised {type(exc).__name__}: {exc}"
+            print(f"[WARN] {msg}; continuing with remaining collectors.")
+            failures.append(msg)
+    print(f"\nCompleted {len(scripts)} rink collector steps ({len(failures)} failures).")
+    if failures:
+        raise SystemExit("One or more rink collectors failed: " + "; ".join(failures))
+
+if __name__ == "__main__":
+    main()

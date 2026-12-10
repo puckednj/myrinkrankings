@@ -53,9 +53,15 @@ def fetch_codey_events():
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
     }
-    resp = requests.get(BOOKING_URL, headers=req_headers, timeout=20)
-    resp.raise_for_status()
-    html = resp.text
+    pages = []
+    for url in (BOOKING_URL, SOURCE_URL):
+        try:
+            r = requests.get(url, headers=req_headers, timeout=20)
+            r.raise_for_status()
+            pages.append(r.text)
+        except Exception as exc:
+            print(f"[WARN] Codey fetch failed for {url}: {exc}")
+    html = "\n".join(pages)
 
     eastern = ZoneInfo('America/New_York')
     now_et = datetime.now(eastern)
@@ -115,7 +121,10 @@ def fetch_codey_events():
             'last_verified_at': now_et.isoformat()
         }
 
-    return sorted(events.values(), key=lambda x: (x['session_date'], x['start_time']))
+    results = sorted(events.values(), key=lambda x: (x['session_date'], x['start_time']))
+    if not results:
+        print(f"[INFO] Codey: no dated open/stick-and-puck table rows found between {today_str} and {max_date_str}.")
+    return results
 
 def sync_to_supabase():
     rink_id = get_codey_rink_id()

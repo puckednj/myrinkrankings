@@ -155,6 +155,7 @@ import json
 
 STICK_AND_PUCK_PATTERNS = (
     r"\bstick\s*(?:&|and|n)?\s*(?:puck|time)\b",
+    r"\bstick[\s_-]*time\b",
     r"\bpuck\s*(?:&|and|n)?\s*(?:stick|time)\b",
     r"\bskate\s*(?:&|and|n)?\s*shoot\b",
     r"\bshoot\s*(?:&|and|n)?\s*(?:score|puck|around)\b",
