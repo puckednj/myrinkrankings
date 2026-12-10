@@ -1525,6 +1525,8 @@ function isOutdoorRink(rink) {
     return count;
   }, [rinksWithDistance, countryFilter, stateFilter, facilityTypeFilter, searchQuery, sessionsByRinkId]);
 
+  const [showAllRankings, setShowAllRankings] = useState(false);
+
   const filteredRinks = useMemo(() => {
     return rinksWithDistance
       .filter((r) => {
@@ -2780,7 +2782,7 @@ function isOutdoorRink(rink) {
                   isLight ? 'text-slate-500' : 'text-zinc-400'
                 }`}
               >
-                100-pt rink telemetry by travel hockey parents
+                100-point rink ratings & live conditions
               </p>
             </div>
           </div>
@@ -3539,8 +3541,69 @@ function isOutdoorRink(rink) {
             <strong>Connection check:</strong> {errorMsg}
           </div>
         ) : (
-          <div className="space-y-3.5">
-            {filteredRinks.map((rink, idx) => {
+          <div className="space-y-4">
+            <div
+              className={`rounded-2xl border px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
+                isLight
+                  ? 'bg-white/90 border-slate-200/90 text-slate-700 shadow-xs'
+                  : 'bg-zinc-900/65 border-zinc-800/90 text-zinc-300'
+              }`}
+            >
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`text-xs font-bold uppercase tracking-wider ${
+                      isLight ? 'text-sky-700' : 'text-cyan-400'
+                    }`}
+                  >
+                    100-Point Rink Index
+                  </span>
+                  <span
+                    className={`text-xs font-medium ${
+                      isLight ? 'text-slate-500' : 'text-zinc-400'
+                    }`}
+                  >
+                    · Ice &amp; barn temp, viewing comfort, amenities &amp; live pulses
+                  </span>
+                </div>
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed ${
+                    isLight ? 'text-slate-600' : 'text-zinc-300'
+                  }`}
+                >
+                  Built for travel hockey families, players, and coaches to compare active rinks at a glance before heading out—highlighting top-rated barns first while keeping full rankings one click away.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70 dark:border-zinc-800/80">
+                <span
+                  className={`text-xs font-semibold whitespace-nowrap ${
+                    isLight ? 'text-slate-500' : 'text-zinc-400'
+                  }`}
+                >
+                  {filteredRinks.length > 100 && !showAllRankings
+                    ? `Top 100 of ${filteredRinks.length}`
+                    : `${filteredRinks.length} ${filteredRinks.length === 1 ? 'rink' : 'rinks'}`}
+                </span>
+                {filteredRinks.length > 100 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllRankings((prev) => !prev)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all active:scale-95 whitespace-nowrap ${
+                      isLight
+                        ? 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800'
+                        : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35 hover:bg-cyan-500/25'
+                    }`}
+                  >
+                    {showAllRankings ? 'Show Top 100' : `Full Rankings (${filteredRinks.length})`}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-3.5">
+            {(showAllRankings ? filteredRinks : filteredRinks.slice(0, 100)).map((rink) => {
+              const idx = filteredRinks.indexOf(rink);
               const delta = rink.live_score - rink.baseline_score;
               const theme = getScoreTheme(rink.live_score);
               const isWatched = watchedIds.includes(rink.id);
@@ -3831,6 +3894,34 @@ function isOutdoorRink(rink) {
                 </div>
               );
             })}
+            </div>
+
+            {filteredRinks.length > 100 && (
+              <div
+                className={`rounded-2xl border px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 ${
+                  isLight
+                    ? 'bg-slate-50 border-slate-200 text-slate-600'
+                    : 'bg-zinc-900/45 border-zinc-800/80 text-zinc-400'
+                }`}
+              >
+                <span className="text-xs font-medium">
+                  {showAllRankings
+                    ? `Showing all ${filteredRinks.length} ranked rinks.`
+                    : `Capped at Top 100 to keep scrolling fast. Want every active rink in the index?`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowAllRankings((prev) => !prev)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all active:scale-95 ${
+                    isLight
+                      ? 'bg-white text-slate-800 border-slate-300 hover:bg-slate-100'
+                      : 'bg-zinc-800/90 text-zinc-200 border-zinc-700 hover:bg-zinc-800'
+                  }`}
+                >
+                  {showAllRankings ? 'Back to Top 100' : `View All ${filteredRinks.length} Rinks`}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </main>
