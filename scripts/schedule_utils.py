@@ -283,6 +283,12 @@ _OUTDOOR_CUE_RE = _re.compile(
     _re.IGNORECASE,
 )
 
+KNOWN_OUTDOOR_RINK_KEYS = {
+    'beacon hill club|summit|nj',
+    'englewood field club|englewood|nj',
+    'town of secaucus ice rink|secaucus|nj',
+}
+
 def is_outdoor_rink(rink: dict) -> bool:
     """True for outdoor rinks, open-air/no-roof rinks, or rinks missing at least one wall."""
     ft = str((rink or {}).get("facility_type") or "").strip()

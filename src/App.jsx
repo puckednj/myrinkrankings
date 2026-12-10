@@ -1411,7 +1411,17 @@ export default function App() {
     return map;
   }, [sessions, quickFilter, sessionDayFilter, sessionTypeFilter]);
 
+const KNOWN_OUTDOOR_RINK_KEYS = new Set([
+  'beacon hill club|summit|nj',
+  'englewood field club|englewood|nj',
+  'town of secaucus ice rink|secaucus|nj',
+]);
+
 function isOutdoorRink(rink) {
+  if (!rink) return false;
+  const _key = [rink.name, rink.city, rink.state].map((v) => String(v || '').trim().toLowerCase()).join('|');
+  if (KNOWN_OUTDOOR_RINK_KEYS.has(_key)) return true;
+
   if (!rink) return false;
   const ft = String(rink.facility_type || "").trim();
   if (/^outdoor$/i.test(ft)) return true;
