@@ -1411,6 +1411,14 @@ export default function App() {
     return map;
   }, [sessions, quickFilter, sessionDayFilter, sessionTypeFilter]);
 
+function isOutdoorRink(rink) {
+  if (!rink) return false;
+  const ft = String(rink.facility_type || "").trim();
+  if (/^outdoor$/i.test(ft)) return true;
+  const blob = [rink.facility_type, rink.inside_temp_rating, rink.sheet_temp_notes, rink.viewing_comfort].filter(Boolean).join(" ");
+  return /\boutdoor\b|\bopen[- ]air\b|\bsemi[- ]open\b|\bpartially\s+open\b|\bno roof\b|\broofless\b|\bopen[- ]sided?\b|\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind\b/i.test(blob);
+}
+
   const stickPuckRinkCount = useMemo(() => {
     let count = 0;
     for (const r of rinksWithDistance) {
@@ -1418,33 +1426,14 @@ export default function App() {
       if (stateFilter !== 'ALL' && r.state !== stateFilter) continue;
       if (facilityTypeFilter !== 'ALL') {
         const ft = String(r.facility_type || 'Commercial').trim();
-        if (facilityTypeFilter === 'Outdoor') {
-          const notesBlob = [
-            r.facility_type,
-            r.inside_temp_rating,
-            r.sheet_temp_notes,
-            r.viewing_comfort,
-            r.parking_bag_drop,
-            r.nearby_fallback_notes,
-          ]
-            .filter(Boolean)
-            .join(' ')
-            .toLowerCase();
-          const explicitIndoor = /\b(fully\s+)?indoor\b|\benclosed\b|\bheated\s+indoor\b/.test(notesBlob) && !/outdoor/.test(notesBlob);
-          const isOutdoor =
-            /^outdoor$/i.test(ft) ||
-            /\boutdoor\b|\bopen[ -]air\b|\bno roof\b|\bopen wall|\bmissing wall|\bwall missing\b|\bexposed to wind\b/.test(notesBlob);
-          if (explicitIndoor || !isOutdoor) continue;
-        } else if (ft !== facilityTypeFilter) {
+        if (!isOutdoorRink(r)) continue; else if (ft !== facilityTypeFilter) {
           continue;
         }
       }
       if (searchQuery.trim() !== '') {
         const q = searchQuery.toLowerCase();
         const matchesSearch =
-          r.name.toLowerCase().includes(q) ||
-          r.city.toLowerCase().includes(q) ||
-          r.state.toLowerCase().includes(q) ||
+          String(r.name || "").toLowerCase().includes(q) || String(r.city || "").toLowerCase().includes(q) || String(r.state || "").toLowerCase().includes(q) ||
           (Array.isArray(r.aliases) && r.aliases.some((a) => String(a).toLowerCase().includes(q)));
         if (!matchesSearch) continue;
       }
@@ -1463,24 +1452,7 @@ export default function App() {
         if (stateFilter !== 'ALL' && r.state !== stateFilter) return false;
         if (facilityTypeFilter !== 'ALL') {
           const ft = String(r.facility_type || 'Commercial').trim();
-          if (facilityTypeFilter === 'Outdoor') {
-            const notesBlob = [
-              r.facility_type,
-              r.inside_temp_rating,
-              r.sheet_temp_notes,
-              r.viewing_comfort,
-              r.parking_bag_drop,
-              r.nearby_fallback_notes,
-            ]
-              .filter(Boolean)
-              .join(' ')
-              .toLowerCase();
-            const explicitIndoor = /\b(fully\s+)?indoor\b|\benclosed\b|\bheated\s+indoor\b/.test(notesBlob) && !/outdoor/.test(notesBlob);
-            const isOutdoor =
-              /^outdoor$/i.test(ft) ||
-              /\boutdoor\b|\bopen[ -]air\b|\bno roof\b|\bopen wall|\bmissing wall|\bwall missing\b|\bexposed to wind\b/.test(notesBlob);
-            if (explicitIndoor || !isOutdoor) return false;
-          } else if (ft !== facilityTypeFilter) {
+          if (!isOutdoorRink(r)) return false; else if (ft !== facilityTypeFilter) {
             return false;
           }
         }
@@ -1501,13 +1473,11 @@ export default function App() {
         if (quickFilter === 'FLOHOCKEY' && !/flohockey/i.test(String(r.streaming_provider || ''))) return false;
         if (quickFilter === 'MULTISHEET' && (Number(r.sheets) || 1) < 2) return false;
         if (quickFilter === 'SHOWCASE' && !isNePackRink(r) && !isDevLeagueRink(r)) return false;
-        if (quickFilter === 'STICK_PUCK' && !(sessionsByRinkId.get(String(r.id))?.length > 0)) return false;
+        if (quickFilter === 'STICK_PUCK' && !(sessionsByRinkId.get(String(r.id))?.some((s) => s.session_type === 'Stick & Puck'))) return false;
         if (searchQuery.trim() !== '') {
           const q = searchQuery.toLowerCase();
           return (
-            r.name.toLowerCase().includes(q) ||
-            r.city.toLowerCase().includes(q) ||
-            r.state.toLowerCase().includes(q) ||
+            String(r.name || "").toLowerCase().includes(q) || String(r.city || "").toLowerCase().includes(q) || String(r.state || "").toLowerCase().includes(q) ||
             (Array.isArray(r.aliases) && r.aliases.some((a) => String(a).toLowerCase().includes(q)))
           );
         }
@@ -1554,7 +1524,7 @@ export default function App() {
         if (liveReportSort === 'IMPACT') {
           const aImpact = a.score_impact || 0;
           const bImpact = b.score_impact || 0;
-          if (aImpact !== bImpact) return aImpact - bImpact;
+          if (aImpact !== bImpact) return bImpact - aImpact;
           return timeB - timeA;
         }
         return timeB - timeA;

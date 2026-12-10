@@ -273,3 +273,23 @@ def upsert_rink_sessions(supabase_url: str, headers: dict, rink_id: int | None, 
 
     print(f"[UPSERTED] {label or rink_id}: {upserted} sessions")
     return upserted
+
+import re as _re
+
+_OUTDOOR_CUE_RE = _re.compile(
+    r"\boutdoor\b|\bopen[- ]air\b|\bsemi[- ]open\b|\bpartially\s+open\b|"
+    r"\bno roof\b|\broofless\b|\bopen[- ]sided?\b|"
+    r"\bmissing\s+(?:a\s+|one\s+)?wall\b|\bopen wall\b|\bwall missing\b|\bexposed to wind\b",
+    _re.IGNORECASE,
+)
+
+def is_outdoor_rink(rink: dict) -> bool:
+    """True for outdoor rinks, open-air/no-roof rinks, or rinks missing at least one wall."""
+    ft = str((rink or {}).get("facility_type") or "").strip()
+    if _re.fullmatch(r"outdoor", ft, _re.IGNORECASE):
+        return True
+    blob = " ".join(
+        str((rink or {}).get(k) or "")
+        for k in ("facility_type", "inside_temp_rating", "sheet_temp_notes", "viewing_comfort")
+    )
+    return bool(_OUTDOOR_CUE_RE.search(blob))
