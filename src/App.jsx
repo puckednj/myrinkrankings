@@ -649,15 +649,8 @@ export default function App() {
   };
 
   const openRinkNavigation = (rinkObj, forcePicker = false) => {
-    if (!forcePicker) {
-      const appToUse = resolveDefaultNavApp();
-      if (!preferredNavApp) {
-        setPreferredNavApp(appToUse);
-        try {
-          localStorage.setItem("mrr_preferred_nav", appToUse);
-        } catch {}
-      }
-      window.open(getNavAppUrl(appToUse, rinkObj), "_blank", "noopener,noreferrer");
+    if (!forcePicker && preferredNavApp) {
+      window.open(getNavAppUrl(preferredNavApp, rinkObj), "_blank", "noopener,noreferrer");
       return;
     }
     setRememberNavChoice(Boolean(preferredNavApp));
@@ -6549,6 +6542,152 @@ Facility &amp; Amenity Hours
         </div>
       )}
 
+
+      {/* NAVIGATION APP PICKER (OS-AWARE + DEFAULT MEMORY) */}
+      {navTarget && (() => {
+        const ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "";
+        const isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (typeof navigator !== "undefined" &&
+            navigator.platform === "MacIntel" &&
+            navigator.maxTouchPoints > 1);
+
+        const allOptions = [
+          {
+            id: "google",
+            label: "Google Maps",
+            sub: "Directions, live traffic & Street View",
+            href: getNavAppUrl("google", navTarget),
+            badgeBg: "bg-emerald-500/15 text-emerald-400 border-emerald-400/30",
+          },
+          {
+            id: "waze",
+            label: "Waze",
+            sub: "Live police, hazards & tournament traffic",
+            href: getNavAppUrl("waze", navTarget),
+            badgeBg: "bg-sky-500/15 text-sky-400 border-sky-400/30",
+          },
+          ...(isIOS
+            ? [
+                {
+                  id: "apple",
+                  label: "Apple Maps",
+                  sub: "Native iOS & CarPlay turn-by-turn",
+                  href: getNavAppUrl("apple", navTarget),
+                  badgeBg: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
+                },
+              ]
+            : []),
+        ];
+
+        const handleSelectNav = (optId) => {
+          try {
+            if (rememberNavChoice) {
+              localStorage.setItem("mrr_preferred_nav", optId);
+              setPreferredNavApp(optId);
+            } else {
+              localStorage.removeItem("mrr_preferred_nav");
+              setPreferredNavApp("");
+            }
+          } catch {}
+          setNavTarget(null);
+          popModalHistory();
+        };
+
+        return (
+          <div
+            onClick={() => {
+              setNavTarget(null);
+              popModalHistory();
+            }}
+            className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={`w-full max-w-sm rounded-[28px] border p-5 shadow-2xl space-y-3.5 ${
+                isLight
+                  ? "bg-white border-slate-200 text-slate-900"
+                  : "bg-[#171A1F] border-white/15 text-zinc-100"
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className={`text-[10px] font-extrabold uppercase tracking-wider ${isLight ? "text-sky-600" : "text-cyan-400"}`}>
+                    Choose Navigation App
+                  </p>
+                  <h3 className="text-base font-extrabold truncate mt-0.5">{navTarget.name}</h3>
+                  <p className={`text-xs truncate mt-0.5 ${isLight ? "text-slate-500" : "text-zinc-400"}`}>
+                    {navTarget.address || `${navTarget.city}, ${navTarget.state}`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNavTarget(null);
+                    popModalHistory();
+                  }}
+                  className={`p-2 rounded-full shrink-0 ${
+                    isLight ? "bg-slate-100 text-slate-600" : "bg-[#272B33] text-zinc-300"
+                  }`}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                {allOptions.map((opt) => (
+                  <a
+                    key={opt.id}
+                    href={opt.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => handleSelectNav(opt.id)}
+                    className={`flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition active:scale-[0.99] ${
+                      isLight
+                        ? "bg-slate-50 hover:bg-slate-100 border-slate-200/90"
+                        : "bg-[#1E2229] hover:bg-[#252A33] border-white/[0.08]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${opt.badgeBg}`}>
+                        <Navigation className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-sm font-extrabold leading-tight">{opt.label}</p>
+                          {preferredNavApp === opt.id && (
+                            <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full ${
+                              isLight ? "bg-sky-100 text-sky-700" : "bg-cyan-400/15 text-cyan-300"
+                            }`}>
+                              Default
+                            </span>
+                          )}
+                        </div>
+                        <p className={`text-[11px] truncate mt-0.5 ${isLight ? "text-slate-500" : "text-zinc-400"}`}>
+                          {opt.sub}
+                        </p>
+                      </div>
+                    </div>
+                    <ExternalLink className={`w-4 h-4 shrink-0 ${isLight ? "text-slate-400" : "text-zinc-500"}`} />
+                  </a>
+                ))}
+              </div>
+
+              <label className={`flex items-center gap-2.5 pt-1 text-xs font-semibold cursor-pointer select-none ${
+                isLight ? "text-slate-600" : "text-zinc-400"
+              }`}>
+                <input
+                  type="checkbox"
+                  checked={rememberNavChoice}
+                  onChange={(e) => setRememberNavChoice(e.target.checked)}
+                  className="w-4 h-4 rounded accent-cyan-400"
+                />
+                <span>Always open with my selected app</span>
+              </label>
+            </div>
+          </div>
+        );
+      })()}
 
       </div>
   );
