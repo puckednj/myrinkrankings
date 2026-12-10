@@ -375,7 +375,8 @@ function formatMainCardSheets(rink) {
     /(?:\+|incl\.?|plus|and)?\s*(\d+)\s*(?:studio\/|mini\/|training\/)*(?:training|mini|studio|pond|puddle)/
   );
   const miniCount = miniMatch ? Math.max(1, Number(miniMatch[1])) : 1;
-  return `${regLabel} · ${miniCount} Training`;
+  const miniLabel = miniCount === 1 ? 'Mini Sheet' : 'Mini Sheets';
+  return `${regLabel} · ${miniCount} ${miniLabel}`;
 }
 
 function normalizeFoodTierLabel(rink) {
