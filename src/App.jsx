@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react'
 import {
   supabase } from './supabaseClient';
 import RinkAlertsAndStatusPanel from './components/RinkAlertsAndStatusPanel';
+import { computeConfirmedRinkScore } from './utils/rinkScoring';
 import {
   Search,
   Snowflake,
@@ -197,6 +198,19 @@ const WAZE_CATEGORIES = [
     ],
   },
 ];
+
+const COMPACT_REPORT_SUBCATEGORIES = [
+  { id: 'ice_condition', label: 'Ice Condition', hint: 'Ruts, soft ice, flooding', catId: 'ice' },
+  { id: 'rink_temp', label: 'Rink Temp', hint: 'Freezing, cold, warm/humid', catId: 'temperature' },
+  { id: 'restrooms_rooms', label: 'Restrooms & Rooms', hint: 'Cleanliness, locker rooms', catId: 'restrooms' },
+  { id: 'shop_food', label: 'Pro Shop & Food', hint: 'Sharpening, tape, snack bar', catId: 'pro_shop' },
+  { id: 'stream_monitors', label: 'Stream & Monitors', hint: 'Live stream, display boards', catId: 'streaming' },
+  { id: 'parking_access', label: 'Parking & Access', hint: 'Lot full, paid, ADA/floors', catId: 'operations' },
+  { id: 'water_work', label: 'Water & Work Setup', hint: 'Bottle filler, Wi-Fi, outlets', catId: 'operations' },
+  { id: 'viewing_heaters', label: 'Viewing & Heaters', hint: 'Heated area, heaters, glass', catId: 'temperature' },
+  { id: 'missing_vs_lost', label: 'Not There vs. Not Found', hint: 'Missing amenity vs couldn\'t find', catId: 'operations' },
+];
+
 
 const LABEL_TO_STATE_KEY = (() => {
   const map = {};
@@ -705,6 +719,9 @@ export default function App() {
   const [showHoursModal, setShowHoursModal] = useState(false);
   const [hoursFocus, setHoursFocus] = useState('all');
   const [activeCategory, setActiveCategory] = useState(null);
+  const [reportPillExpanded, setReportPillExpanded] = useState(false);
+  const [selectedSubCatId, setSelectedSubCatId] = useState(null);
+  const [reportThanksMsg, setReportThanksMsg] = useState(null);
   const [expandRinkAlerts, setExpandRinkAlerts] = useState(false);
 
   // Live Reports Modal State
@@ -1788,7 +1805,7 @@ function isOutdoorRink(rink) {
 
         recordCooldown(rink.id, option.id);
         setActiveCategory(null);
-
+        setReportThanksMsg(`Thanks! Logged "${option.label}" for ${rink.name}.`);
         if (option.matDelta > 0) {
           showToast(
             isNowVerified
@@ -1848,7 +1865,7 @@ function isOutdoorRink(rink) {
 
         recordCooldown(rink.id, option.id);
         setActiveCategory(null);
-
+        setReportThanksMsg(`Thanks! Logged "${option.label}" for ${rink.name}.`);
         showToast(
           shouldDowngrade
             ? `✓ Confirmed (${nextConfirms}/${SHOP_ESSENTIALS_THRESHOLD}): Updated to Sharpening & Essentials Only (-3 pts).`
@@ -1885,6 +1902,7 @@ function isOutdoorRink(rink) {
 
         recordCooldown(rink.id, option.id);
         setActiveCategory(null);
+        setReportThanksMsg(`Thanks! Confirmed "${option.label}" for ${rink.name}.`);
         showToast(`Status confirmed (${nextCount} parents).`);
         await fetchData();
         return;
@@ -1938,9 +1956,9 @@ function isOutdoorRink(rink) {
       }
 
       recordCooldown(rink.id, option.id);
-      setActiveCategory(null);
-
-      if (isPerm) {
+        setActiveCategory(null);
+        setReportThanksMsg(`Thanks! Reported "${option.label}" for ${rink.name}.`);
+        if (isPerm) {
         showToast(`Permanent closure flagged for Admin review (-3 pt hold applied).`);
       } else if (conflictingAlerts.length > 0) {
         showToast(`Status updated to "${option.label}" (${netScoreDelta > 0 ? `+${netScoreDelta}` : netScoreDelta} pts).`);
@@ -2628,6 +2646,8 @@ function isOutdoorRink(rink) {
     setSelectedRink(null);
     setShowHoursModal(false);
     setActiveCategory(null);
+    setReportPillExpanded(false);
+    setReportThanksMsg(null);
     setExpandRinkAlerts(false);
     setExpandRinkSessions(false);
     setDragOffset({ x: 0, y: 0 });
@@ -4717,209 +4737,286 @@ function isOutdoorRink(rink) {
                   );
                 })}
               </div>
-            </div>
 
-            {/* WAZE-STYLE 6-CATEGORY REPORT & UPDATE ENGINE */}
-            <div
-              className={`rounded-[24px] p-4 space-y-3.5 border ${
-                isLight
-                  ? 'bg-white border-slate-200 shadow-sm'
-                  : 'bg-[#0F1114] border-white/[0.07] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)]'
-              }`}
-            >
-              {!activeCategory ? (
-                <>
-                  <div className="flex items-center justify-between">
-                    <h3
-                      className={`text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${
-                        isLight ? 'text-sky-800' : 'text-cyan-300'
-                      }`}
-                    >
-                      <Flame className="w-4 h-4 text-amber-500" /> At This Rink? Tap a Category to Report
-                    </h3>
-                    <span className={`text-[11px] font-medium ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
-                      Waze-style 2-tap pulse
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    {WAZE_CATEGORIES.map((cat) => {
-                      const IconComp = cat.icon;
-                      return (
-                        <button
-                          key={cat.id}
-                          onClick={() => setActiveCategory(cat)}
-                          className={`text-left active:scale-[0.98] rounded-2xl p-3 transition-all space-y-1.5 border ${
-                            isLight
-                              ? 'bg-slate-50/80 hover:bg-slate-100 border-slate-200/90 hover:border-sky-400'
-                              : 'bg-gradient-to-b from-[#1B1E24] to-[#15171C] hover:from-[#232730] hover:to-[#1A1D24] border-white/[0.08] hover:border-cyan-400/35'
-                          }`}
-                        >
-                          <div
-                            className={`w-8 h-8 rounded-xl border flex items-center justify-center ${
-                              isLight ? cat.accentLight : cat.accentDark
-                            }`}
-                          >
-                            <IconComp className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <p
-                              className={`text-xs font-extrabold ${
-                                isLight ? 'text-slate-900' : 'text-white'
-                              }`}
-                            >
-                              {cat.title}
-                            </p>
-                            <p
-                              className={`text-[10px] leading-tight mt-0.5 ${
-                                isLight ? 'text-slate-500' : 'text-zinc-400'
-                              }`}
-                            >
-                              {cat.subtitle}
-                            </p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <div className="space-y-3">
-                  <div
-                    className={`flex items-center justify-between border-b pb-2.5 ${
-                      isLight ? 'border-slate-200' : 'border-white/[0.07]'
+              <div className="w-full flex items-center justify-end pt-1">
+                <div className="relative w-fit shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReportPillExpanded((prev) => {
+                        const next = !prev;
+                        if (!next) {
+                          setActiveCategory(null);
+                          setReportThanksMsg(null);
+                        }
+                        return next;
+                      });
+                    }}
+                    className={`w-fit shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all border ${
+                      isLight
+                        ? 'bg-sky-600 hover:bg-sky-700 text-white border-sky-700 shadow-sm'
+                        : 'bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border-cyan-400/40'
                     }`}
                   >
-                    <button
-                      onClick={() => setActiveCategory(null)}
-                      className={`inline-flex items-center gap-1 text-xs font-extrabold ${
-                        isLight ? 'text-sky-700 hover:text-sky-600' : 'text-cyan-300 hover:text-cyan-200'
-                      }`}
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span>All Categories</span>
-                    </button>
-                    <span className={`text-xs font-extrabold ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                      {activeCategory.title}
-                    </span>
-                  </div>
+                    <Flame className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Report Rink Update</span>
+                    {reportPillExpanded && <span className="text-[10px] opacity-80">Close</span>}
+                  </button>
 
-                  {activeCategory.showPostedHoursNote && (
+                  {reportPillExpanded && (
                     <div
-                      className={`rounded-2xl px-3.5 py-2.5 text-[11px] flex items-start gap-2 border ${
+                      role="dialog"
+                      aria-label="Report Rink Update"
+                      className={`absolute right-0 top-full mt-2 z-30 w-[min(22rem,calc(100vw-3rem))] rounded-2xl p-3.5 space-y-3 border shadow-2xl ${
                         isLight
-                          ? 'bg-sky-50 border-sky-200 text-sky-900'
-                          : 'bg-sky-950/40 border-sky-400/25 text-sky-200'
+                          ? 'bg-white border-slate-200 text-slate-900'
+                          : 'bg-[#14171D] border-cyan-400/30 text-zinc-100'
                       }`}
                     >
-                      <Info
-                        className={`w-4 h-4 shrink-0 mt-0.5 ${
-                          isLight ? 'text-sky-600' : 'text-sky-300'
+                      <div
+                        className={`flex items-center justify-between gap-2 pb-2 border-b ${
+                          isLight ? 'border-slate-100' : 'border-white/[0.08]'
                         }`}
-                      />
-                      <div>
-                        <strong>Facility Pro Shop Info:</strong> {selectedRink.pro_shop_status}.{' '}
-                        <span className="opacity-90">
-                          If it’s an early game before normal shop hours, use the neutral{' '}
-                          <strong>0 pt info tag</strong> below instead of reporting it closed.
-                        </span>
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="space-y-2">
-                    {activeCategory.options.map((opt) => {
-                      const minsLeft = getRemainingCooldownMins(selectedRink.id, opt.id);
-                      const onCooldown = minsLeft > 0;
-                      const alreadyActive = alerts.some(
-                        (al) =>
-                          al.rink_id === selectedRink.id &&
-                          parseAlertMeta(al).cleanLabel.toLowerCase() === opt.label.toLowerCase()
-                      );
-
-                      let pillStyle = isLight
-                        ? 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-900'
-                        : 'bg-[#1D2026] hover:bg-[#262A33] border-white/[0.09] text-zinc-100';
-                      let badgeText = '';
-                      let badgeColor = isLight ? 'text-slate-700' : 'text-zinc-300';
-
-                      if (opt.type === 'issue') {
-                        pillStyle = isLight
-                          ? 'bg-rose-50/70 hover:bg-rose-100/70 border-rose-200 text-slate-900'
-                          : 'bg-[#221B1E] hover:bg-[#2C2126] border-rose-400/25 text-zinc-100';
-                        badgeText = alreadyActive ? 'Active · Confirm' : 'Report Issue';
-                        badgeColor = alreadyActive
-                          ? isLight
-                            ? 'text-amber-700'
-                            : 'text-amber-300'
-                          : isLight
-                          ? 'text-rose-600'
-                          : 'text-rose-400';
-                      } else if (opt.type === 'info' || opt.type === 'facility_fact' || opt.type === 'shop_tier_fact') {
-                        pillStyle = isLight
-                          ? 'bg-sky-50/80 hover:bg-sky-100/80 border-sky-200 text-sky-950'
-                          : 'bg-[#182026] hover:bg-[#1E2932] border-sky-400/25 text-sky-100';
-                        badgeText =
-                          opt.type === 'facility_fact'
-                            ? `${Number(selectedRink.corner_mats_confirmations) || 0}/${CORNER_MATS_THRESHOLD} Verified`
-                            : opt.type === 'shop_tier_fact'
-                            ? `${Number(selectedRink.shop_essentials_confirmations) || 0}/${SHOP_ESSENTIALS_THRESHOLD} Confirms`
-                            : 'Info Note';
-                        badgeColor = isLight ? 'text-sky-700' : 'text-sky-300';
-                      } else if (opt.type === 'positive') {
-                        pillStyle = isLight
-                          ? 'bg-emerald-50/80 hover:bg-emerald-100/80 border-emerald-200 text-emerald-950'
-                          : 'bg-[#182320] hover:bg-[#1E2E2A] border-emerald-400/25 text-emerald-100';
-                        badgeText = 'Positive Pulse';
-                        badgeColor = isLight ? 'text-emerald-700' : 'text-emerald-400';
-                      } else if (opt.type === 'permanent') {
-                        pillStyle = isLight
-                          ? 'bg-rose-100/80 hover:bg-rose-200/70 border-rose-300 text-rose-950'
-                          : 'bg-rose-950/40 hover:bg-rose-950/60 border-rose-500/35 text-rose-200';
-                        badgeText = 'Flag Permanent';
-                        badgeColor = isLight ? 'text-rose-700' : 'text-rose-300';
-                      }
-
-                      return (
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs font-extrabold truncate">Report Rink Update</p>
+                          <p className={`text-[10px] truncate ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
+                            Pick a quick tag for {selectedRink.name}
+                          </p>
+                        </div>
                         <button
-                          key={opt.id}
-                          disabled={busyAction || onCooldown}
-                          onClick={() => handleWazeOptionTap(selectedRink, activeCategory, opt)}
-                          className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-left text-xs font-bold transition-all active:scale-[0.99] ${
-                            onCooldown
-                              ? isLight
-                                ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
-                                : 'bg-[#14161A] border-white/[0.04] text-zinc-500 cursor-not-allowed'
-                              : pillStyle
+                          type="button"
+                          onClick={() => {
+                            setReportPillExpanded(false);
+                            setActiveCategory(null);
+                            setReportThanksMsg(null);
+                          }}
+                          className={`text-[11px] font-bold px-2 py-1 rounded-lg border shrink-0 ${
+                            isLight
+                              ? 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                              : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] text-zinc-300'
                           }`}
                         >
-                          <span className="flex items-center gap-2">
-                            {(opt.type === 'info' || opt.type === 'facility_fact' || opt.type === 'shop_tier_fact') && (
-                              <Info
-                                className={`w-3.5 h-3.5 shrink-0 ${
-                                  isLight ? 'text-sky-600' : 'text-sky-400'
-                                }`}
-                              />
-                            )}
-                            {opt.type === 'permanent' && (
-                              <Ban
-                                className={`w-3.5 h-3.5 shrink-0 ${
-                                  isLight ? 'text-rose-600' : 'text-rose-400'
-                                }`}
-                              />
-                            )}
-                            <span>{opt.label}</span>
-                          </span>
-                          <span className={`font-mono-score font-extrabold shrink-0 ${badgeColor}`}>
-                            {onCooldown ? `Wait ${minsLeft}m` : badgeText}
-                          </span>
+                          Done
                         </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                      </div>
+
+                      {reportThanksMsg && (
+                        <div
+                          className={`rounded-xl p-3 border space-y-2 ${
+                            isLight
+                              ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                              : 'bg-emerald-500/15 border-emerald-400/35 text-emerald-100'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-extrabold">Thanks!</span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">
+                              Update Sent
+                            </span>
+                          </div>
+                          <p className="text-[11px] leading-snug opacity-95">{reportThanksMsg}</p>
+                          <div className="flex items-center justify-end gap-2 pt-0.5">
+                            <button
+                              type="button"
+                              onClick={() => setReportThanksMsg(null)}
+                              className={`text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${
+                                isLight
+                                  ? 'bg-white hover:bg-emerald-100/60 border-emerald-300 text-emerald-900'
+                                  : 'bg-emerald-400/15 hover:bg-emerald-400/25 border-emerald-400/30 text-emerald-200'
+                              }`}
+                            >
+                              Report Another
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setReportPillExpanded(false);
+                                setActiveCategory(null);
+                                setReportThanksMsg(null);
+                              }}
+                              className={`text-[11px] font-extrabold px-2.5 py-1 rounded-lg ${
+                                isLight
+                                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                                  : 'bg-emerald-400 text-slate-950 hover:bg-emerald-300'
+                              }`}
+                            >
+                              Close
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {!reportThanksMsg && (!activeCategory ? (
+                        <div className="grid grid-cols-3 gap-1.5 max-h-64 overflow-y-auto pr-0.5">
+                          {COMPACT_REPORT_SUBCATEGORIES.map((sub) => {
+                            const matchedCat =
+                              WAZE_CATEGORIES.find((c) => c.id === sub.catId) || WAZE_CATEGORIES[0];
+                            return (
+                              <button
+                                key={sub.id}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedSubCatId(sub.id);
+                                  setActiveCategory(matchedCat);
+                                }}
+                                className={`text-left rounded-xl px-2.5 py-2 border transition-all ${
+                                  isLight
+                                    ? 'bg-slate-50 hover:bg-sky-50 border-slate-200 hover:border-sky-300'
+                                    : 'bg-[#1B1F28] hover:bg-[#232936] border-white/[0.08] hover:border-cyan-400/40'
+                                }`}
+                              >
+                                <p className={`text-[11px] font-extrabold leading-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                                  {sub.label}
+                                </p>
+                                <p className={`text-[9.5px] leading-tight mt-0.5 truncate ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
+                                  {sub.hint}
+                                </p>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="space-y-2.5 max-h-72 overflow-y-auto pr-0.5">
+                          <div
+                            className={`flex items-center justify-between border-b pb-2 ${
+                              isLight ? 'border-slate-200' : 'border-white/[0.07]'
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setActiveCategory(null)}
+                              className={`inline-flex items-center gap-1 text-xs font-extrabold ${
+                                isLight ? 'text-sky-700 hover:text-sky-600' : 'text-cyan-300 hover:text-cyan-200'
+                              }`}
+                            >
+                              <ChevronLeft className="w-4 h-4" />
+                              <span>All Categories</span>
+                            </button>
+                            <span className={`text-xs font-extrabold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                              {activeCategory.title}
+                            </span>
+                          </div>
+
+                          {activeCategory.showPostedHoursNote && (
+                            <div
+                              className={`rounded-xl px-3 py-2 text-[11px] flex items-start gap-2 border ${
+                                isLight
+                                  ? 'bg-sky-50 border-sky-200 text-sky-900'
+                                  : 'bg-sky-950/40 border-sky-400/25 text-sky-200'
+                              }`}
+                            >
+                              <Info
+                                className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                                  isLight ? 'text-sky-600' : 'text-sky-300'
+                                }`}
+                              />
+                              <div>
+                                <strong>Pro Shop Info:</strong> {selectedRink.pro_shop_status}.{' '}
+                                <span className="opacity-90">
+                                  Early game before shop hours? Use the <strong>0 pt info tag</strong> instead of closed.
+                                </span>
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="space-y-1.5">
+                            {activeCategory.options.map((opt) => {
+                              const minsLeft = getRemainingCooldownMins(selectedRink.id, opt.id);
+                              const onCooldown = minsLeft > 0;
+                              const alreadyActive = alerts.some(
+                                (al) =>
+                                  al.rink_id === selectedRink.id &&
+                                  parseAlertMeta(al).cleanLabel.toLowerCase() === opt.label.toLowerCase()
+                              );
+
+                              let pillStyle = isLight
+                                ? 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-900'
+                                : 'bg-[#1D2026] hover:bg-[#262A33] border-white/[0.09] text-zinc-100';
+                              let badgeText = '';
+                              let badgeColor = isLight ? 'text-slate-700' : 'text-zinc-300';
+
+                              if (opt.type === 'issue') {
+                                pillStyle = isLight
+                                  ? 'bg-rose-50/70 hover:bg-rose-100/70 border-rose-200 text-slate-900'
+                                  : 'bg-[#221B1E] hover:bg-[#2C2126] border-rose-400/25 text-zinc-100';
+                                badgeText = alreadyActive ? 'Active ? Confirm' : 'Report Issue';
+                                badgeColor = alreadyActive
+                                  ? isLight
+                                    ? 'text-amber-700'
+                                    : 'text-amber-300'
+                                  : isLight
+                                  ? 'text-rose-600'
+                                  : 'text-rose-400';
+                              } else if (opt.type === 'info' || opt.type === 'facility_fact' || opt.type === 'shop_tier_fact') {
+                                pillStyle = isLight
+                                  ? 'bg-sky-50/80 hover:bg-sky-100/80 border-sky-200 text-sky-950'
+                                  : 'bg-[#182026] hover:bg-[#1E2932] border-sky-400/25 text-sky-100';
+                                badgeText =
+                                  opt.type === 'facility_fact'
+                                    ? `${Number(selectedRink.corner_mats_confirmations) || 0}/${CORNER_MATS_THRESHOLD} Verified`
+                                    : opt.type === 'shop_tier_fact'
+                                    ? `${Number(selectedRink.shop_essentials_confirmations) || 0}/${SHOP_ESSENTIALS_THRESHOLD} Confirms`
+                                    : 'Info Note';
+                                badgeColor = isLight ? 'text-sky-700' : 'text-sky-300';
+                              } else if (opt.type === 'positive') {
+                                pillStyle = isLight
+                                  ? 'bg-emerald-50/80 hover:bg-emerald-100/80 border-emerald-200 text-emerald-950'
+                                  : 'bg-[#182320] hover:bg-[#1E2E2A] border-emerald-400/25 text-emerald-100';
+                                badgeText = 'Positive Pulse';
+                                badgeColor = isLight ? 'text-emerald-700' : 'text-emerald-400';
+                              } else if (opt.type === 'permanent') {
+                                pillStyle = isLight
+                                  ? 'bg-rose-100/80 hover:bg-rose-200/70 border-rose-300 text-rose-950'
+                                  : 'bg-rose-950/40 hover:bg-rose-950/60 border-rose-500/35 text-rose-200';
+                                badgeText = 'Flag Permanent';
+                                badgeColor = isLight ? 'text-rose-700' : 'text-rose-300';
+                              }
+
+                              return (
+                                <button
+                                  key={opt.id}
+                                  disabled={busyAction || onCooldown}
+                                  onClick={() => handleWazeOptionTap(selectedRink, activeCategory, opt)}
+                                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left text-xs font-bold transition-all active:scale-[0.99] ${
+                                    onCooldown
+                                      ? isLight
+                                        ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
+                                        : 'bg-[#14161A] border-white/[0.04] text-zinc-500 cursor-not-allowed'
+                                      : pillStyle
+                                  }`}
+                                >
+                                  <span className="flex items-center gap-1.5 min-w-0">
+                                    {(opt.type === 'info' || opt.type === 'facility_fact' || opt.type === 'shop_tier_fact') && (
+                                      <Info
+                                        className={`w-3.5 h-3.5 shrink-0 ${
+                                          isLight ? 'text-sky-600' : 'text-sky-400'
+                                        }`}
+                                      />
+                                    )}
+                                    {opt.type === 'permanent' && (
+                                      <Ban
+                                        className={`w-3.5 h-3.5 shrink-0 ${
+                                          isLight ? 'text-rose-600' : 'text-rose-400'
+                                        }`}
+                                      />
+                                    )}
+                                    <span className="truncate">{opt.label}</span>
+                                  </span>
+                                  <span className={`font-mono-score text-[10px] font-extrabold shrink-0 ${badgeColor}`}>
+                                    {onCooldown ? `Wait ${minsLeft}m` : badgeText}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
               )}
+                </div>
             </div>
+
 
             {/* Standardized Rink Bento Stack */}
             {(() => {
@@ -5415,167 +5512,87 @@ function isOutdoorRink(rink) {
                       </div>
                     </div>
 
-                    {/* BOX 2: VIEWING & COMFORT */}
+                    {/* BOX 2: VIEWING, COMFORT & WORK SETUP */}
                     <div className={cardClass}>
                       <div className={headerClass}>
                         <span className="inline-flex items-center gap-1.5">
                           <Eye className="w-4 h-4 shrink-0" /> Viewing &amp; Comfort
                         </span>
                         <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
-                          Spectator Info
+                          Verified {computeConfirmedRinkScore(selectedRink).verified_pct}%
                         </span>
                       </div>
                       <div>
                         <div className={rowClass}>
                           <span className={labelClass}>Rink Temp:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end gap-1.5`}>
-                            {isColdTemp && <span aria-hidden="true">🥶</span>}
-                            {(/hot|sweltering|very warm|stifling/i.test(lowerTemp) || isWarmTemp && /hot|warm/i.test(lowerTemp) && !/mild|comfortable|pleasant|cozy|decent/i.test(lowerTemp)) && (
-                              <span aria-hidden="true">🥵</span>
-                            )}
-                            <span>{cleanTemp}</span>
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Viewing Setup:</span>
-                          <span className={valClass}>
-                            {selectedRink.viewing_comfort || 'Bleachers / rinkside seating'}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Bleacher Setup:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end`}>
-                            <span>{selectedRink.bleacher_setup || 'Bleacher layout varies'}</span>
-                            {(() => {
-                              const count = Number(selectedRink.bleacher_setup_confirmations) || 0;
-                              const threshold = CORNER_MATS_THRESHOLD || 3;
-                              const verified = Boolean(selectedRink.bleacher_setup_verified) || count >= threshold;
-                              return verified ? (
-                                <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                              ) : (
-                                <button
-                                  type="button"
-                                  disabled={busyAction}
-                                  onClick={() =>
-                                    handleConfirmRinkAttribute(selectedRink, {
-                                      countKey: 'bleacher_setup_confirmations',
-                                      verifiedKey: 'bleacher_setup_verified',
-                                      label: 'Bleacher setup',
-                                    })
-                                  }
-                                  className="ml-1.5 text-[11px] font-semibold opacity-75 hover:opacity-100 underline-offset-2 hover:underline"
-                                  title="Confirm bleacher setup"
-                                >
-                                  {count}/{threshold}
-                                </button>
-                              );
-                            })()}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Overhead Bleacher Heaters:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end`}>
-                            <button
-                              type="button"
-                              disabled={busyAction}
-                              onClick={() => handleToggleOverheadHeaters(selectedRink)}
-                              className="underline-offset-2 hover:underline"
-                              title="Toggle or confirm overhead bleacher heaters"
-                            >
-                              {selectedRink.overhead_bleacher_heaters === true
-                                ? 'Overhead heaters'
-                                : selectedRink.overhead_bleacher_heaters === false
-                                ? 'No overhead heaters'
-                                : 'Heater status varies'}
-                            </button>
-                            {(() => {
-                              const count = Number(selectedRink.overhead_bleacher_heaters_confirmations) || 0;
-                              const threshold = CORNER_MATS_THRESHOLD || 3;
-                              const verified = Boolean(selectedRink.overhead_bleacher_heaters_verified) || count >= threshold;
-                              return verified ? (
-                                <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                              ) : (
-                                <button
-                                  type="button"
-                                  disabled={busyAction}
-                                  onClick={() =>
-                                    handleConfirmRinkAttribute(selectedRink, {
-                                      countKey: 'overhead_bleacher_heaters_confirmations',
-                                      verifiedKey: 'overhead_bleacher_heaters_verified',
-                                      label: 'Overhead bleacher heaters',
-                                    })
-                                  }
-                                  className="ml-1.5 text-[11px] font-semibold opacity-75 hover:opacity-100 underline-offset-2 hover:underline"
-                                  title="Confirm overhead bleacher heaters"
-                                >
-                                  {count}/{threshold}
-                                </button>
-                              );
-                            })()}
-                          </span>
+                          <span className={valClass}>{cleanTemp}</span>
                         </div>
                         <div className={rowClass}>
                           <span className={labelClass}>Heated Viewing:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end`}>
-                            <span>{selectedRink.heated_viewing_setup || 'Indoor / lounge view varies'}</span>
-                            {(() => {
-                              const count = Number(selectedRink.heated_viewing_confirmations) || 0;
-                              const threshold = CORNER_MATS_THRESHOLD || 3;
-                              const verified = Boolean(selectedRink.heated_viewing_verified) || count >= threshold;
-                              return verified
-                                ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                                : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                            })()}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Corner Standing Mats:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end`}>
-                            <span>{selectedRink.corner_padded_mats ? 'Padded corner mats' : 'Mat coverage'}</span>
-                            {(() => {
-                              const count = Number(selectedRink.corner_mats_confirmations) || 0;
-                              const threshold = CORNER_MATS_THRESHOLD || 3;
-                              const verified = Boolean(selectedRink.corner_padded_mats) || count >= threshold;
-                              return verified
-                                ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                                : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                            })()}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Glass:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end`}>
-                            <span>{selectedRink.glass_clarity || 'Glass condition'}</span>
-                            {(() => {
-                              const count = Number(selectedRink.glass_confirmations) || 0;
-                              const threshold = CORNER_MATS_THRESHOLD || 3;
-                              const verified = Boolean(selectedRink.glass_verified) || count >= threshold;
-                              return verified
-                                ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                                : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                            })()}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Sightlines:</span>
                           <span className={valClass}>
-                            {selectedRink.sightlines_notes || 'Netting / sightlines vary'}
+                            {selectedRink.viewing_comfort || 'Not confirmed'}
                           </span>
                         </div>
                         <div className={rowClass}>
-                          <span className={labelClass}>Scoreboard:</span>
+                          <span className={labelClass}>Overhead Heaters:</span>
                           <span className={valClass}>
-                            {selectedRink.corner_scoreboard || 'Working / status varies'}
+                            {selectedRink.overhead_bleacher_heaters === true
+                              ? 'Yes'
+                              : selectedRink.overhead_bleacher_heaters === false
+                              ? 'No'
+                              : 'Not confirmed'}
+                          </span>
+                        </div>
+                        <div className={rowClass}>
+                          <span className={labelClass}>Glass &amp; Sightlines:</span>
+                          <span className={valClass}>
+                            {selectedRink.glass_clarity || selectedRink.sightlines_notes || 'Not confirmed'}
+                          </span>
+                        </div>
+                        <div className={rowClass}>
+                          <span className={labelClass}>Sheet Rubber Mats:</span>
+                          <span className={valClass}>
+                            {selectedRink.corner_padded_mats === true
+                              ? 'Yes'
+                              : selectedRink.corner_padded_mats === false
+                              ? 'No'
+                              : 'Not confirmed'}
                           </span>
                         </div>
                         <div className={rowClass}>
                           <span className={labelClass}>Live Stream:</span>
                           <span className={valClass}>
-                            {selectedRink.streaming_provider
-                              ? `${selectedRink.streaming_provider}${
-                                  selectedRink.streaming_status ? ` (${selectedRink.streaming_status})` : ''
-                                }`
-                              : 'None reported'}
+                            {selectedRink.streaming_provider || 'Not confirmed'}
+                          </span>
+                        </div>
+                        <div className={rowClass}>
+                          <span className={labelClass}>Wi-Fi:</span>
+                          <span className={valClass}>
+                            {selectedRink.has_wifi === true
+                              ? 'Yes'
+                              : selectedRink.has_wifi === false
+                              ? 'No'
+                              : 'Not confirmed'}
+                          </span>
+                        </div>
+                        <div className={rowClass}>
+                          <span className={labelClass}>Power Outlets:</span>
+                          <span className={valClass}>
+                            {selectedRink.has_power_outlets === true
+                              ? 'Yes'
+                              : selectedRink.has_power_outlets === false
+                              ? 'No'
+                              : 'Not confirmed'}
+                          </span>
+                        </div>
+                        <div className={rowClass}>
+                          <span className={labelClass}>Work Tables:</span>
+                          <span className={valClass}>
+                            {selectedRink.has_work_tables === true
+                              ? 'Yes'
+                              : selectedRink.has_work_tables === false
+                              ? 'No'
+                              : 'Not confirmed'}
                           </span>
                         </div>
                       </div>
@@ -5588,7 +5605,7 @@ function isOutdoorRink(rink) {
                           <Building2 className="w-4 h-4 shrink-0" /> Facility
                         </span>
                         <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
-                          Operations
+                          {computeConfirmedRinkScore(selectedRink).baseline_score}/100 Baseline
                         </span>
                       </div>
                       <div>
@@ -5597,92 +5614,44 @@ function isOutdoorRink(rink) {
                           <span className={valClass}>{formattedParking}</span>
                         </div>
                         <div className={rowClass}>
-                          <span className={labelClass}>Rubber Flooring:</span>
+                          <span className={labelClass}>Lobby Rubber Floor:</span>
                           <span className={valClass}>
-                            {selectedRink.skate_friendly_floors || 'Baseline pending'}
+                            {selectedRink.skate_friendly_floors || 'Not confirmed'}
                           </span>
                         </div>
                         <div className={rowClass}>
-                          <span className={labelClass}>Gym:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end`}>
-                            <span>
-                              {selectedRink.has_gym || selectedRink.weight_room
-                                ? 'Weights & conditioning'
-                                : selectedRink.gym_status || 'Baseline pending'}
-                            </span>
-                            {(() => {
-                              const count = Number(selectedRink.gym_confirmations) || 0;
-                              const threshold = CORNER_MATS_THRESHOLD || 3;
-                              const verified = Boolean(selectedRink.has_gym || selectedRink.weight_room || selectedRink.gym_verified) || count >= threshold;
-                              return verified
-                                ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                                : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                            })()}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Training:</span>
-                          <span className={`${valClass} inline-flex items-center justify-end`}>
-                            <span>
-                              {selectedRink.has_synthetic_ice || selectedRink.shooting_room
-                                ? 'Synthetic ice / shooting'
-                                : selectedRink.training_status || selectedRink.off_ice_training || 'Baseline pending'}
-                            </span>
-                            {(() => {
-                              const count = Number(selectedRink.training_confirmations) || 0;
-                              const threshold = CORNER_MATS_THRESHOLD || 3;
-                              const verified = Boolean(selectedRink.has_synthetic_ice || selectedRink.shooting_room || selectedRink.training_verified) || count >= threshold;
-                              return verified
-                                ? <span className="ml-1.5 font-bold text-emerald-400" title="Verified">✓</span>
-                                : <span className="ml-1.5 text-[11px] font-semibold opacity-75" title="Confirmations">{count}/{threshold}</span>;
-                            })()}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Restrooms:</span>
+                          <span className={labelClass}>Water Bottle Filler:</span>
                           <span className={valClass}>
-                            {selectedRink.restrooms_status || 'Baseline pending'}
+                            {selectedRink.water_bottle_fillers === true
+                              ? 'Yes'
+                              : selectedRink.water_bottle_fillers === false
+                              ? 'No'
+                              : 'Not confirmed'}
                           </span>
                         </div>
                         <div className={rowClass}>
-                          <span className={labelClass}>Locker Rooms:</span>
+                          <span className={labelClass}>Gym &amp; Training:</span>
                           <span className={valClass}>
-                            {selectedRink.locker_rooms_status || 'Baseline pending'}
+                            {selectedRink.has_gym || selectedRink.weight_room || selectedRink.has_synthetic_ice || selectedRink.shooting_room || selectedRink.off_ice_training
+                              ? [
+                                  (selectedRink.has_gym || selectedRink.weight_room) ? 'Gym' : null,
+                                  (selectedRink.has_synthetic_ice || selectedRink.shooting_room || selectedRink.off_ice_training) ? 'Training' : null,
+                                ].filter(Boolean).join(' + ')
+                              : 'Not confirmed'}
                           </span>
                         </div>
                         <div className={rowClass}>
-                          <span className={labelClass}>Display Monitors:</span>
+                          <span className={labelClass}>Lobby Monitors:</span>
                           <span className={valClass}>{formattedMonitors}</span>
                         </div>
                         <div className={rowClass}>
-                          <span className={labelClass}>Wheelchair Access:</span>
+                          <span className={labelClass}>ADA Access:</span>
                           <span className={valClass}>
-                            {(() => {
-                              const st = (selectedRink.wheelchair_accessible_status || '').toLowerCase();
-                              const base =
-                                st === 'yes'
-                                  ? 'Yes'
-                                  : st === 'partial'
-                                  ? 'Partial'
-                                  : st === 'no'
-                                  ? 'No'
-                                  : 'Unverified';
-                              return selectedRink.wheelchair_notes
-                                ? `${base} — ${selectedRink.wheelchair_notes}`
-                                : base;
-                            })()}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Upkeep:</span>
-                          <span className={valClass}>
-                            {selectedRink.cleanliness_smell || 'Baseline pending'}
-                          </span>
-                        </div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Venue Type:</span>
-                          <span className={valClass}>
-                            {selectedRink.facility_type || 'Commercial'}
+                            {selectedRink.wheelchair_accessible === true || selectedRink.wheelchair_access_verified === true
+                              ? 'Yes'
+                              : selectedRink.wheelchair_accessible === false
+                              ? 'No'
+                              : 'Not confirmed'}
                           </span>
                         </div>
                       </div>
@@ -5764,6 +5733,7 @@ function isOutdoorRink(rink) {
               Close Rink Card
             </button>
           </div>
+        </div>
         </div>
         </DetailSheetErrorBoundary>
       )}
