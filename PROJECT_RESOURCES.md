@@ -18,3 +18,6 @@
 - **Probe cache:** `data/rink_probe_cache.json` stores matched rink slugs (`STATE|rink_name`) across runs.
 - **Supabase local vs. CI keys:** Local `.env.local` uses read/anon credentials (`VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`), where `sessions` writes can return `HTTP 401` (`42501` RLS) locally and are caught gracefully without halting multi-state checks; CI/write runs use service/secret credentials.
 - **Seasonal ice context:** Active high-school hockey season limits open/stick-and-puck ice during peak winter schedules, with higher drop-in session openings expected once high-school seasons wind down into post-season.
+## 4. Latest Verified Run Snapshot
+- **Commit:** `92f20db` (`src/App.jsx` seasonal Stick & Puck note + `PROJECT_RESOURCES.md`).
+- **0-credit collector pass:** `SERPER_MAX_CREDITS_PER_RUN="0"` checked 317 rinks across NJ (48), NY (85), PA (51), CT (46), and MA (87), discovering 4 sessions across 2 rinks and handling local `HTTP 401` (`42501` RLS) skips cleanly.
