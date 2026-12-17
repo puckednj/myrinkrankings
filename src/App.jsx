@@ -3623,6 +3623,7 @@ function isOutdoorRink(rink) {
               </div>
             )}
             {quickFilter === 'STICK_PUCK' && (
+              <div>
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 mt-1.5 border-t border-white/[0.06]">
                 {[
                   { id: 'ALL', label: 'All 14 Days' },
@@ -3669,6 +3670,11 @@ function isOutdoorRink(rink) {
                     {tChip.label}
                   </button>
                 ))}
+              </div>
+           
+              <p className={`text-[11px] leading-snug pt-1.5 ${isLight ? 'text-slate-600' : 'text-zinc-400'}`}>
+                Winter high-school &amp; club schedules tighten drop-in slots now (NJSIAA regular season runs to Mar 7, 2027; MIAA tournament starts Feb 22, 2027), with broader openings as post-season ice frees up.
+              </p>
               </div>
             )}
           </div>
