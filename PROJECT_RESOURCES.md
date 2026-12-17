@@ -21,3 +21,4 @@
 ## 4. Latest Verified Run Snapshot
 - **Commit:** `92f20db` (`src/App.jsx` seasonal Stick & Puck note + `PROJECT_RESOURCES.md`).
 - **0-credit collector pass:** `SERPER_MAX_CREDITS_PER_RUN="0"` checked 317 rinks across NJ (48), NY (85), PA (51), CT (46), and MA (87), discovering 4 sessions across 2 rinks and handling local `HTTP 401` (`42501` RLS) skips cleanly.
+- **Probe cache snapshot:** `data/rink_probe_cache.json` currently has 14 lines after the latest 0-credit multi-state pass.
