@@ -213,23 +213,84 @@ const COMPACT_REPORT_SUBCATEGORIES = [
 
 
 const STEP3_SUBCATEGORY_OPTIONS = {
+  ice: {
+    title: 'Ice Condition',
+    options: [
+      { id: 'ice_rutted', stateKey: 'ice_surface', label: 'Rutted / Slushy / Wet Ice', impact: -3, type: 'issue', ttlHours: 24 },
+      { id: 'ice_zamboni', stateKey: 'zamboni_cut', label: 'Zamboni / Ice Cut Delayed', impact: -2, type: 'issue', ttlHours: 3 },
+      { id: 'ice_fast', stateKey: 'ice_surface', label: 'Fast, Crisp Ice Sheet', impact: 2, type: 'positive', ttlHours: 24 },
+      { id: 'ice_sheet_swap', stateKey: 'sheet_monitor', label: 'Multi-Sheet - Check Monitor', impact: 0, type: 'info', ttlHours: 3 },
+    ],
+  },
+  temp: {
+    title: 'Rink Temp',
+    options: [
+      { id: 'temp_freezing', stateKey: 'arena_temp', label: 'Arena Freezing / Heaters Off', impact: -3, type: 'issue', ttlHours: 24 },
+      { id: 'temp_warm', stateKey: 'arena_temp', label: 'Warm Viewing / Heaters On', impact: 2, type: 'positive', ttlHours: 24 },
+      { id: 'temp_bleachers', stateKey: 'bleacher_crowd', label: 'Bleachers / Standing Room Full', impact: 0, type: 'info', ttlHours: 3 },
+    ],
+  },
+  restrooms: {
+    title: 'Restrooms & Rooms',
+    options: [
+      { id: 'rr_out', stateKey: 'restrooms', label: 'Restroom Out of Order / Flooded', impact: -4, type: 'issue', ttlHours: 24 },
+      { id: 'rr_locker', stateKey: 'locker_rooms', label: 'Locker Room Dirty / No Heat', impact: -3, type: 'issue', ttlHours: 24 },
+      { id: 'rr_clean', stateKey: 'restrooms', label: 'Clean Restrooms & Locker Rooms', impact: 1, type: 'positive', ttlHours: 24 },
+    ],
+  },
+  pro_shop: {
+    title: 'Pro Shop & Food',
+    options: [
+      { id: 'shop_no_sharp', stateKey: 'pro_shop', label: 'No Skate Sharpening Today', impact: -2, type: 'issue', ttlHours: 24 },
+      { id: 'shop_closed_hours', stateKey: 'pro_shop', label: 'Pro Shop Closed (Posted Hours)', impact: -3, type: 'issue', ttlHours: 24 },
+      { id: 'shop_vending_down', stateKey: 'vending', label: '24/7 Gear Vending Empty / Jammed', impact: -2, type: 'issue', ttlHours: 24 },
+      { id: 'ops_snack_info', stateKey: 'snack_bar', label: 'Snack Bar Closed - Vending Only', impact: 0, type: 'info', ttlHours: 3 },
+      { id: 'shop_open', stateKey: 'pro_shop', label: 'Pro Shop & Sharpening Open', impact: 2, type: 'positive', ttlHours: 24 },
+    ],
+  },
+  streaming: {
+    title: 'Stream & Monitors',
+    options: [
+      { id: 'stream_offline', stateKey: 'streaming', label: 'LiveBarn / Stream Offline', impact: -3, type: 'issue', ttlHours: 24 },
+      { id: 'stream_clock', stateKey: 'scoreboard', label: 'Scoreboard / Horn Malfunction', impact: -2, type: 'issue', ttlHours: 24 },
+      { id: 'stream_ok', stateKey: 'streaming', label: 'Stream & Scoreboard Working', impact: 1, type: 'positive', ttlHours: 24 },
+    ],
+  },
+  parking_ada: {
+    title: 'Parking & Access',
+    options: [
+      { id: 'ops_parking', stateKey: 'parking', label: 'Parking Lot Full / Gridlock', impact: -2, type: 'issue', ttlHours: 3 },
+      { id: 'ops_overflow_info', stateKey: 'parking', label: 'Overflow Lot Open - Skip Main Lot', impact: 0, type: 'info', ttlHours: 3 },
+      { id: 'ops_behind', stateKey: 'schedule', label: 'Games Running 30+ Min Behind', impact: -2, type: 'issue', ttlHours: 3 },
+      { id: 'ops_smooth', stateKey: 'schedule', label: 'On Schedule / Smooth Ops', impact: 1, type: 'positive', ttlHours: 3 },
+    ],
+  },
   water_work: {
     title: 'Water & Work Setup',
     options: [
-      { id: 'ww_filler_ok', stateKey: 'water_filler', label: 'Water Bottle Filling Station Working', impact: 0, type: 'info', ttlHours: 24 },
-      { id: 'ww_filler_out', stateKey: 'water_filler', label: 'Water Bottle Filling Station Out / Filter Light', impact: -1, type: 'issue', ttlHours: 24 },
-      { id: 'ww_wifi_ok', stateKey: 'parent_wifi', label: 'Reliable Wi-Fi Available for Parents', impact: 0, type: 'info', ttlHours: 24 },
-      { id: 'ww_outlets_tables', stateKey: 'parent_workspace', label: 'Power Outlets & Work Tables / Counter Available', impact: 0, type: 'info', ttlHours: 24 },
-      { id: 'ww_opt_a_missing', stateKey: 'water_work_opt_a', label: 'Confirmed Missing / Not Here (Flag for Review)', impact: 0, type: 'info', ttlHours: 24 },
-      { id: 'ww_opt_a_hidden', stateKey: 'water_work_opt_a', label: "Couldn't Find It / Hidden ? Check Other Area or Level", impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_filler_ok', stateKey: 'water_filler', label: 'Bottle Filler Working', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_filler_out', stateKey: 'water_filler', label: 'Bottle Filler Out / Filter Light', impact: -1, type: 'issue', ttlHours: 24 },
+      { id: 'ww_wifi_ok', stateKey: 'parent_wifi', label: 'Parent Wi-Fi Working', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_outlets_tables', stateKey: 'parent_workspace', label: 'Outlets & Work Tables Available', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_opt_a_missing', stateKey: 'water_work_opt_a', label: 'Confirmed Missing / Not Here', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_opt_a_hidden', stateKey: 'water_work_opt_a', label: 'Not Found Yet - Check Other Level', impact: 0, type: 'info', ttlHours: 24 },
+    ],
+  },
+  viewing_heaters: {
+    title: 'Viewing & Heaters',
+    options: [
+      { id: 'temp_glass', stateKey: 'viewing_glass', label: 'Foggy / Scratched Viewing Glass', impact: -2, type: 'issue', ttlHours: 24 },
+      { id: 'temp_warm', stateKey: 'arena_temp', label: 'Heated Viewing / Heaters On', impact: 2, type: 'positive', ttlHours: 24 },
+      { id: 'fact_corner_mats_yes', label: 'Padded Mats in Spectator Corners', impact: 0, type: 'facility_fact', matDelta: 1 },
+      { id: 'fact_corner_mats_no', label: 'Bare Concrete in Corners', impact: 0, type: 'facility_fact', matDelta: -1 },
     ],
   },
   missing_vs_lost: {
     title: 'Not There vs. Not Found (Option A)',
     options: [
-      { id: 'opt_a_confirmed_missing', stateKey: 'option_a_discrepancy', label: 'Confirmed Missing / Not Here (Flag Spec for Review)', impact: 0, type: 'info', ttlHours: 24 },
-      { id: 'opt_a_couldnt_find', stateKey: 'option_a_location_tip', label: "Couldn't Find It / Hidden (Check Another Level / Lobby)", impact: 0, type: 'info', ttlHours: 24 },
-      { id: 'opt_a_gym_check', stateKey: 'option_a_gym_training', label: 'Gym / Shooting Room ? Verify Location or Hours', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'opt_a_confirmed_missing', stateKey: 'option_a_discrepancy', label: 'Confirmed Missing / Not Here', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'opt_a_couldnt_find', stateKey: 'option_a_location_tip', label: 'Not Found Yet - Check Other Area', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'opt_a_gym_check', stateKey: 'option_a_gym_training', label: 'Gym / Shooting Room - Check Hours', impact: 0, type: 'info', ttlHours: 24 },
     ],
   },
 };
