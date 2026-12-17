@@ -1377,28 +1377,75 @@ export default function App() {
         validAlerts.push(al);
       });
 
+      const staleBaselineUpdates = [];
       let workingRinks = (rinksRes.data || []).map((r) => {
         const rawRating = String(r.inside_temp_rating || '');
         const cleanedRating = rawRating
-          .replace(/^[\s🥶❄️🧊]+/, '')
+          .replace(/^[\s??????]+/, '')
           .replace(/\s*\([+-]?\d+\s*pts?\)/gi, '')
           .trim();
         const isProperBarn = /proper\s*barn/i.test(cleanedRating);
         const prevPenalty = Number(r.cold_penalty || 0);
+        let nextRink = {
+          ...r,
+          ...(cleanedRating && cleanedRating !== rawRating ? { inside_temp_rating: cleanedRating } : {}),
+        };
+
         if (isProperBarn && prevPenalty < 0) {
           const restorePts = Math.abs(prevPenalty);
-          return {
-            ...r,
+          nextRink = {
+            ...nextRink,
             inside_temp_rating: cleanedRating || 'Proper Barn',
             cold_penalty: 0,
-            base_score: typeof r.base_score === 'number' ? Math.min(100, r.base_score + restorePts) : r.base_score,
-            live_score: typeof r.live_score === 'number' ? Math.min(100, r.live_score + restorePts) : r.live_score,
+            base_score: typeof nextRink.base_score === 'number' ? Math.min(100, nextRink.base_score + restorePts) : nextRink.base_score,
+            live_score: typeof nextRink.live_score === 'number' ? Math.min(100, nextRink.live_score + restorePts) : nextRink.live_score,
           };
         }
-        return cleanedRating && cleanedRating !== rawRating
-          ? { ...r, inside_temp_rating: cleanedRating }
-          : r;
+
+        const rubricScore = computeConfirmedRinkScore(nextRink).baseline_score;
+        const currentBaseline = Number(nextRink.baseline_score);
+        const hasValidCurrentBaseline = Number.isFinite(currentBaseline);
+        const baselineDelta = hasValidCurrentBaseline ? rubricScore - currentBaseline : 0;
+
+        if (!hasValidCurrentBaseline || baselineDelta !== 0) {
+          const currentLive = Number.isFinite(Number(nextRink.live_score))
+            ? Number(nextRink.live_score)
+            : rubricScore;
+          const nextLive = hasValidCurrentBaseline
+            ? Math.max(0, Math.min(100, currentLive + baselineDelta))
+            : rubricScore;
+
+          nextRink = {
+            ...nextRink,
+            baseline_score: rubricScore,
+            live_score: nextLive,
+          };
+
+          if (r.id !== undefined && r.id !== null) {
+            staleBaselineUpdates.push({
+              id: r.id,
+              baseline_score: rubricScore,
+              live_score: nextLive,
+            });
+          }
+        }
+
+        return nextRink;
       });
+
+      if (staleBaselineUpdates.length > 0) {
+        Promise.allSettled(
+          staleBaselineUpdates.map((row) =>
+            supabase
+              .from('rinks')
+              .update({
+                baseline_score: row.baseline_score,
+                live_score: row.live_score,
+              })
+              .eq('id', row.id)
+          )
+        ).catch(() => {});
+      }
 
       if (expiredAlerts.length > 0) {
         const expiredIds = expiredAlerts.map((a) => a.id);
@@ -4934,7 +4981,7 @@ function isOutdoorRink(rink) {
                         <div className="grid grid-cols-3 gap-1.5 max-h-64 overflow-y-auto pr-0.5">
                           {COMPACT_REPORT_SUBCATEGORIES.map((sub) => {
                             const matchedCat =
-                              WAZE_CATEGORIES.find((c) => c.id === sub.catId) || WAZE_CATEGORIES[0];
+                              WAZE_CATEGORIES.find((c) => String(c.id || '').toLowerCase() === String(sub.catId || '').toLowerCase()) || WAZE_CATEGORIES[0];
                             return (
                               <button
                                 key={sub.id}
