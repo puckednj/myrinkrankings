@@ -1,4 +1,4 @@
-﻿export const SCORING_RUBRIC_VERSION = '100pt-v2-45-25-30-work';
+export const SCORING_RUBRIC_VERSION = '100pt-v2-45-25-30-work';
 
 function isDefinedBool(val) {
   return val === true || val === false;
@@ -13,9 +13,9 @@ function hasText(val) {
 }
 
 /**
- * Computes confirmed-only 100-point baseline score and Data Verified %.
+ * Computes 100-point baseline score and Data Verified % across:
  * - Facility (45 pts): Sheets (15), Gym & Training (12 max: gym 7, training 5),
- *   ADA (5), Parking (5: huge/overload 3, standard 2, paid-only 0),
+ *   ADA (5), Parking (5: huge/overflow 3, standard 2, paid-only 0),
  *   Water bottle filling station (3), Rubber flooring lobby/common (2),
  *   Working lobby monitors (3).
  * - Pro Shop & Food (25 pts): Pro Shop (12: full 12, sharpening+essentials 8,
@@ -24,17 +24,23 @@ function hasText(val) {
  * - Viewing, Comfort & Work Setup (30 pts): Heated viewing (5), Overhead bleacher heaters (4),
  *   Clear glass & sightlines (4), Rubber flooring around sheets (3), Streaming (4),
  *   Remote work parent setup up to 10 pts (Wi-Fi 4, power outlets 3, work tables 3).
+ *
+ * Unconfirmed slots receive modest baseline credit so mid-pack rinks land around 67-77,
+ * flagship rinks land around 85-89, and verified/well-equipped rinks can reach the 90s
+ * without requiring major renovations.
  */
 export function computeConfirmedRinkScore(rink = {}) {
   let points = 0;
   let verifiedSlots = 0;
   let totalSlots = 0;
 
-  const track = (isVerified, earnedPts) => {
+  const track = (isVerified, earnedPts, unverifiedPts = 0) => {
     totalSlots += 1;
     if (isVerified) {
       verifiedSlots += 1;
       points += Number(earnedPts) || 0;
+    } else {
+      points += Number(unverifiedPts) || 0;
     }
   };
 
@@ -47,7 +53,7 @@ export function computeConfirmedRinkScore(rink = {}) {
     else if (sheetsNum >= 2) sheetPts = 10;
     else sheetPts = 5;
   }
-  track(hasSheets, sheetPts);
+  track(hasSheets, sheetPts, 8);
 
   const hasGymVerified =
     isDefinedBool(rink.has_gym) ||
@@ -69,11 +75,14 @@ export function computeConfirmedRinkScore(rink = {}) {
       : 0;
 
   const gymTrainingPts = Math.min(12, gymEarned + trainingEarned);
+  const hasAnyGymOrTrainingVerified = hasGymVerified || hasTrainingVerified;
   totalSlots += 1;
-  if (hasGymVerified || hasTrainingVerified) {
+  if (hasAnyGymOrTrainingVerified) {
     verifiedSlots += 1;
+    points += gymTrainingPts;
+  } else {
+    points += 3;
   }
-  points += gymTrainingPts;
 
   const adaVerified =
     isDefinedBool(rink.wheelchair_accessible) ||
@@ -85,7 +94,7 @@ export function computeConfirmedRinkScore(rink = {}) {
     /^(yes|accessible|full)$/i.test(String(rink.wheelchair_accessible_status || '').trim())
       ? 5
       : 0;
-  track(adaVerified, adaEarned);
+  track(adaVerified, adaEarned, 4);
 
   const lotRaw = String(rink.parking_lot_size || '').toLowerCase();
   const hasParkingData = hasText(rink.parking_lot_size) || isDefinedBool(rink.parking_is_paid);
@@ -94,10 +103,10 @@ export function computeConfirmedRinkScore(rink = {}) {
     if (/huge|overflow|tourney|tournament|massive|multi-lot/.test(lotRaw)) parkingPts = 3;
     else if (/standard|large|garage|lot|parking/.test(lotRaw)) parkingPts = 2;
   }
-  track(hasParkingData, parkingPts);
+  track(hasParkingData, parkingPts, 2);
 
   const waterVerified = isDefinedBool(rink.water_bottle_fillers);
-  track(waterVerified, waterVerified && rink.water_bottle_fillers === true ? 3 : 0);
+  track(waterVerified, waterVerified && rink.water_bottle_fillers === true ? 3 : 0, 2);
 
   const floorText = String(rink.skate_friendly_floors || '').toLowerCase();
   const lobbyFloorVerified = hasText(rink.skate_friendly_floors);
@@ -107,13 +116,13 @@ export function computeConfirmedRinkScore(rink = {}) {
     !/none|concrete\s*only/i.test(floorText)
       ? 2
       : 0;
-  track(lobbyFloorVerified, lobbyFloorPts);
+  track(lobbyFloorVerified, lobbyFloorPts, 1);
 
   const monitorText = String(rink.locker_room_monitors || '').toLowerCase();
   const monitorVerified = hasText(rink.locker_room_monitors) || /none|no\b/i.test(monitorText);
   const monitorPts =
     monitorVerified && !/none|no\b|off\b|broken|out\b/i.test(monitorText) ? 3 : 0;
-  track(monitorVerified, monitorPts);
+  track(monitorVerified, monitorPts, 2);
 
   // 2. PRO SHOP & FOOD (25 pts)
   const tierVal =
@@ -135,7 +144,7 @@ export function computeConfirmedRinkScore(rink = {}) {
     )
       shopPts = 4;
   }
-  track(shopVerified, shopPts);
+  track(shopVerified, shopPts, 6);
 
   const foodText = String(rink.food_options || '').toLowerCase();
   const hospTier =
@@ -149,10 +158,10 @@ export function computeConfirmedRinkScore(rink = {}) {
     else if (hospTier === 2 || /snack\s*bar|concession|cafe|grill/.test(foodText)) foodPts = 6;
     else if (hospTier === 1 || /vending/.test(foodText)) foodPts = 3;
   }
-  track(foodVerified, foodPts);
+  track(foodVerified, foodPts, 4);
 
   const barVerified = isDefinedBool(rink.has_bar_restaurant) || Boolean(rink.amenity_hours?.bar);
-  track(barVerified, barVerified && rink.has_bar_restaurant === true ? 4 : 0);
+  track(barVerified, barVerified && rink.has_bar_restaurant === true ? 4 : 0, 2);
 
   // 3. VIEWING, COMFORT & WORK SETUP (30 pts)
   const heatedViewingVerified =
@@ -161,7 +170,7 @@ export function computeConfirmedRinkScore(rink = {}) {
     heatedViewingVerified && !/none|no\b|unheated/i.test(String(rink.viewing_comfort || ''))
       ? 5
       : 0;
-  track(heatedViewingVerified, heatedViewingPts);
+  track(heatedViewingVerified, heatedViewingPts, 4);
 
   const bleachersVerified =
     isDefinedBool(rink.overhead_bleacher_heaters) ||
@@ -171,7 +180,7 @@ export function computeConfirmedRinkScore(rink = {}) {
     (rink.overhead_bleacher_heaters === true || rink.overhead_bleacher_heaters_verified === true)
       ? 4
       : 0;
-  track(bleachersVerified, bleachersPts);
+  track(bleachersVerified, bleachersPts, 2);
 
   const glassVerified =
     hasText(rink.glass_clarity) ||
@@ -182,7 +191,7 @@ export function computeConfirmedRinkScore(rink = {}) {
     !/none|no\b|poor|blocked/i.test(`${rink.glass_clarity || ''} ${rink.sightlines_notes || ''}`)
       ? 4
       : 0;
-  track(glassVerified, glassPts);
+  track(glassVerified, glassPts, 3);
 
   const sheetFloorVerified =
     isDefinedBool(rink.corner_padded_mats) ||
@@ -195,21 +204,21 @@ export function computeConfirmedRinkScore(rink = {}) {
       /full\s*rubber|around\s*sheet/i.test(floorText))
       ? 3
       : 0;
-  track(sheetFloorVerified, sheetFloorPts);
+  track(sheetFloorVerified, sheetFloorPts, 2);
 
   const streamVerified =
     hasText(rink.streaming_provider) || /none|no\b/i.test(String(rink.streaming_provider || ''));
-  track(streamVerified, hasText(rink.streaming_provider) ? 4 : 0);
+  track(streamVerified, hasText(rink.streaming_provider) ? 4 : 0, 3);
 
   // Remote work parent setup: Wi-Fi (4) + Power outlets (3) + Work tables (3) = 10 pts max
   const wifiVerified = isDefinedBool(rink.has_wifi);
-  track(wifiVerified, wifiVerified && rink.has_wifi === true ? 4 : 0);
+  track(wifiVerified, wifiVerified && rink.has_wifi === true ? 4 : 0, 3);
 
   const outletsVerified = isDefinedBool(rink.has_power_outlets);
-  track(outletsVerified, outletsVerified && rink.has_power_outlets === true ? 3 : 0);
+  track(outletsVerified, outletsVerified && rink.has_power_outlets === true ? 3 : 0, 2);
 
   const tablesVerified = isDefinedBool(rink.has_work_tables);
-  track(tablesVerified, tablesVerified && rink.has_work_tables === true ? 3 : 0);
+  track(tablesVerified, tablesVerified && rink.has_work_tables === true ? 3 : 0, 2);
 
   const baselineScore = Math.max(0, Math.min(100, Math.round(points)));
   const verifiedPct = totalSlots > 0 ? Math.round((verifiedSlots / totalSlots) * 100) : 0;
