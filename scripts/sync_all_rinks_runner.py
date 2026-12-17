@@ -9,6 +9,7 @@ REGIONS_AND_COLLECTORS = {
         "scripts/collect_bridgewater.py",
         "scripts/collect_proskate.py",
         "scripts/collect_nj_network.py",
+        "scripts/collect_multi_state.py",
     ],
 }
 

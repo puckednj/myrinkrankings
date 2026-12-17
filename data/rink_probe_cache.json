@@ -1,0 +1,14 @@
+{
+  "NJ|hollydell ice arena": {
+    "last_hit_utc": "2026-12-17T17:09:19.676254+00:00",
+    "rink": "Hollydell Ice Arena",
+    "slug": "hollydell",
+    "state": "NJ"
+  },
+  "PA|iceworks skating complex": {
+    "last_hit_utc": "2026-12-17T17:09:19.676254+00:00",
+    "rink": "IceWorks Skating Complex",
+    "slug": "iceworks",
+    "state": "PA"
+  }
+}

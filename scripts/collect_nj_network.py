@@ -567,7 +567,7 @@ def fetch_redbank():
                 continue
             fp = f"redbank-open-hockey-{sdate}-12:00"
             events.append({
-                "unique_fingerprint": fp, "session_type": "open_hockey",
+                "unique_fingerprint": fp, "session_type": "Open Hockey",
                 "title": "Adult Open Hockey (Rink 1)", "session_date": sdate,
                 "start_time": "12:00:00", "end_time": "14:00:00", "cost": None,
                 "cost_notes": "Confirm drop-in fee at rink", "registration_required": False,
@@ -617,7 +617,6 @@ def _fetch_supabase_rinks() -> list[dict]:
     return []
 
 def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
-    return 0
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
