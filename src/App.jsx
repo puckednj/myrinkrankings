@@ -212,6 +212,28 @@ const COMPACT_REPORT_SUBCATEGORIES = [
 ];
 
 
+const STEP3_SUBCATEGORY_OPTIONS = {
+  water_work: {
+    title: 'Water & Work Setup',
+    options: [
+      { id: 'ww_filler_ok', stateKey: 'water_filler', label: 'Water Bottle Filling Station Working', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_filler_out', stateKey: 'water_filler', label: 'Water Bottle Filling Station Out / Filter Light', impact: -1, type: 'issue', ttlHours: 24 },
+      { id: 'ww_wifi_ok', stateKey: 'parent_wifi', label: 'Reliable Wi-Fi Available for Parents', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_outlets_tables', stateKey: 'parent_workspace', label: 'Power Outlets & Work Tables / Counter Available', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_opt_a_missing', stateKey: 'water_work_opt_a', label: 'Confirmed Missing / Not Here (Flag for Review)', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'ww_opt_a_hidden', stateKey: 'water_work_opt_a', label: "Couldn't Find It / Hidden ? Check Other Area or Level", impact: 0, type: 'info', ttlHours: 24 },
+    ],
+  },
+  missing_vs_lost: {
+    title: 'Not There vs. Not Found (Option A)',
+    options: [
+      { id: 'opt_a_confirmed_missing', stateKey: 'option_a_discrepancy', label: 'Confirmed Missing / Not Here (Flag Spec for Review)', impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'opt_a_couldnt_find', stateKey: 'option_a_location_tip', label: "Couldn't Find It / Hidden (Check Another Level / Lobby)", impact: 0, type: 'info', ttlHours: 24 },
+      { id: 'opt_a_gym_check', stateKey: 'option_a_gym_training', label: 'Gym / Shooting Room ? Verify Location or Hours', impact: 0, type: 'info', ttlHours: 24 },
+    ],
+  },
+};
+
 const LABEL_TO_STATE_KEY = (() => {
   const map = {};
   WAZE_CATEGORIES.forEach((cat) => {
@@ -4894,7 +4916,7 @@ function isOutdoorRink(rink) {
                               <span>All Categories</span>
                             </button>
                             <span className={`text-xs font-extrabold ${isLight ? 'text-slate-900' : 'text-white'}`}>
-                              {activeCategory.title}
+                              {STEP3_SUBCATEGORY_OPTIONS[selectedSubCatId]?.title || activeCategory.title}
                             </span>
                           </div>
 
@@ -4921,7 +4943,7 @@ function isOutdoorRink(rink) {
                           )}
 
                           <div className="space-y-1.5">
-                            {activeCategory.options.map((opt) => {
+                            {(STEP3_SUBCATEGORY_OPTIONS[selectedSubCatId]?.options || activeCategory.options).map((opt) => {
                               const minsLeft = getRemainingCooldownMins(selectedRink.id, opt.id);
                               const onCooldown = minsLeft > 0;
                               const alreadyActive = alerts.some(
@@ -5521,11 +5543,6 @@ function isOutdoorRink(rink) {
                         <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-400' : 'text-zinc-500'}`}>
                           Verified {computeConfirmedRinkScore(selectedRink).verified_pct}%
                         </span>
-                      </div>
-                      <div>
-                        <div className={rowClass}>
-                          <span className={labelClass}>Rink Temp:</span>
-                          <span className={valClass}>{cleanTemp}</span>
                         </div>
                         <div className={rowClass}>
                           <span className={labelClass}>Heated Viewing:</span>
@@ -5656,7 +5673,6 @@ function isOutdoorRink(rink) {
                         </div>
                       </div>
                     </div>
-                  </div>
                 </div>
               );
             })()}

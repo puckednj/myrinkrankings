@@ -70,7 +70,7 @@ export function computeConfirmedRinkScore(rink = {}) {
 
   const gymTrainingPts = Math.min(12, gymEarned + trainingEarned);
   totalSlots += 1;
-  if (hasGymVerified && hasTrainingVerified) {
+  if (hasGymVerified || hasTrainingVerified) {
     verifiedSlots += 1;
   }
   points += gymTrainingPts;
