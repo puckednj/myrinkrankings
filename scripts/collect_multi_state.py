@@ -221,6 +221,101 @@ def _probe_daysmart_slug(slug: str, rink_name: str, now: datetime) -> list[dict]
 
 
 
+
+def probe_finnly_activityitemv2(url: str, rink_name: str, now: datetime) -> list[dict]:
+    try:
+        resp = requests.get(url, headers=BROWSER_HDRS, timeout=15)
+        if not resp.ok:
+            return []
+        inline = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", resp.text, re.S | re.I)
+        raw = ""
+        for blk in inline:
+            pos = blk.find("window.activityV2Boot")
+            if pos == -1:
+                continue
+            b_start = blk.find("{", pos)
+            if b_start == -1:
+                continue
+            d = 0; s_in = False; esc = False; b_end = b_start
+            for j in range(b_start, len(blk)):
+                c = blk[j]
+                if s_in:
+                    if esc: esc = False
+                    elif c == "\\": esc = True
+                    elif c == '"': s_in = False
+                else:
+                    if c == '"': s_in = True
+                    elif c == "{": d += 1
+                    elif c == "}":
+                        d -= 1
+                        if d == 0:
+                            b_end = j + 1; break
+            raw = blk[b_start:b_end]
+            break
+        if not raw:
+            return []
+        slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+        rows_by_fp: dict[str, dict] = {}
+        for m in re.finditer(r'"SessionId"\s*:\s*\d+', raw):
+            p = m.start(); l = raw.rfind("{", 0, p)
+            while l != -1 and (raw[l:p+1].count("{") - raw[l:p+1].count("}")) != 1:
+                l = raw.rfind("{", 0, l)
+            d = 0; s_in = False; esc = False; r = None
+            for j in range(l, len(raw)):
+                c = raw[j]
+                if s_in:
+                    if esc: esc = False
+                    elif c == "\\": esc = True
+                    elif c == '"': s_in = False
+                else:
+                    if c == '"': s_in = True
+                    elif c == "{": d += 1
+                    elif c == "}":
+                        d -= 1
+                        if d == 0: r = j + 1; break
+            if not r:
+                continue
+            try:
+                ev = json.loads(raw[l:r])
+            except Exception:
+                continue
+            s_iso = str(ev.get("Start") or "")
+            e_iso = str(ev.get("End") or "")
+            if "T" not in s_iso or "T" not in e_iso:
+                continue
+            sdate = s_iso.split("T")[0]
+            st_time = s_iso.split("T")[1][:8]
+            et_time = e_iso.split("T")[1][:8]
+            facility = str(ev.get("DisplayFacility") or "").strip()
+            sid = ev.get("SessionId")
+            raw_title = f"Drop-In Ice - {facility}" if facility else "Drop-In Ice"
+            stype = classify_session_type(raw_title, rink_name=rink_name, source_url=url)
+            if stype not in ("Stick & Puck", "Open Hockey"):
+                stype = "Open Hockey"
+            clean_title = sanitize_title(raw_title)
+            rem = ev.get("RemainingSpots")
+            status = "waitlist" if (rem is not None and int(rem) <= 0) else "open"
+            fp = f"ms-fc2-{slug_r}-{sid}-{sdate}-{st_time[:5]}"
+            rows_by_fp[fp] = {
+                "unique_fingerprint": fp,
+                "session_type": stype,
+                "title": clean_title,
+                "session_date": sdate,
+                "start_time": st_time,
+                "end_time": et_time,
+                "cost": None,
+                "cost_notes": f"Remaining spots: {rem}" if rem is not None else "Confirm rate at rink",
+                "registration_required": True,
+                "availability_status": status,
+                "booking_url": url,
+                "source_url": url,
+                "is_verified": True,
+                "last_verified_at": now.isoformat(),
+            }
+        return list(rows_by_fp.values())
+    except Exception:
+        return []
+
 def _probe_bondsports_or_finnly(slug: str, rink_name: str, now: datetime) -> list[dict]:
     today_str = now.strftime("%Y-%m-%d")
     end_str = (now + timedelta(days=21)).strftime("%Y-%m-%d")

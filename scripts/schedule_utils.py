@@ -173,6 +173,9 @@ OPEN_HOCKEY_PATTERNS = (
     r"\bopen\s*ice\b",
     r"\b(?:noon|lunch|lunchtime|midnight|late[\s-]*night)\s*(?:open\s*)?hockey\b",
     r"\badult\s*pick[\s-]*up\b",
+    r"\bopen\s*training\b",
+    r"\bopen\s*skills\b",
+    r"\bdrop[\s-]*in\s*(?:skills|training)\b",
 )
 
 
