@@ -123,7 +123,7 @@ def normalize_session_type(raw: str | None) -> str | None:
         return "Stick & Puck"
     if cleaned == "Open Hockey" or low in ("open hockey", "drop in hockey", "drop-in hockey", "pick up hockey", "pickup hockey", "rat hockey", "shinny"):
         return "Open Hockey"
-    if _re.search(pat for pat in STICK_AND_PUCK_PATTERNS) if False else any(_re.search(pat, low) for pat in STICK_AND_PUCK_PATTERNS):
+    if any(_re.search(pat, low) for pat in STICK_AND_PUCK_PATTERNS):
         if not NON_DROPIN_SESSION_RE.search(low) and "rental" not in low:
             return "Stick & Puck"
     if any(_re.search(pat, low) for pat in OPEN_HOCKEY_PATTERNS):
@@ -160,6 +160,7 @@ STICK_AND_PUCK_PATTERNS = (
     r"\bskate\s*(?:&|and|n)?\s*shoot\b",
     r"\bshoot\s*(?:&|and|n)?\s*(?:score|puck|around)\b",
     r"\bskills?\s*(?:&|and|n)?\s*puck\b",
+    r"\bsticks?\s*(?:&|and|n)?\s*pucks?\b",
 )
 
 OPEN_HOCKEY_PATTERNS = (
@@ -168,6 +169,8 @@ OPEN_HOCKEY_PATTERNS = (
     r"\bpick[\s-]*up\s*hockey\b",
     r"\brat\s*hockey\b",
     r"\bshinny\b",
+    r"\bpond\s*hockey\b",
+    r"\bopen\s*ice\b",
     r"\b(?:noon|lunch|lunchtime|midnight|late[\s-]*night)\s*(?:open\s*)?hockey\b",
     r"\badult\s*pick[\s-]*up\b",
 )
