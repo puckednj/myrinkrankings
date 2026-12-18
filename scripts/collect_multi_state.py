@@ -142,7 +142,7 @@ except ImportError:
             return 0
         payload = [{**r, "rink_id": rink_id} for r in rows]
         resp = requests.post(
-            f"{supabase_url.rstrip('/')}/rest/v1/rink_sessions",
+            f"{supabase_url.rstrip('/')}/rest/v1/sessions",
             params={"on_conflict": "unique_fingerprint"},
             headers=headers,
             json=payload,
