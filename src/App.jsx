@@ -1551,6 +1551,7 @@ export default function App() {
     const tomorrowStr = `${tomDate.getFullYear()}-${String(tomDate.getMonth() + 1).padStart(2, '0')}-${String(tomDate.getDate()).padStart(2, '0')}`;
     const nowHHMM = `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}:00`;
     for (const s of sessions) {
+      if (s.session_date < todayStr) continue;
       if (s.session_date === todayStr && (s.end_time || s.start_time) && (s.end_time || s.start_time) < nowHHMM) continue;
       if (quickFilter === 'STICK_PUCK') {
         if (sessionDayFilter === 'TODAY' && s.session_date !== todayStr) continue;
