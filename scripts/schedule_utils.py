@@ -106,7 +106,7 @@ from pathlib import Path
 
 
 NON_DROPIN_SESSION_RE = _re.compile(
-    r"\b(freestyle|freeskate|pre[\s-]*freeskate|figure\s*skat(?:e|ing)|learn\s*to\s*play|\bltp\b|public\s*skat(?:e|ing)|holiday\s*dinner|birthday|party|private\s+(?:ice|session|lesson|rental)|rink\s+rental|sheet\s+rental|contract\s+ice|charter|wedding|varsity|\bjv\b|high\s*school|practice|scrimmage|game|league|clinic|camp|try\s*out|tryout)\b",
+    r"\b(freestyle|freeskate|pre[\s-]*freeskate|figure\s*skat(?:e|ing)|learn\s*to\s*play|\bltp\b|public\s*skat(?:e|ing)|holiday\s*dinner|birthday|party|private\s+(?:ice|session|lesson|rental)|rink\s+rental|sheet\s+rental|contract\s+ice|charter|wedding|varsity|\bjv\b|high\s*school|practice|scrimmage|game|league|clinic|camp|try\s*out|tryout|cancel(?:led|ed)?)\b",
     _re.I,
 )
 
@@ -160,7 +160,7 @@ STICK_AND_PUCK_PATTERNS = (
     r"\bskate\s*(?:&|and|n)?\s*shoot\b",
     r"\bshoot\s*(?:&|and|n)?\s*(?:score|puck|around)\b",
     r"\bskills?\s*(?:&|and|n)?\s*puck\b",
-    r"\bsticks?\s*(?:&|and|n)?\s*pucks?\b",
+    r"\bsticks?\s*(?:&|and|n+'*|'+)\s*[']*\s*pucks?\b",
 )
 
 OPEN_HOCKEY_PATTERNS = (
