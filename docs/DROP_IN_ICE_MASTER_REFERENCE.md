@@ -21,3 +21,4 @@
 
 - **Dry-run verified (2026-12-18T22:49:09Z):** Tier 1 = 143 sessions across 6 rinks (52:10, 108:18, 141:0, 175:10, 176:105, 260:0); Tier 2 audit = 203 sessions (108:24, 141:25, 175:6, 260:148). Artifact: `data/finnly_ssr_dry_run.json`.
 - **Tier 1 upserted & verified:** 142 DB rows across 4 active boards (52:10, 108:18, 175:10, 176:104/105 sent; 141:0, 260:0 Tier 1). Tier 2 (203 rows) remains in `data/finnly_ssr_dry_run.json` pending audit.
+- **Tier 2 audit decision:** Held all 203 rows (0 with ScheduleNotes) out of live `sessions`; awaiting schedule/cadence verification before any promotion.
