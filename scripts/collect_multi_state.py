@@ -506,3 +506,63 @@ def main(states: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     main()
+
+
+FINNLY_TIER1_RE = re.compile(r"drop.?in|open\s*hockey|stick.?and.?puck|shinny|rat\s*hockey", re.I)
+FINNLY_TIER2_RE = re.compile(r"adult\s*hockey|women.?s\s*hockey|moms\s*who\s*puck", re.I)
+
+def probe_finnly_schedule_ssr(rink_id: int, rink_name: str, base_url: str, schedule_ids: list[str], cutoff_iso: str, tz_name: str = "America/New_York"):
+    import json
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo(tz_name)
+    cutoff_dt = datetime.fromisoformat(cutoff_iso)
+    if cutoff_dt.tzinfo is None:
+        cutoff_dt = cutoff_dt.replace(tzinfo=tz)
+    seen = set()
+    tier1, tier2 = [], []
+    for sid in schedule_ids:
+        try:
+            html = requests.get(f"{base_url.rstrip('/')}/schedule/{sid}", timeout=10).text
+        except Exception:
+            continue
+        m_list = re.search(r"_onlineScheduleList\s*=\s*(\[.*?\]);", html, flags=re.S)
+        m_res = re.search(r"_eventTypeResourceList\s*=\s*(\[.*?\]);", html, flags=re.S)
+        if not m_list or not m_res:
+            continue
+        tmap = {}
+        for grp in json.loads(m_res.group(1)):
+            for it in grp.get("dataSource", []):
+                tmap[it.get("value")] = (it.get("text") or "").strip()
+        for ev in json.loads(m_list.group(1)):
+            lbl = tmap.get(ev.get("EventTypeId"), "")
+            tier = "tier1" if FINNLY_TIER1_RE.search(lbl) else ("tier2" if FINNLY_TIER2_RE.search(lbl) else None)
+            if not tier:
+                continue
+            start_s, end_s = ev.get("EventStartTime") or "", ev.get("EventEndTime") or ""
+            try:
+                start_dt = datetime.fromisoformat(start_s)
+                if start_dt.tzinfo is None:
+                    start_dt = start_dt.replace(tzinfo=tz)
+            except Exception:
+                continue
+            if start_dt < cutoff_dt:
+                continue
+            key = (rink_id, ev.get("FacilityId"), ev.get("EventTypeId"), start_s, end_s)
+            if key in seen:
+                continue
+            seen.add(key)
+            row = {
+                "rink_id": rink_id,
+                "rink_name": rink_name,
+                "source_schedule": str(sid),
+                "event_id": ev.get("EventId"),
+                "facility_id": ev.get("FacilityId"),
+                "session_date": start_s[:10],
+                "start_time": start_s[11:16],
+                "end_time": end_s[11:16],
+                "session_type": lbl,
+                "classification_tier": tier,
+                "notes": (ev.get("ScheduleNotes") or "").strip(),
+            }
+            (tier1 if tier == "tier1" else tier2).append(row)
+    return tier1, tier2
