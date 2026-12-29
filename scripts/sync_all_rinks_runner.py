@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import time
 
 # Add additional states or Canadian provinces here as collectors are enabled
 REGIONS_AND_COLLECTORS = {
@@ -30,12 +31,18 @@ def main(regions=None):
     failures = []
     for script in scripts:
         print(f"\n=== Running {script} ===")
+        t0 = time.monotonic()
         try:
-            res = subprocess.run([python_exe, script], check=False)
+            res = subprocess.run([python_exe, script], check=False, timeout=360)
+            print(f"--- {script} finished in {time.monotonic() - t0:.1f}s (exit {res.returncode}) ---")
             if res.returncode != 0:
                 msg = f"{script} exited with code {res.returncode}"
                 print(f"[WARN] {msg}; continuing with remaining collectors.")
                 failures.append(msg)
+        except subprocess.TimeoutExpired:
+            msg = f"{script} timed out after {time.monotonic() - t0:.0f}s"
+            print(f"[WARN] {msg}; continuing with remaining collectors.")
+            failures.append(msg)
         except Exception as exc:
             msg = f"{script} raised {type(exc).__name__}: {exc}"
             print(f"[WARN] {msg}; continuing with remaining collectors.")
