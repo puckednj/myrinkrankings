@@ -4,7 +4,10 @@ import html
 import os
 import sys
 import types
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta
+import requests
 from urllib.parse import parse_qs, quote, urlparse
 
 try:
@@ -28,13 +31,14 @@ load_dotenv(".env")
 load_dotenv(".env.local")
 
 from collect_nj_network import (
+    _norm_stype,
     fetch_bond,
     fetch_bond_api,
     fetch_daysmart,
     fetch_finnlyconnect,
     fetch_ical,
 )
-from schedule_utils import upsert_rink_sessions
+from schedule_utils import EASTERN, is_rental_only_title, sanitize_title, upsert_rink_sessions
 
 SUPABASE_URL = (
     os.getenv("SUPABASE_URL")
@@ -117,6 +121,84 @@ BOND_API_TARGETS = [
 ]
 
 
+
+DAYSMART_FACILITY_TARGETS = [
+    (340, "TN", "Ford Ice Center Bellevue", "predators", "2", "https://apps.daysmartrecreation.com/dash/x/#/online/predators/calendar?facility_ids=2", "https://www.fordicecenter.com/bellevue"),
+]
+
+
+def fetch_daysmart_facility(rink_name, company, facility_id, source_url, book_url):
+    now = datetime.now(EASTERN)
+    today_str = now.strftime("%Y-%m-%d")
+    end_str = (now + timedelta(days=90)).strftime("%Y-%m-%d")
+    base = "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1"
+    hdr = {"Accept": "application/vnd.api+json", "User-Agent": "Mozilla/5.0"}
+    try:
+        etypes = requests.get(f"{base}/event-types?company={company}&page[size]=100", headers=hdr, timeout=15).json().get("data", [])
+        et_map = {x["id"]: x.get("attributes", {}).get("name", "") for x in etypes}
+    except Exception:
+        return []
+    next_url = (
+        f"{base}/events?company={company}&page[size]=500"
+        f"&filter[start__gte]={today_str}&filter[start__lte]={end_str}"
+        f"&filter[resource.facility_id]={facility_id}&include=homeTeam,eventType,resource"
+    )
+    slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
+    events = {}
+    for _ in range(4):
+        if not next_url:
+            break
+        try:
+            evs = requests.get(next_url, headers=hdr, timeout=20).json()
+        except Exception:
+            break
+        inc = {(x["type"], x["id"]): x.get("attributes", {}).get("name", "") for x in evs.get("included", [])}
+        for e in evs.get("data", []):
+            attrs = e.get("attributes", {})
+            rel = e.get("relationships", {})
+            et_name = et_map.get((rel.get("eventType", {}).get("data") or {}).get("id"), "")
+            if "locker room" in et_name.lower():
+                continue
+            team_name = inc.get(("teams", (rel.get("homeTeam", {}).get("data") or {}).get("id")), "")
+            res_name = inc.get(("resources", (rel.get("resource", {}).get("data") or {}).get("id")), "")
+            raw_title = " - ".join(x for x in [team_name, et_name, attrs.get("desc")] if x)
+            if is_rental_only_title(team_name) or is_rental_only_title(et_name) or is_rental_only_title(raw_title):
+                continue
+            if not any(k in raw_title.lower() for k in ("stick", "puck", "open hockey", "open shoot", "pickup", "shinny")):
+                continue
+            stype = "stick_and_puck" if any(k in raw_title.lower() for k in ("stick", "puck", "shoot")) else "open_hockey"
+            s_iso = str(attrs.get("start", ""))
+            e_iso = str(attrs.get("end", ""))
+            if "T" not in s_iso or "T" not in e_iso:
+                continue
+            sdate, st = s_iso.split("T")[0], s_iso.split("T")[1][:8]
+            etime = e_iso.split("T")[1][:8]
+            title = sanitize_title(team_name or et_name or raw_title)
+            slug_e = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:32]
+            fp = f"ds-{slug_r}-{sdate}-{st[:5]}-{slug_e}"
+            norm = _norm_stype(stype, raw_title)
+            if not norm:
+                continue
+            events[fp] = {
+                "unique_fingerprint": fp,
+                "session_type": norm,
+                "title": title,
+                "session_date": sdate,
+                "start_time": st,
+                "end_time": etime,
+                "cost": None,
+                "cost_notes": res_name if res_name else "Confirm rate at rink",
+                "registration_required": True,
+                "availability_status": "open",
+                "booking_url": book_url,
+                "source_url": source_url,
+                "is_verified": True,
+                "last_verified_at": now.isoformat(),
+            }
+        next_url = (evs.get("links") or {}).get("next")
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
+
+
 def embed_to_ics_urls(embed_url: str) -> list[str]:
     clean = html.unescape(embed_url)
     srcs = parse_qs(urlparse(clean).query).get("src", [])
@@ -166,6 +248,9 @@ def handle_result(label: str, rid: int, state: str, name: str, rows: list[dict],
 
 def run_task(task):
     kind = task[0]
+    if kind == "DAYSMART_FAC":
+        _, rid, state, name, company, fac_id, src_url, book_url = task
+        return kind, rid, state, name, fetch_daysmart_facility(name, company, fac_id, src_url, book_url)
     if kind == "DAYSMART":
         _, rid, state, name, company, src_url, book_url = task
         return kind, rid, state, name, fetch_daysmart(name, company, src_url, book_url)
@@ -204,6 +289,7 @@ def main():
 
     tasks = (
         [("DAYSMART", *t) for t in DAYSMART_TARGETS]
+        + [("DAYSMART_FAC", *t) for t in DAYSMART_FACILITY_TARGETS]
         + [("FINNLY", *t) for t in FINNLY_TARGETS]
         + [("GCAL", *t) for t in GCAL_TARGETS]
         + [("BOND", *t) for t in BOND_PAGE_TARGETS]
