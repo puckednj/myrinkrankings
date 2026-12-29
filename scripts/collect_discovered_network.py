@@ -2,10 +2,10 @@ import argparse
 import base64
 import html
 import os
-from urllib.parse import parse_qs, quote, urlparse
-
 import sys
 import types
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from urllib.parse import parse_qs, quote, urlparse
 
 try:
     from dotenv import load_dotenv
@@ -63,11 +63,16 @@ DAYSMART_TARGETS = [
 ]
 
 FINNLY_TARGETS = [
-    (250, "MA", "Boch Ice Center", "https://boch.finnlyconnect.com/schedule/181", "https://bochice.com/"),
-    (251, "MA", "Canton Ice House", "https://cih.finnlyconnect.com/schedule/594", "https://www.cantonicehouse.com/"),
-    (224, "MA", "Foxboro Sports Center", "https://foxborosportscenter.finnlyconnect.com/schedule/169", "https://foxborosportscenter.net/"),
-    (233, "MA", "Mullins Center Community Ice Rink", "https://mullinscenter.finnlyconnect.com/schedule/409", "https://www.mullinscenter.com/mullins-community-ice-center"),
-    (239, "MA", "Warrior Ice Arena", "https://warrior.finnlyconnect.com/schedule/72", "https://www.warrioricearena.com"),
+    (250, "MA", "Boch Ice Center", ["https://boch.finnlyconnect.com/schedule/181"], "https://bochice.com/"),
+    (251, "MA", "Canton Ice House", ["https://cih.finnlyconnect.com/schedule/594"], "https://www.cantonicehouse.com/"),
+    (224, "MA", "Foxboro Sports Center", ["https://foxborosportscenter.finnlyconnect.com/schedule/169"], "https://foxborosportscenter.net/"),
+    (233, "MA", "Mullins Center Community Ice Rink", ["https://mullinscenter.finnlyconnect.com/schedule/409"], "https://www.mullinscenter.com/mullins-community-ice-center"),
+    (239, "MA", "Warrior Ice Arena", ["https://warrior.finnlyconnect.com/schedule/72"], "https://www.warrioricearena.com"),
+    (31, "PA", "Oaks Center Ice", [
+        "https://oci.finnlyconnect.com/schedule/510",
+        "https://oci.finnlyconnect.com/schedule/550",
+        "https://oci.finnlyconnect.com/schedule/857",
+    ], "https://www.oakscenterice.com/"),
 ]
 
 GCAL_TARGETS = [
@@ -89,8 +94,22 @@ BOND_PAGE_TARGETS = [
 ]
 
 BOND_API_TARGETS = [
-    (50, "PA", "Grundy Arena", 330, "https://bondsports.co/org/322/330/schedule"),
+    (50, "PA", "Grundy Arena", 322, "https://bondsports.co/org/322/330/schedule"),
     (72, "PA", "Northeast Skate Zone", 329, "https://bondsports.co/org/323/329/schedule"),
+    (195, "CT", "Champions Skating Center", 339, "https://www.championsskatingcenter.com/"),
+    (201, "CT", "Enfield Twin Rinks", 343, "https://www.etrinks.com/"),
+    (189, "CT", "Milford Ice Pavilion", 341, "https://www.milfordice.com/"),
+    (328, "NH", "The Rinks at Exeter", 444, "https://www.therinksatexeter.com/"),
+    (25, "NY", "Chelsea Piers Sky Rink", 607, "https://www.chelseapiers.com/skyrink-chelsea"),
+    (13, "NY", "Sport-O-Rama Ice Rink", 514, "https://www.sportorama.com/"),
+    (123, "NY", "Staten Island Skating Pavilion", 714, "https://www.thepavilion.org/"),
+    (82, "PA", "Klick Lewis Arena", 318, "https://www.klicklewisarena.com/"),
+    (100, "PA", "Palmer Imaging Arena", 275, "https://www.palmerimagingarena.com/"),
+    (99, "PA", "Pittsburgh Ice Arena", 276, "https://pittsburghicearena.com/"),
+    (93, "PA", "Printscape Arena at Southpointe", 248, "https://www.printscapearena.com/"),
+    (26, "PA", "Revolution Ice Gardens", 315, "https://revolutionicegardens.com/"),
+    (81, "PA", "York Ice Arena", 317, "https://www.yorkskate.com/"),
+    (102, "PA", "cfsbank Event Center", 267, "https://www.cfsbankeventcenter.com/"),
 ]
 
 
@@ -141,6 +160,36 @@ def handle_result(label: str, rid: int, state: str, name: str, rows: list[dict],
     return count
 
 
+def run_task(task):
+    kind = task[0]
+    if kind == "DAYSMART":
+        _, rid, state, name, company, src_url, book_url = task
+        return kind, rid, state, name, fetch_daysmart(name, company, src_url, book_url)
+    if kind == "FINNLY":
+        _, rid, state, name, sched_urls, website = task
+        combined = []
+        for s_url in sched_urls:
+            try:
+                combined.extend(fetch_finnlyconnect(name, s_url, s_url, website) or [])
+            except Exception as inner_e:
+                print(f"[FINNLY SUB ERR] {name} ({s_url}): {inner_e}")
+        return kind, rid, state, name, combined
+    if kind == "GCAL":
+        _, rid, state, name, embed_url, website = task
+        combined = []
+        for ics_url in embed_to_ics_urls(embed_url):
+            try:
+                combined.extend(fetch_ical(name, ics_url, website, website) or [])
+            except Exception as inner_e:
+                print(f"[GCAL SUB ERR] {name}: {inner_e}")
+        return kind, rid, state, name, combined
+    if kind == "BOND":
+        _, rid, state, name, page_url, fac_filter = task
+        return kind, rid, state, name, fetch_bond(name, page_url, fac_filter)
+    _, rid, state, name, fac_id, src_url = task
+    return kind, rid, state, name, fetch_bond_api(name, fac_id, src_url, src_url)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -149,65 +198,30 @@ def main():
     if dry_run:
         print("DRY RUN MODE (no writes to Supabase)")
 
+    tasks = (
+        [("DAYSMART", *t) for t in DAYSMART_TARGETS]
+        + [("FINNLY", *t) for t in FINNLY_TARGETS]
+        + [("GCAL", *t) for t in GCAL_TARGETS]
+        + [("BOND", *t) for t in BOND_PAGE_TARGETS]
+        + [("BOND_API", *t) for t in BOND_API_TARGETS]
+    )
+
     total = 0
     with_sessions = 0
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        future_map = {pool.submit(run_task, t): t for t in tasks}
+        for fut in as_completed(future_map):
+            t = future_map[fut]
+            try:
+                label, rid, state, name, rows = fut.result()
+                n = handle_result(label, rid, state, name, rows, dry_run)
+                total += n
+                if n > 0:
+                    with_sessions += 1
+            except Exception as e:
+                print(f"[{t[0]} ERR] {t[2]} | {t[1]} | {t[3]}: {e}")
 
-    for rid, state, name, company, src_url, book_url in DAYSMART_TARGETS:
-        try:
-            rows = fetch_daysmart(name, company, src_url, book_url)
-            n = handle_result("DAYSMART", rid, state, name, rows, dry_run)
-            total += n
-            if n > 0:
-                with_sessions += 1
-        except Exception as e:
-            print(f"[DAYSMART ERR] {state} | {rid} | {name}: {e}")
-
-    for rid, state, name, sched_url, website in FINNLY_TARGETS:
-        try:
-            rows = fetch_finnlyconnect(name, sched_url, sched_url, website)
-            n = handle_result("FINNLY", rid, state, name, rows, dry_run)
-            total += n
-            if n > 0:
-                with_sessions += 1
-        except Exception as e:
-            print(f"[FINNLY ERR] {state} | {rid} | {name}: {e}")
-
-    for rid, state, name, embed_url, website in GCAL_TARGETS:
-        try:
-            combined = []
-            for ics_url in embed_to_ics_urls(embed_url):
-                try:
-                    combined.extend(fetch_ical(name, ics_url, website, website) or [])
-                except Exception as inner_e:
-                    print(f"[GCAL SUB ERR] {name}: {inner_e}")
-            n = handle_result("GCAL", rid, state, name, combined, dry_run)
-            total += n
-            if n > 0:
-                with_sessions += 1
-        except Exception as e:
-            print(f"[GCAL ERR] {state} | {rid} | {name}: {e}")
-
-    for rid, state, name, page_url, fac_filter in BOND_PAGE_TARGETS:
-        try:
-            rows = fetch_bond(name, page_url, fac_filter)
-            n = handle_result("BOND", rid, state, name, rows, dry_run)
-            total += n
-            if n > 0:
-                with_sessions += 1
-        except Exception as e:
-            print(f"[BOND ERR] {state} | {rid} | {name}: {e}")
-
-    for rid, state, name, fac_id, src_url in BOND_API_TARGETS:
-        try:
-            rows = fetch_bond_api(name, fac_id, src_url, src_url)
-            n = handle_result("BOND_API", rid, state, name, rows, dry_run)
-            total += n
-            if n > 0:
-                with_sessions += 1
-        except Exception as e:
-            print(f"[BOND_API ERR] {state} | {rid} | {name}: {e}")
-
-    print(f"=== SUMMARY: {with_sessions} / 28 rinks returned sessions | {total} total sessions ===")
+    print(f"=== SUMMARY: {with_sessions} / {len(tasks)} rinks returned sessions | {total} total sessions ===")
 
 
 if __name__ == "__main__":
