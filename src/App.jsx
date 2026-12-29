@@ -541,6 +541,27 @@ export default function App() {
     }
   };
 
+  const handleReportSessionIssue = async (rink, session) => {
+    try {
+      const title = session.raw_title || session.title || session.session_type;
+      const msg = `Drop-In issue: ${title} (${session.date_iso} ${session.start_time || ''})`.trim();
+      const { error } = await supabase.from('rink_alerts').insert([
+        {
+          rink_id: Number(rink.id) || rink.id,
+          category: 'Operations',
+          message: msg,
+          score_impact: 0,
+          status: 'active',
+        },
+      ]);
+      if (error) throw error;
+      notify(`Flagged session issue for ${rink.name}`);
+      await loadData();
+    } catch (err) {
+      notify(`Could not report issue: ${err?.message || 'Unknown error'}`);
+    }
+  };
+
   const handleConfirmClosure = async (flagId, rinkId) => {
     const target = rinks.find((r) => r.id === String(rinkId));
     try {
@@ -1358,6 +1379,8 @@ export default function App() {
                     rinks={rinks}
                     sessions={sessions}
                     onSelectRink={(r) => setSelectedRinkId(String(r.id))}
+                    onReportSessionIssue={handleReportSessionIssue}
+                    onNotify={notify}
                   />
                 )}
 

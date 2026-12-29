@@ -346,7 +346,7 @@ export function RinkDetailView({
               </section>
             )}
 
-            {sessions.length > 0 && (
+            {sessions.length > 0 ? (
               <section className="space-y-2">
                 <div className="flex items-baseline justify-between">
                   <h3 className="text-sm font-bold text-[var(--text-ink)]">
@@ -371,21 +371,38 @@ export function RinkDetailView({
                           {s.raw_title || s.title}{s.cost_notes ? ` · ${s.cost_notes}` : ''}
                         </p>
                       </div>
-                      {s.booking_url && (
+                      {s.booking_url && s.booking_label && (
                         <a
                           href={s.booking_url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="min-h-9 px-3 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-text)] text-xs font-semibold text-[var(--text-ink)] inline-flex items-center shrink-0"
                         >
-                          {s.booking_label || 'Calendar'}
+                          {s.booking_label}
                         </a>
                       )}
                     </div>
                   ))}
                 </div>
               </section>
-            )}
+            ) : rink.website ? (
+              <section className="py-2.5 border-y border-[var(--border-hairline)] flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-[var(--text-ink)]">Drop-In &amp; open ice</h3>
+                  <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
+                    No parsed schedule listed yet
+                  </p>
+                </div>
+                <a
+                  href={rink.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-9 px-3.5 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-text)] border border-[var(--border-line)] text-xs font-semibold text-[var(--text-ink)] inline-flex items-center shrink-0 whitespace-nowrap"
+                >
+                  View rink schedule
+                </a>
+              </section>
+            ) : null}
 
             <section>
               <h3 className="text-sm font-bold text-[var(--text-ink)] pb-1">

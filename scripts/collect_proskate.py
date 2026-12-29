@@ -62,7 +62,7 @@ def fetch_bond_events():
     eastern = ZoneInfo('America/New_York')
     now_et = datetime.now(eastern)
     today_str = now_et.strftime('%Y-%m-%d')
-    max_date_str = (now_et + timedelta(days=14)).strftime('%Y-%m-%d')
+    max_date_str = (now_et + timedelta(days=90)).strftime('%Y-%m-%d')
     decoder = json.JSONDecoder()
     raw_slots = []
 

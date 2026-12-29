@@ -252,6 +252,124 @@ function inferAgeTier(text) {
   return undefined;
 }
 
+const GENERIC_URL_PATTERNS = [
+  /myrinkrankings\.vercel\.app/i,
+  /^https?:\/\/(www\.)?bondsports\.co\/?(\?.*)?$/i,
+  /^https?:\/\/(www\.)?bondsports\.co\/activity\/programs\/?(\?.*)?$/i,
+];
+
+function cleanHttpUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(s)) return '';
+  return s;
+}
+
+function isGenericOrDeadUrl(url) {
+  if (!url) return true;
+  return GENERIC_URL_PATTERNS.some((re) => re.test(url));
+}
+
+function isOhcUrl(url) {
+  return /openhockeycalendar\.com/i.test(String(url || ''));
+}
+
+function isDirectBookingUrl(url) {
+  if (!url || isGenericOrDeadUrl(url) || isOhcUrl(url)) return false;
+  return true;
+}
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function toLocalIsoDate(d) {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+export function getFutureDateStr(daysAhead = 90) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
+  return toLocalIsoDate(d);
+}
+
+export function formatLastRefreshed(sessions) {
+  let latestMs = 0;
+  for (const s of sessions || []) {
+    if (!s.last_verified_at) continue;
+    const ms = new Date(s.last_verified_at).getTime();
+    if (Number.isFinite(ms) && ms > latestMs) latestMs = ms;
+  }
+  if (!latestMs) return '';
+  return formatTimeAgo(new Date(latestMs).toISOString());
+}
+
+function escapeIcsText(val) {
+  return String(val || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+
+export function buildSessionIcs(session, rink) {
+  const datePart = String(session.date_iso || '').replace(/-/g, '');
+  if (!/^\d{8}$/.test(datePart)) return '';
+  const startRaw = String(session.slot_hour || '12:00').slice(0, 5);
+  const [sh, sm] = startRaw.split(':').map((x) => Number(x) || 0);
+  let eh = sh + 1;
+  let em = sm;
+  if (session.end_hour && /^\d{2}:\d{2}/.test(session.end_hour)) {
+    const parts = session.end_hour.slice(0, 5).split(':').map((x) => Number(x) || 0);
+    eh = parts[0];
+    em = parts[1];
+  }
+  const dtStart = `${datePart}T${pad2(sh)}${pad2(sm)}00`;
+  const dtEnd = `${datePart}T${pad2(eh)}${pad2(em)}00`;
+  const dtStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const title = `${session.raw_title || session.title || session.session_type} — ${rink?.name || 'Ice Rink'}`;
+  const location = rink?.address || [rink?.name, rink?.city, rink?.state].filter(Boolean).join(', ');
+  const descParts = [
+    session.cost_notes && session.cost_notes !== 'Check rink rate' ? `Rate: ${session.cost_notes}` : '',
+    session.booking_url ? `Link: ${session.booking_url}` : '',
+    'Always confirm ice times with the rink before heading out. (MyRinkRankings)',
+  ].filter(Boolean);
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//MyRinkRankings//DropInIce//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    `UID:mrr-${session.id || datePart + startRaw}@myrinkrankings.com`,
+    `DTSTAMP:${dtStamp}`,
+    `DTSTART:${dtStart}`,
+    `DTEND:${dtEnd}`,
+    `SUMMARY:${escapeIcsText(title)}`,
+    `LOCATION:${escapeIcsText(location)}`,
+    `DESCRIPTION:${escapeIcsText(descParts.join('\n'))}`,
+    session.booking_url ? `URL:${session.booking_url}` : '',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ]
+    .filter(Boolean)
+    .join('\r\n');
+}
+
+export function downloadSessionIcs(session, rink) {
+  const ics = buildSessionIcs(session, rink);
+  if (!ics) return false;
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const slug = String(rink?.name || 'rink').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  a.href = url;
+  a.download = `${slug}-${session.date_iso || 'session'}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}
+
 export function normalizeAndDedupeSessions(rows, validRinkIds) {
   const byKey = new Map();
   for (const o of rows || []) {
@@ -263,16 +381,37 @@ export function normalizeAndDedupeSessions(rows, validRinkIds) {
     const isStickPuck = /stick|puck|training|skill|shoot/i.test(textForType);
     const normType = isStickPuck ? 'Stick & Puck' : 'Open Hockey';
     const startStr = String(o.start_time || '00:00').slice(0, 5);
-    const endStr = String(o.end_time || '00:00').slice(0, 5);
+    const endStr = o.end_time ? String(o.end_time).slice(0, 5) : '';
     const dateIso = String(o.session_date || '');
     const key = `${rinkId}|${dateIso}|${startStr}|${endStr}|${normType}`;
     const costNotes = o.cost_notes ? String(o.cost_notes).trim() : '';
-    const bookingUrl = String(o.booking_url || o.source_url || '').trim();
+
+    const rawBook = cleanHttpUrl(o.booking_url);
+    const rawSource = cleanHttpUrl(o.source_url);
+    const bookIsDirect = isDirectBookingUrl(rawBook);
+    const sourceIsClean = Boolean(rawSource) && !isGenericOrDeadUrl(rawSource);
+
+    let bookingLabel = null;
+    let finalUrl = '';
+    if (o.registration_required && bookIsDirect) {
+      bookingLabel = 'Book';
+      finalUrl = rawBook;
+    } else if (sourceIsClean && !isOhcUrl(rawSource)) {
+      bookingLabel = 'Schedule';
+      finalUrl = rawSource;
+    } else if (bookIsDirect) {
+      bookingLabel = 'Schedule';
+      finalUrl = rawBook;
+    } else if (sourceIsClean) {
+      bookingLabel = 'Schedule';
+      finalUrl = rawSource;
+    }
+
     const isGoalie = /goalies?\s*-\s*\d+\s*max/i.test(rawTitle);
     const rank =
       (isGoalie ? 0 : 10) +
       (costNotes && !/confirm rate at rink/i.test(costNotes) ? 3 : costNotes ? 1 : 0) +
-      (o.booking_url ? 1 : 0);
+      (bookingLabel === 'Book' ? 3 : bookingLabel === 'Schedule' ? 1 : 0);
 
     const candidate = {
       id: String(o.id),
@@ -281,14 +420,17 @@ export function normalizeAndDedupeSessions(rows, validRinkIds) {
       intent: isStickPuck ? 'skills' : 'game',
       date_iso: dateIso,
       slot_hour: startStr,
+      end_hour: endStr,
       start_time: format12h(o.start_time),
-      end_time: format12h(o.end_time),
+      end_time: o.end_time ? format12h(o.end_time) : '',
       title: rawTitle,
       raw_title: rawTitle,
       cost_notes: costNotes || (o.cost ? `$${o.cost}` : 'Check rink rate'),
       sheet_label: rawTitle,
-      booking_label: o.registration_required && o.booking_url ? 'Book' : 'Calendar',
-      booking_url: bookingUrl || 'https://myrinkrankings.vercel.app',
+      booking_label: bookingLabel,
+      booking_url: finalUrl,
+      source_url: sourceIsClean ? rawSource : '',
+      last_verified_at: o.last_verified_at || o.created_at || null,
       availability_status: String(o.availability_status || 'open').toLowerCase(),
       age_tier: inferAgeTier(`${rawTitle} ${o.age_restriction || ''}`),
       _rank: rank,
@@ -326,9 +468,33 @@ export async function fetchAllActiveRinks(supabase) {
   );
 }
 
+export async function fetchAllUpcomingSessions(supabase, todayStr, maxDaysAhead = 90) {
+  const endDateStr = getFutureDateStr(maxDaysAhead);
+  const pageSize = 1000;
+  const maxRows = 5000;
+  let from = 0;
+  const all = [];
+  while (from < maxRows) {
+    const { data, error } = await supabase
+      .from('sessions')
+      .select('*')
+      .gte('session_date', todayStr)
+      .lte('session_date', endDateStr)
+      .order('session_date', { ascending: true })
+      .order('start_time', { ascending: true })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    if (!data || data.length === 0) break;
+    all.push(...data);
+    if (data.length < pageSize) break;
+    from += pageSize;
+  }
+  return all;
+}
+
 export async function fetchLiveAppData(supabase, refLat = 40.9644198, refLng = -74.2281149) {
   const todayStr = getLocalTodayStr();
-  const [rawRinks, alertsRes, shopsRes, sessionsRes, pendingRes] = await Promise.all([
+  const [rawRinks, alertsRes, shopsRes, upcomingSessions, pendingRes] = await Promise.all([
     fetchAllActiveRinks(supabase),
     supabase
       .from('rink_alerts')
@@ -337,13 +503,7 @@ export async function fetchLiveAppData(supabase, refLat = 40.9644198, refLng = -
       .order('created_at', { ascending: false })
       .limit(100),
     supabase.from('hockey_shops').select('*'),
-    supabase
-      .from('sessions')
-      .select('*')
-      .gte('session_date', todayStr)
-      .order('session_date', { ascending: true })
-      .order('start_time', { ascending: true })
-      .limit(2000),
+    fetchAllUpcomingSessions(supabase, todayStr, 90),
     supabase.from('pending_rinks').select('*').order('created_at', { ascending: false }),
   ]);
 
@@ -352,7 +512,7 @@ export async function fetchLiveAppData(supabase, refLat = 40.9644198, refLng = -
   const normalized = rawRinks.map((r) => normalizeRink(r, refLat, refLng));
   const rinks = attachNearestShops(normalized, shopsRes.data || []);
   const validIds = new Set(rinks.map((r) => r.id));
-  const sessions = normalizeAndDedupeSessions(sessionsRes.data || [], validIds);
+  const sessions = normalizeAndDedupeSessions(upcomingSessions || [], validIds);
 
   const alerts = (alertsRes.data || []).map((a) => ({
     id: String(a.id),

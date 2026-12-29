@@ -46,7 +46,7 @@ def get_icevault_rink_id():
         raise SystemExit("Could not find Ice Vault Arena in your rinks table!")
     return rows[0]['id']
 
-def fetch_icevault_events(days_ahead=14):
+def fetch_icevault_events(days_ahead=90):
     resp = requests.get(SOURCE_URL, headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
     resp.raise_for_status()
 

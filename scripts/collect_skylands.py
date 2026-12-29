@@ -61,7 +61,7 @@ def fetch_skylands_events():
     eastern = ZoneInfo('America/New_York')
     now_et = datetime.now(eastern)
     today_str = now_et.strftime('%Y-%m-%d')
-    max_date_str = (now_et + timedelta(days=14)).strftime('%Y-%m-%d')
+    max_date_str = (now_et + timedelta(days=90)).strftime('%Y-%m-%d')
 
     events = {}
     for m in pattern.finditer(unescaped):

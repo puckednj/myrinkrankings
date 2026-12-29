@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -156,7 +156,7 @@ except ImportError:
 
 def _probe_daysmart_slug(slug: str, rink_name: str, now: datetime) -> list[dict]:
     today_str = now.strftime("%Y-%m-%d")
-    end_str = (now + timedelta(days=21)).strftime("%Y-%m-%d")
+    end_str = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     try:
         r = requests.get(
             f"{DAYSMART_BASE}/events",
@@ -318,7 +318,7 @@ def probe_finnly_activityitemv2(url: str, rink_name: str, now: datetime) -> list
 
 def _probe_bondsports_or_finnly(slug: str, rink_name: str, now: datetime) -> list[dict]:
     today_str = now.strftime("%Y-%m-%d")
-    end_str = (now + timedelta(days=21)).strftime("%Y-%m-%d")
+    end_str = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
     candidates = [
         ("bs", f"https://{slug}.bondsports.co/api/v1/events", f"https://{slug}.bondsports.co"),

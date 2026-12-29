@@ -108,7 +108,7 @@ def walk_bond(node, out):
 def fetch_daysmart(rink_name, company, source_url, book_url):
     now = datetime.now(EASTERN)
     today_str = now.strftime("%Y-%m-%d")
-    end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    end_str = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     base = "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1"
     hdr = {"Accept": "application/vnd.api+json", "User-Agent": "Mozilla/5.0"}
     try:
@@ -172,7 +172,7 @@ def fetch_ical(rink_name, ics_url, source_url, book_url):
     from datetime import timezone
     now = datetime.now(timezone.utc)
     today_str = now.strftime("%Y-%m-%d")
-    end_str = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    end_str = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     try:
         raw = requests.get(ics_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
     except Exception:
@@ -231,7 +231,7 @@ def fetch_bond_api(rink_name, facility_id, source_url, book_url):
     from datetime import timezone
     now = datetime.now(timezone.utc)
     today = now.date()
-    end = today + timedelta(days=30)
+    end = today + timedelta(days=90)
     url = f"https://api.bondsports.co/v4/facilities/{facility_id}/programs-schedule?startDate={today}&endDate={end}"
     try:
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
@@ -295,7 +295,7 @@ def fetch_bond(rink_name, page_url, fac_filter=""):
     html = requests.get(sched_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
     et = ZoneInfo("America/New_York")
     now = datetime.now(et)
-    today, max_d = now.strftime("%Y-%m-%d"), (now + timedelta(days=14)).strftime("%Y-%m-%d")
+    today, max_d = now.strftime("%Y-%m-%d"), (now + timedelta(days=90)).strftime("%Y-%m-%d")
     dec, raw, events = json.JSONDecoder(), [], {}
     for chunk in re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', html, re.S):
         try:
@@ -351,7 +351,7 @@ def fetch_ohc(rink_name, ohc_url, book_url):
         return []
     et = ZoneInfo("America/New_York")
     now = datetime.now(et)
-    today, max_d = now.strftime("%Y-%m-%d"), (now + timedelta(days=14)).strftime("%Y-%m-%d")
+    today, max_d = now.strftime("%Y-%m-%d"), (now + timedelta(days=90)).strftime("%Y-%m-%d")
     slug_r = re.sub(r"[^a-z0-9]+", "-", rink_name.lower()).strip("-")
     events = {}
     for ev in json.loads(m.group(1)):
@@ -393,7 +393,7 @@ FULLCALENDAR_RINKS = [
 def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=None):
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
-    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     html = requests.get(sched_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
     m_sched = re.search(r'_onlineScheduleList\s*=\s*(\[\{.*?\}\]);', html, re.S)
     if not m_sched:
@@ -433,7 +433,7 @@ def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=No
 def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None):
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
-    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     r = requests.get(f"{feed_url}?start={today}&end={max_d}", headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
     if not r.ok:
         return []
@@ -481,7 +481,7 @@ BROWSER_HDRS = {
 def fetch_twinoaks():
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
-    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     events = {}
 
     # 1. Recurring Adult Open Hockey (Thursdays 12-2pm)
@@ -619,7 +619,7 @@ def _fetch_supabase_rinks() -> list[dict]:
 def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
-    max_d = (now + timedelta(days=30)).strftime("%Y-%m-%d")
+    max_d = (now + timedelta(days=90)).strftime("%Y-%m-%d")
     rinks = _fetch_supabase_rinks() or FALLBACK_UNMAPPED_NJ_RINKS
     added_total = 0
 
