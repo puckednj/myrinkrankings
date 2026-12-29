@@ -91,6 +91,7 @@ export default function App() {
   const [refCoords, setRefCoords] = useState({ lat: 40.9644198, lng: -74.2281149 });
   const [detectedRinkId, setDetectedRinkId] = useState(null);
   const [scanningGps, setScanningGps] = useState(false);
+  const [hasGpsLock, setHasGpsLock] = useState(false);
 
   const [watchedIds, setWatchedIds] = useState(() => {
     try {
@@ -224,6 +225,7 @@ export default function App() {
         const userLat = pos.coords.latitude;
         const userLng = pos.coords.longitude;
         setRefCoords({ lat: userLat, lng: userLng });
+        setHasGpsLock(true);
         setRinks((prev) => {
           const recomputed = prev.map((r) => {
             if (Number.isFinite(Number(r.latitude)) && Number.isFinite(Number(r.longitude))) {
@@ -1376,6 +1378,9 @@ export default function App() {
 
                 {activeTab === 'SESSIONS' && (
                   <SessionsCalendarView
+                    scanningGps={scanningGps}
+                    hasGpsLock={hasGpsLock}
+                    onRequestLocation={handleAutoDetect}
                     rinks={rinks}
                     sessions={sessions}
                     onSelectRink={(r) => setSelectedRinkId(String(r.id))}

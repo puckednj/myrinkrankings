@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ExternalLink,
   Flag,
+  LocateFixed,
   MoreHorizontal,
   Share2,
 } from 'lucide-react';
@@ -38,6 +39,9 @@ function daysFromToday(dateIso) {
 export function SessionsCalendarView({
   rinks,
   sessions,
+  scanningGps = false,
+  hasGpsLock = false,
+  onRequestLocation,
   onSelectRink,
   onReportSessionIssue,
   onNotify,
@@ -51,6 +55,7 @@ export function SessionsCalendarView({
 
   const [selectedDayIso, setSelectedDayIso] = useState(initialDayIso);
   const [sessionFilter, setSessionFilter] = useState('ALL');
+  const [sortByNearest, setSortByNearest] = useState(false);
   const [openMenuId, setOpenMenuId] = useState(null);
   const scrollerRef = useRef(null);
   const dateInputRef = useRef(null);
@@ -85,13 +90,23 @@ export function SessionsCalendarView({
   };
 
   const isFarOut = daysFromToday(selectedDayIso) > 30;
+  const isToday = selectedDayIso === days[0].iso;
 
   const daySessions = useMemo(() => {
-    return sessions
+    const filtered = sessions
       .filter((s) => s.date_iso === selectedDayIso)
-      .filter((s) => sessionFilter === 'ALL' || classifySession(s) === sessionFilter)
-      .sort((a, b) => (a.slot_hour || '').localeCompare(b.slot_hour || ''));
-  }, [sessions, selectedDayIso, sessionFilter]);
+      .filter((s) => sessionFilter === 'ALL' || classifySession(s) === sessionFilter);
+    return filtered.sort((a, b) => {
+      if (sortByNearest) {
+        const ra = rinkMap.get(String(a.rink_id));
+        const rb = rinkMap.get(String(b.rink_id));
+        const da = Number.isFinite(ra?.distance_miles) ? ra.distance_miles : 9999;
+        const db = Number.isFinite(rb?.distance_miles) ? rb.distance_miles : 9999;
+        if (da !== db) return da - db;
+      }
+      return (a.slot_hour || '').localeCompare(b.slot_hour || '');
+    });
+  }, [sessions, selectedDayIso, sessionFilter, sortByNearest, rinkMap]);
 
   const nextAvailableIso = useMemo(() => {
     if (daySessions.length > 0) return null;
@@ -101,6 +116,17 @@ export function SessionsCalendarView({
       .sort((a, b) => a.date_iso.localeCompare(b.date_iso));
     return future[0]?.date_iso || null;
   }, [daySessions.length, sessions, selectedDayIso, sessionFilter]);
+
+  const handleToggleNearest = () => {
+    if (sortByNearest) {
+      setSortByNearest(false);
+      return;
+    }
+    setSortByNearest(true);
+    if (!hasGpsLock && onRequestLocation) {
+      onRequestLocation();
+    }
+  };
 
   const scrollDays = (direction) => {
     if (!scrollerRef.current) return;
@@ -167,27 +193,34 @@ export function SessionsCalendarView({
   return (
     <div className="space-y-4">
       <div className="space-y-3">
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-ink)]">
               Drop-In Ice
             </h1>
-            <p className="text-sm text-[var(--text-muted)] mt-0.5 truncate">
+            <p className="text-sm text-[var(--text-muted)] mt-0.5">
               Daily Stick &amp; Puck and Open Hockey
-              {lastUpdatedLabel && (
-                <span> · Updated {lastUpdatedLabel}</span>
-              )}
             </p>
+            {lastUpdatedLabel && (
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                Last updated {lastUpdatedLabel}
+              </p>
+            )}
           </div>
-          {selectedDayIso !== days[0].iso && (
-            <button
-              type="button"
-              onClick={jumpToToday}
-              className="min-h-9 px-3 rounded-full bg-[var(--accent-soft)] text-[var(--accent-text)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
-            >
-              Today
-            </button>
-          )}
+
+          <button
+            type="button"
+            onClick={handleToggleNearest}
+            aria-pressed={sortByNearest}
+            className={`min-h-9 mt-1 px-3 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+              sortByNearest
+                ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]'
+                : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
+            }`}
+          >
+            <LocateFixed className={`w-3.5 h-3.5 ${scanningGps ? 'animate-pulse' : ''}`} />
+            <span>{sortByNearest ? 'Nearest' : 'Near me'}</span>
+          </button>
         </div>
 
         <div
@@ -218,52 +251,63 @@ export function SessionsCalendarView({
 
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 min-w-0">
             <button
               type="button"
               onClick={() => scrollDays(-1)}
               aria-label="Scroll to earlier dates"
-              className="min-h-9 min-w-9 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-body)] hover:text-[var(--text-ink)] flex items-center justify-center transition-colors"
+              className="min-h-8 min-w-8 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-body)] hover:text-[var(--text-ink)] flex items-center justify-center transition-colors shrink-0"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <h2 className="text-sm sm:text-base font-bold text-[var(--text-ink)] px-2 min-w-[132px] text-center">
+            <h2 className="text-sm sm:text-base font-bold text-[var(--text-ink)] px-1.5 text-center whitespace-nowrap">
               {activeDay.monthLabel}
             </h2>
             <button
               type="button"
               onClick={() => scrollDays(1)}
               aria-label="Scroll to later dates"
-              className="min-h-9 min-w-9 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-body)] hover:text-[var(--text-ink)] flex items-center justify-center transition-colors"
+              className="min-h-8 min-w-8 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-body)] hover:text-[var(--text-ink)] flex items-center justify-center transition-colors shrink-0"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="relative">
-            <button
-              type="button"
-              onClick={openDatePicker}
-              aria-label="Jump to any date up to 90 days out"
-              title="Pick any date"
-              className="min-h-9 px-3 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-body)] hover:text-[var(--accent-text)] hover:border-[var(--accent)]/50 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
-            >
-              <CalendarDays className="w-4 h-4" />
-              <span>Pick date</span>
-            </button>
-            <input
-              ref={dateInputRef}
-              type="date"
-              min={days[0].iso}
-              max={maxDateIso}
-              value={selectedDayIso}
-              onChange={(e) => {
-                if (e.target.value) setSelectedDayIso(e.target.value);
-              }}
-              aria-hidden="true"
-              tabIndex={-1}
-              className="sr-only"
-            />
+          <div className="flex items-center gap-1.5 shrink-0">
+            {!isToday && (
+              <button
+                type="button"
+                onClick={jumpToToday}
+                className="min-h-8 px-2.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-text)] text-xs font-semibold whitespace-nowrap hover:opacity-90 transition-opacity"
+              >
+                Today
+              </button>
+            )}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={openDatePicker}
+                aria-label="Pick a date up to 90 days out"
+                title="Pick date"
+                className={`min-h-8 ${!isToday ? 'min-w-8 px-0' : 'px-2.5 gap-1.5'} rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-body)] hover:text-[var(--accent-text)] hover:border-[var(--accent)]/50 text-xs font-semibold inline-flex items-center justify-center transition-colors whitespace-nowrap`}
+              >
+                <CalendarDays className="w-4 h-4 shrink-0" />
+                {isToday && <span>Pick date</span>}
+              </button>
+              <input
+                ref={dateInputRef}
+                type="date"
+                min={days[0].iso}
+                max={maxDateIso}
+                value={selectedDayIso}
+                onChange={(e) => {
+                  if (e.target.value) setSelectedDayIso(e.target.value);
+                }}
+                aria-hidden="true"
+                tabIndex={-1}
+                className="sr-only"
+              />
+            </div>
           </div>
         </div>
 
@@ -343,15 +387,19 @@ export function SessionsCalendarView({
               const startTxt = (session.start_time || '').replace(/\s+/g, '');
               const endTxt = (session.end_time || '').replace(/\s+/g, '');
               const menuOpen = openMenuId === session.id;
+              const distLabel =
+                sortByNearest && Number.isFinite(rink.distance_miles)
+                  ? `${rink.distance_miles.toFixed(1)} mi`
+                  : '';
 
               return (
-                <div key={session.id} className="flex items-start gap-2.5">
-                  <div className="w-[62px] shrink-0 text-right pt-2 leading-tight">
-                    <div className="font-mono tabular-nums text-[12px] font-semibold text-[var(--text-ink)] whitespace-nowrap">
+                <div key={session.id} className="flex items-start gap-2">
+                  <div className="w-[54px] shrink-0 text-right pt-2.5 leading-tight">
+                    <div className="font-mono tabular-nums text-[11px] font-semibold text-[var(--text-ink)] whitespace-nowrap">
                       {startTxt || 'TBD'}
                     </div>
                     {endTxt && (
-                      <div className="font-mono tabular-nums text-[11px] text-[var(--text-muted)] whitespace-nowrap mt-0.5">
+                      <div className="font-mono tabular-nums text-[10px] text-[var(--text-muted)] whitespace-nowrap mt-0.5">
                         {endTxt}
                       </div>
                     )}
@@ -367,7 +415,7 @@ export function SessionsCalendarView({
                         onSelectRink(rink);
                       }
                     }}
-                    className="relative flex-1 min-w-0 flex items-center gap-2.5 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2.5 hover:border-[var(--accent)]/50 transition-colors cursor-pointer"
+                    className="relative flex-1 min-w-0 flex items-center gap-2.5 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-2.5 hover:border-[var(--accent)]/50 transition-colors cursor-pointer"
                   >
                     <RinkThumbnail
                       rink={rink}
@@ -375,99 +423,107 @@ export function SessionsCalendarView({
                       className="w-10 h-10 rounded-xl shrink-0"
                     />
 
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[var(--text-ink)] truncate leading-snug">
-                        {rink.name}
-                      </p>
-                      <p className="text-xs text-[var(--text-muted)] truncate leading-snug mt-0.5">
-                        <span>{displayTitle}</span>
-                        {session.age_tier && <span> · {session.age_tier}</span>}
-                        {session.availability_status === 'full' && (
-                          <span className="ml-1.5 font-semibold text-rose-600 dark:text-rose-400">
-                            · Full
-                          </span>
-                        )}
-                        {session.availability_status === 'waitlist' && (
-                          <span className="ml-1.5 font-semibold text-amber-600 dark:text-amber-400">
-                            · Waitlist
-                          </span>
-                        )}
-                        {session.availability_status === 'check_rink' && (
-                          <span className="ml-1.5 font-semibold text-amber-600 dark:text-amber-400">
-                            · Check rink
-                          </span>
-                        )}
-                      </p>
-                    </div>
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-1.5 min-w-0">
+                        <p className="text-[13px] font-bold text-[var(--text-ink)] truncate leading-tight">
+                          {rink.name}
+                          {distLabel && (
+                            <span className="font-mono tabular-nums font-medium text-[11px] text-[var(--accent-text)] ml-1.5">
+                              {distLabel}
+                            </span>
+                          )}
+                        </p>
 
-                    <div className="flex items-center gap-1 shrink-0">
-                      {hasVerifiedLink && (
-                        <a
-                          href={session.booking_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className={`min-h-8 px-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition-colors whitespace-nowrap ${
-                            isDirectBook
-                              ? 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)]'
-                              : 'bg-[var(--bg-subtle)] hover:bg-[var(--accent-soft)] text-[var(--text-ink)] hover:text-[var(--accent-text)] border border-[var(--border-line)]'
-                          }`}
-                        >
-                          <span>{session.booking_label}</span>
-                          <ExternalLink className="w-3 h-3 shrink-0" />
-                        </a>
-                      )}
-
-                      <div className="relative">
-                        <button
-                          type="button"
-                          aria-label="More session actions"
-                          aria-expanded={menuOpen}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setOpenMenuId((cur) => (cur === session.id ? null : session.id));
-                          }}
-                          className="min-h-8 min-w-8 rounded-full text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] flex items-center justify-center transition-colors"
-                        >
-                          <MoreHorizontal className="w-4 h-4" />
-                        </button>
-
-                        {menuOpen && (
-                          <div
-                            role="menu"
-                            onClick={(e) => e.stopPropagation()}
-                            className="absolute right-0 top-9 z-30 w-44 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-0.5"
+                        <div className="relative shrink-0">
+                          <button
+                            type="button"
+                            aria-label="More session actions"
+                            aria-expanded={menuOpen}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setOpenMenuId((cur) => (cur === session.id ? null : session.id));
+                            }}
+                            className="h-6 w-7 -mr-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] flex items-center justify-center transition-colors"
                           >
-                            <button
-                              type="button"
-                              role="menuitem"
-                              onClick={() => handleAddToCalendar(session, rink)}
-                              className="w-full min-h-9 px-2.5 rounded-xl text-left text-xs font-medium text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-2 transition-colors"
+                            <MoreHorizontal className="w-4 h-4" />
+                          </button>
+
+                          {menuOpen && (
+                            <div
+                              role="menu"
+                              onClick={(e) => e.stopPropagation()}
+                              className="absolute right-0 top-7 z-30 w-44 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-0.5"
                             >
-                              <CalendarPlus className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
-                              <span>Add to calendar</span>
-                            </button>
-                            <button
-                              type="button"
-                              role="menuitem"
-                              onClick={() => handleShareSession(session, rink)}
-                              className="w-full min-h-9 px-2.5 rounded-xl text-left text-xs font-medium text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-2 transition-colors"
-                            >
-                              <Share2 className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
-                              <span>Share session</span>
-                            </button>
-                            {onReportSessionIssue && (
                               <button
                                 type="button"
                                 role="menuitem"
-                                onClick={() => handleReportIssue(session, rink)}
-                                className="w-full min-h-9 px-2.5 rounded-xl text-left text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 inline-flex items-center gap-2 transition-colors"
+                                onClick={() => handleAddToCalendar(session, rink)}
+                                className="w-full min-h-9 px-2.5 rounded-xl text-left text-xs font-medium text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-2 transition-colors"
                               >
-                                <Flag className="w-3.5 h-3.5 shrink-0" />
-                                <span>Report issue</span>
+                                <CalendarPlus className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
+                                <span>Add to calendar</span>
                               </button>
-                            )}
-                          </div>
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick={() => handleShareSession(session, rink)}
+                                className="w-full min-h-9 px-2.5 rounded-xl text-left text-xs font-medium text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-2 transition-colors"
+                              >
+                                <Share2 className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
+                                <span>Share session</span>
+                              </button>
+                              {onReportSessionIssue && (
+                                <button
+                                  type="button"
+                                  role="menuitem"
+                                  onClick={() => handleReportIssue(session, rink)}
+                                  className="w-full min-h-9 px-2.5 rounded-xl text-left text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 inline-flex items-center gap-2 transition-colors"
+                                >
+                                  <Flag className="w-3.5 h-3.5 shrink-0" />
+                                  <span>Report issue</span>
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 min-w-0">
+                        <p className="text-xs text-[var(--text-muted)] truncate leading-tight min-w-0">
+                          <span>{displayTitle}</span>
+                          {session.age_tier && <span> · {session.age_tier}</span>}
+                          {session.availability_status === 'full' && (
+                            <span className="ml-1 font-semibold text-rose-600 dark:text-rose-400">
+                              · Full
+                            </span>
+                          )}
+                          {session.availability_status === 'waitlist' && (
+                            <span className="ml-1 font-semibold text-amber-600 dark:text-amber-400">
+                              · Waitlist
+                            </span>
+                          )}
+                          {session.availability_status === 'check_rink' && (
+                            <span className="ml-1 font-semibold text-amber-600 dark:text-amber-400">
+                              · Check rink
+                            </span>
+                          )}
+                        </p>
+
+                        {hasVerifiedLink && (
+                          <a
+                            href={session.booking_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className={`min-h-7 px-2.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 transition-colors shrink-0 whitespace-nowrap ${
+                              isDirectBook
+                                ? 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)]'
+                                : 'bg-[var(--bg-subtle)] hover:bg-[var(--accent-soft)] text-[var(--text-ink)] hover:text-[var(--accent-text)] border border-[var(--border-line)]'
+                            }`}
+                          >
+                            <span>{session.booking_label}</span>
+                            <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                          </a>
                         )}
                       </div>
                     </div>
