@@ -165,9 +165,7 @@ def fetch_daysmart(rink_name, company, source_url, book_url):
             "is_verified": True,
             "last_verified_at": now.isoformat(),
         }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 def fetch_ical(rink_name, ics_url, source_url, book_url):
     from datetime import timezone
     now = datetime.now(timezone.utc)
@@ -224,9 +222,7 @@ def fetch_ical(rink_name, ics_url, source_url, book_url):
             "is_verified": True,
             "last_verified_at": now.isoformat(),
         }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 def fetch_bond_api(rink_name, facility_id, source_url, book_url):
     from datetime import timezone
     now = datetime.now(timezone.utc)
@@ -282,9 +278,7 @@ def fetch_bond_api(rink_name, facility_id, source_url, book_url):
             "is_verified": True,
             "last_verified_at": now.isoformat(),
         }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 def fetch_bond(rink_name, page_url, fac_filter=""):
     raw_t = ""
     page = requests.get(page_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
@@ -342,8 +336,7 @@ def fetch_bond(rink_name, page_url, fac_filter=""):
             "availability_status": "open", "booking_url": page_url, "source_url": sched_url,
             "is_verified": True, "last_verified_at": now.isoformat(),
         }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 def fetch_ohc(rink_name, ohc_url, book_url):
     html = requests.get(ohc_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
     m = re.search(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*data-seo-events[^>]*>(.*?)</script>', html, re.S)
@@ -380,8 +373,7 @@ def fetch_ohc(rink_name, ohc_url, book_url):
             "booking_url": book_url, "source_url": ohc_url,
             "is_verified": True, "last_verified_at": now.isoformat(),
         }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 FINNLY_RINKS = [
     ("Montclair State Ice Arena", "https://msu.finnlyconnect.com/schedule/260", "https://montclairstatearena.com/public-program/", "https://msu.finnlyconnect.com/schedule/260", 22.0),
 ]
@@ -428,8 +420,7 @@ def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=No
             "booking_url": book_url, "source_url": src_url,
             "is_verified": True, "last_verified_at": now.isoformat(),
         }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None):
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
@@ -463,8 +454,7 @@ def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None
             "booking_url": book_url, "source_url": src_url,
             "is_verified": True, "last_verified_at": now.isoformat(),
         }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 MONTH_MAP = {
     "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
     "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6,
@@ -539,8 +529,7 @@ def fetch_twinoaks():
                 "availability_status": "open", "booking_url": page_u, "source_url": page_u,
                 "is_verified": True, "last_verified_at": now.isoformat(),
             }
-    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
-
+    return sorted(events.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 def fetch_redbank():
     now = datetime.now(timezone.utc)
     rba_url = "https://redbankarmory.com/open-hockey/"
@@ -807,7 +796,7 @@ def discover_and_sync_unmapped_rinks(already_synced_names: set[str]) -> int:
                 break
 
         if found_rows:
-            rows = sorted(found_rows.values(), key=lambda x: (x["session_date"], x["start_time"]))[:25]
+            rows = sorted(found_rows.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
             print(f"[AUTO-DISCOVER] {rname}: {len(rows)} sessions")
             if rid:
                 upsert_rink_sessions(SUPABASE_URL, HEADERS, rid, rows, rname)

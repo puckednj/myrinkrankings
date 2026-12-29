@@ -151,8 +151,7 @@ def fetch_floydhall_events():
             'last_verified_at': datetime.now(eastern).isoformat()
         }
 
-    return sorted(events.values(), key=lambda x: (x['session_date'], x['start_time']))[:30]
-
+    return sorted(events.values(), key=lambda x: (x['session_date'], x['start_time']))[:250]
 def sync_to_supabase():
     rink_id = get_floydhall_rink_id()
     update_rink_website(rink_id)

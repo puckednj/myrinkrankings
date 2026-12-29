@@ -118,7 +118,7 @@ def dedupe_rows(rows: list[dict]) -> list[dict]:
     seen = set()
     out = []
     for r in rows or []:
-        key = r.get("fingerprint") or (
+        key = r.get("unique_fingerprint") or (
             r.get("session_date"),
             r.get("start_time"),
             r.get("end_time"),

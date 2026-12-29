@@ -217,11 +217,7 @@ def _probe_daysmart_slug(slug: str, rink_name: str, now: datetime) -> list[dict]
             "is_verified": True,
             "last_verified_at": now.isoformat(),
         }
-    return sorted(rows_by_fp.values(), key=lambda x: (x["session_date"], x["start_time"]))[:20]
-
-
-
-
+    return sorted(rows_by_fp.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 def probe_finnly_activityitemv2(url: str, rink_name: str, now: datetime) -> list[dict]:
     try:
         resp = requests.get(url, headers=BROWSER_HDRS, timeout=15)
@@ -381,9 +377,7 @@ def _probe_bondsports_or_finnly(slug: str, rink_name: str, now: datetime) -> lis
                 break
         except Exception:
             continue
-    return sorted(rows_by_fp.values(), key=lambda x: (x["session_date"], x["start_time"]))[:20]
-
-
+    return sorted(rows_by_fp.values(), key=lambda x: (x["session_date"], x["start_time"]))[:250]
 import json
 
 CACHE_FILE_REL = "data/rink_probe_cache.json"

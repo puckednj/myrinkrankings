@@ -133,8 +133,7 @@ def fetch_bond_events():
             'last_verified_at': datetime.now(eastern).isoformat()
         }
 
-    return sorted(events.values(), key=lambda x: (x['session_date'], x['start_time']))[:25]
-
+    return sorted(events.values(), key=lambda x: (x['session_date'], x['start_time']))[:250]
 def sync_to_supabase():
     rink_id = get_proskate_rink_id()
     sessions = fetch_bond_events()
