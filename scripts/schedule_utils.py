@@ -121,7 +121,7 @@ def normalize_session_type(raw: str | None) -> str | None:
     low = _re.sub(r"\s+", " ", low)
     if cleaned == "Stick & Puck" or low in ("stick & puck", "stick and puck", "stick n puck", "stick time", "stickandpuck", "sticks & pucks", "sticks and pucks"):
         return "Stick & Puck"
-    if (_re.search(r"\bsticks?\s*(?:&|and|n|'|?)?\s*pucks?\b", low) or _re.search(r"\bstick\s*practice\b", low)) and not _re.search(r"\b(clinic|lesson|class|camp|team|birthday|rental|private|league)\b", low):
+    if (_re.search(r"\bsticks?[\s'-]*(?:&|and|n)?[\s'-]*pucks?\b", low) or _re.search(r"\bstick\s*practice\b", low)) and not _re.search(r"\b(clinic|lesson|class|camp|team|birthday|rental|private|league)\b", low):
         return "Stick & Puck"
     if cleaned == "Open Hockey" or low in ("open hockey", "drop in hockey", "drop-in hockey", "pick up hockey", "pickup hockey", "rat hockey", "shinny"):
         return "Open Hockey"
