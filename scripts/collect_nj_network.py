@@ -52,9 +52,12 @@ BAD_SESSION_RE = re.compile(
 
 def _is_valid_hockey_title(title: str) -> bool:
     t = (title or "").strip()
-    if not t or BAD_SESSION_RE.search(t):
+    if not t:
         return False
-    return bool(re.search(r"\b(stick[\s_-]*time|stick|puck|open.?hockey|drop.?in|pickup|shinny|shoot)\b", t, re.I))
+    is_stick_practice = bool(re.search(r"\b(?:skater|goalie|adult|open|public)?\s*sticks?\s*practice\b", t, re.I)) and not bool(re.search(r"\b(clinic|lesson|class|camp|team|birthday|rental|private|league)\b", t, re.I))
+    if BAD_SESSION_RE.search(t) and not is_stick_practice:
+        return False
+    return bool(re.search(r"\b(stick[\s_-]*time|sticks?|pucks?|open.?hockey|drop.?in|pickup|shinny|shoot)\b", t, re.I))
 
 def _norm_stype(raw_stype: str | None, title: str) -> str | None:
     if not _is_valid_hockey_title(title):

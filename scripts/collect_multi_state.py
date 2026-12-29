@@ -454,6 +454,23 @@ def main(states: list[str] | None = None) -> int:
     total_sessions = 0
     matched_rinks = 0
 
+    import time as _time
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    deadline = _time.monotonic() + 240
+
+    def _probe_rink(r, st, slugs):
+        if _time.monotonic() > deadline:
+            return r, st, slugs, [], ""
+        for slug in slugs:
+            if _time.monotonic() > deadline:
+                break
+            hit = _probe_daysmart_slug(slug, r["name"], now) or _probe_bondsports_or_finnly(slug, r["name"], now)
+            if hit:
+                return r, st, slugs, hit, slug
+        return r, st, slugs, [], ""
+
+    work = []
     for st in active_states:
         spec = get_state_spec(st)
         state_rinks = [r for r in rinks_map.values() if r["state"] == st and r.get("id")]
@@ -464,15 +481,23 @@ def main(states: list[str] | None = None) -> int:
             slugs = _slug_variants(r["name"], st)
             if cached_entry.get("slug") and cached_entry["slug"] not in slugs:
                 slugs = [cached_entry["slug"], *slugs]
+            work.append((r, st, slugs))
 
-            found: list[dict] = []
-            matched_slug = ""
-            for slug in slugs:
-                found = _probe_daysmart_slug(slug, r["name"], now) or _probe_bondsports_or_finnly(slug, r["name"], now)
-                if found:
-                    matched_slug = slug
-                    break
-            if not found and SERPER_MAX_CREDITS_PER_RUN > 0:
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futures = [pool.submit(_probe_rink, r, st, slugs) for r, st, slugs in work]
+        for fut in as_completed(futures):
+            if _time.monotonic() > deadline:
+                print("[MULTI-STATE] Soft 240s deadline reached; saving progress cleanly.")
+                for pending in futures:
+                    pending.cancel()
+                break
+            try:
+                r, st, slugs, found, matched_slug = fut.result()
+            except Exception as exc:
+                print(f"[MULTI-STATE WARN] probe error: {exc}")
+                continue
+            cache_key = f"{st}|{r['name'].lower()}"
+            if not found and SERPER_MAX_CREDITS_PER_RUN > 0 and _time.monotonic() <= deadline:
                 discovered = _discover_slug_via_serper(r["name"], st, r.get("city", ""), serper_budget)
                 if discovered and discovered not in slugs:
                     found = _probe_daysmart_slug(discovered, r["name"], now) or _probe_bondsports_or_finnly(discovered, r["name"], now)
