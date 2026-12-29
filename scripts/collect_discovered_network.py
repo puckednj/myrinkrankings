@@ -60,6 +60,9 @@ DAYSMART_TARGETS = [
     (91, "PA", "Baierl Ice Complex", "baierl", "https://apps.daysmartrecreation.com/dash/x/#/online/baierl/calendar", "https://baierltoyotaicecomplex.com"),
     (97, "PA", "RMU Island Sports Center", "rmu", "https://apps.daysmartrecreation.com/dash/x/#/online/rmu/calendar", "https://apps.daysmartrecreation.com/dash/x/rmu/programs"),
     (110, "PA", "S&T Bank Arena", "wtrc", "https://apps.daysmartrecreation.com/dash/x/#/online/wtrc/calendar", "https://apps.daysmartrecreation.com/dash/x/#/online/wtrc/calendar"),
+    (346, "CA", "Toyota Sports Performance Center", "tspc", "https://apps.daysmartrecreation.com/dash/x/#/online/tspc/calendar", "https://www.toyotasportsperformancecenter.com/"),
+    (343, "CO", "Edge Ice Arena", "edgeice", "https://apps.daysmartrecreation.com/dash/x/#/online/edgeice/calendar", "https://www.ifoothills.org/edge-ice-arena/"),
+    (335, "IL", "Fifth Third Arena", "blackhawks", "https://apps.daysmartrecreation.com/dash/x/#/online/blackhawks/calendar", "https://www.fifththirdarena.com/"),
 ]
 
 FINNLY_TARGETS = [
@@ -81,6 +84,7 @@ GCAL_TARGETS = [
     (263, "MA", "Gallo Ice Arena", "https://calendar.google.com/calendar/embed?height=600&#038;wkst=1&#038;bgcolor=%23ffffff&#038;ctz=America%2FNew_York&#038;src=bWJwYjAyNTUzQGdtYWlsLmNvbQ&#038;src=MWd1YXVmZzlydW5mMTFycW5hODdtOXI2bHNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&#038;src=ZHJjdTAybHFyNjNmbTFsZGphb2lubmRxMDRAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&#038;src=bmpqZWVvMW5xNmVtbTZsMTZkcTZrMHVsbzhAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&#038;src=Y2Nza2JpOG92NW9sZDRvN3FydHFuZnNlaTBAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&#038;src=bDg2NzN0Y2M1ZGR2ZzFydmw5ZWEzaGx1NjBAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&#038;src=ZWdqdGdnZzF1MWM0M2drYmU3NzNsY3RsY2dAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&#038;src=MWZvdjJtc2hqMTQzcWprN2E1YTAzdGZxM3NAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&#038;src=azdpY3JqczIyYzI1ODZoOHUycmZuNnRzbThAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ", "https://galloarena.com/"),
     (60, "NJ", "Atlantic City Skate Zone", "https://calendar.google.com/calendar/embed?src=atlanticcityicerink@gmail.com&ctz=America%2FNew_York", "https://www.acnj.gov/pages/skate-zone"),
     (148, "NY", "Shove Park Ice Rink", "https://calendar.google.com/calendar/embed?src=camillusparksrec%40gmail.com&ctz=America%2FNew_York", "https://www.camillusrecreation.com/"),
+    (246, "MA", "John A. Ryan Arena", "https://calendar.google.com/calendar/embed?src=Y183dHM5YWdjcnJxY3ZsYmxkZHZkaTh0MHBrOEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&ctz=America%2FNew_York", "https://belmontyouthhockey.sportngin.com/events-page"),
 ]
 
 BOND_PAGE_TARGETS = [
