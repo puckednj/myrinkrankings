@@ -70,6 +70,7 @@ DAYSMART_TARGETS = [
 ]
 
 FINNLY_TARGETS = [
+    (89, "PA", "Galactic Ice", ["https://galacticice.finnlyconnect.com/schedule/913"], "https://galacticice.finnlyconnect.com/schedule/913"),
     (250, "MA", "Boch Ice Center", ["https://boch.finnlyconnect.com/schedule/181"], "https://bochice.com/"),
     (251, "MA", "Canton Ice House", ["https://cih.finnlyconnect.com/schedule/594"], "https://www.cantonicehouse.com/"),
     (224, "MA", "Foxboro Sports Center", ["https://foxborosportscenter.finnlyconnect.com/schedule/169"], "https://foxborosportscenter.net/"),
@@ -102,6 +103,8 @@ BOND_PAGE_TARGETS = [
 ]
 
 BOND_API_TARGETS = [
+    (83, "PA", "Twin Ponds Ice Arena", 315, "https://www.twinponds.com/"),
+    (161, "NY", "LECOM Harborcenter", 532, "https://www.rinksatharborcenter.com/"),
     (50, "PA", "Grundy Arena", 322, "https://bondsports.co/org/322/330/schedule"),
     (72, "PA", "Northeast Skate Zone", 329, "https://bondsports.co/org/323/329/schedule"),
     (195, "CT", "Champions Skating Center", 339, "https://www.championsskatingcenter.com/"),
@@ -123,6 +126,7 @@ BOND_API_TARGETS = [
 
 
 DAYSMART_FACILITY_TARGETS = [
+    (24, "CT", "Chelsea Piers Connecticut", "chelsea", "4", "https://apps.daysmartrecreation.com/dash/x/#/online/chelsea/login"),
     (340, "TN", "Ford Ice Center Bellevue", "predators", "2", "https://apps.daysmartrecreation.com/dash/x/#/online/predators/calendar?facility_ids=2", "https://www.fordicecenter.com/bellevue"),
 ]
 

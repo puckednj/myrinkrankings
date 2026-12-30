@@ -62,7 +62,7 @@
 - [ ] Wave 4 ? Remaining Bond Sports rinks: `Chelsea Piers CT (24)`, `McCann NY (40)`, `LECOM Harborcenter NY (161)`, `Twin Ponds PA (83)`.
 - [ ] Wave 4 ? Reusable `EZFacility` (`/Sessions/FilterResults`) & `Crossbar` adapters: `Danbury CT (182)`, `Brewster NY (27)`, `Classic Rink NY (170)`, `NorthStar MA (213)`, `South Windsor CT (199)`.
 - [ ] Wave 4 ? Remaining US states & NHL practice rinks: `AZ 344 Ice Den Scottsdale`, `CA 345 Great Park Ice`, `FL 348/349 IceDen & IcePlex`, `MI 329 USA Hockey Arena`, `OH 337 Ice Haus`, `MO 338 Centene`, `TN` Antioch/Clarksville (`predators` `fac=1/3`), `WI 339 Legacy20`, `TX 341 StarCenter`, `RI`.
-- [ ] Check `scripts/collect_floydhall.py` to decide whether to add it to `scripts/sync_all_rinks_runner.py`.
+- [x] Audited `scripts/collect_floydhall.py` (currently broken: `re.compile` before `import re` + corrupted `\x08` regex) - kept OUT of runner until rewritten/fixed.
 - [ ] Audit `data/finnly_ssr_dry_run.json` Tier 2 (203 rows) before any promotion.
 - [ ] Schedule Registry in Supabase (`schedule_platform`, `schedule_source_url`, `booking_url_override`, `schedule_health`) so Admin-approved rinks auto-sync with zero code edits.
 - [ ] Security hardening: migrate `ADMIN_PIN` from client env (`VITE_ADMIN_PIN`) to Supabase Auth/RLS.
