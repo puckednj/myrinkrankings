@@ -47,7 +47,6 @@ HEADERS = {
 
 # Reusable Crossbar /schedule/YYYY-MM-DD targets: (rink_id, state, name, base_url)
 CROSSBAR_TARGETS = [
-    (179, "CT", "Greenwich Skating Club", "https://www.greenwichskatingclub.org"),
     (107, "PA", "ErieBank Sports Park", "https://www.eriesportspark.org"),
     (331, "MI", "Patterson Ice Center", "https://www.pattersonicecenter.com"),
     (199, "CT", "South Windsor Arena", "https://www.southwindsorarena.com"),

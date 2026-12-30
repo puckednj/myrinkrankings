@@ -67,7 +67,7 @@
 - [x] Wave 4E (`0d2df39`): Reusable `Crossbar` collector live (`MI 331 Patterson: 59`, `CT 199 South Windsor: 9` - State #12 Michigan!).
 - [ ] Wave 4F - Remaining public NJ rinks & remaining 0-session US states (`OH 337`, `TX 341`, `AZ 344`, `MI 329/330/332`). + Predators `fac=1/3` (Antioch, Clarksville) if desired in DB.
 - [ ] Wave 4E - Remaining public NJ rinks: `The Ice Palace (293)`, `Rock Ice Center (14)`, `Middletown Ice World (15)` (Bond Sports), `Warinanco (61)`, `Ice House NJ (4)`, `RWJBarnabas Hockey House (51)`, `Mercer County (63)`, `Mackay (53)`, `Rich Korpi (54)`, `American Dream (55)`, `Cutting Edge (56)`, `John Piccolo (58)`, `Secaucus (62)`, `Ironbound (64)`, `Charlie Heger (71)` (RecDesk), `Woodbridge (10/350)` duplicate check.
-- [ ] Skip-confirmed private/school NJ rinks (6): `65 Hobey Baker`, `66 Lisa McGraw`, `67 Tsai Field House`, `68 Beacon Hill`, `69 Englewood Field Club`, `70 Essex Hunt Club`.
+- [ ] Skip-confirmed private/school NJ rinks (6): `65 Hobey Baker`, `66 Lisa McGraw`, `67 Tsai Field House`, `68 Beacon Hill`, `69 Englewood Field Club`, `70 Essex Hunt Club`; CT: `179 Greenwich Skating Club` (members-only private club).
 - [ ] Reusable `Crossbar` adapter (`CT 199 South Windsor`) + additional EZFacility rinks (`NY 170 Classic`, `MA 213 NorthStar`).
 - [ ] Audit `data/finnly_ssr_dry_run.json` Tier 2 (203 rows) before any promotion.
 - [ ] Schedule Registry in Supabase (`schedule_platform`, `schedule_source_url`, `booking_url_override`, `schedule_health`) so Admin-approved rinks auto-sync with zero code edits.
