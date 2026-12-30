@@ -25,9 +25,9 @@
 ---
 
 ## 2026-12-29 Production State & Handoff
-- **Live DB scoreboard:** **2,404 upcoming sessions** across **67 / 341 active rinks** in **10 active states**.
-- **By state:** `NJ: 22/47`, `PA: 19/51`, `CT: 9/46`, `NY: 6/84`, `MA: 5/87`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1`.
-- **Latest pushed commit before this doc update:** `687d98f` (`origin/main`, Sync #112 succeeded).
+- **Live DB scoreboard:** **2,417 upcoming sessions** across **69 / 341 active rinks** in **11 active states**.
+- **By state:** `NJ: 22/47`, `PA: 19/51`, `CT: 9/46`, `NY: 6/84`, `MA: 5/87`, `FL: 2/3`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1`.
+- **Latest pushed commit before this doc update:** `230a7c6` (`origin/main`, Sync #113 succeeded).
 - **Link health:** `CHECKED=332 | DEAD=0 | NEW_ALERTS=0` (63 Supabase URL fixes applied; nightly alerts live at `08:30 UTC`).
 - **Locked Drop-In Ice UI/UX Rules:**
   - 90-day backend horizon & `Pick date` range; 30-day rolling oval strip; `"Confirm 30+ day dates"` hint when >30 days out.
@@ -48,7 +48,7 @@
   - **Cicero Twin Rinks (`NY 145`) operates as The MACC** (DB website fixed to `https://www.midstateny.org/`).
   - DaySmart `predators` is shared across Antioch (`fac=1`), Bellevue (`fac=2`), Clarksville (`fac=3`), Centennial (`fac=4`) - ALWAYS use `fetch_daysmart_facility()`. All 4 returned 50/50 sample events; only Bellevue (`340`) is currently in DB.
   - DaySmart `chelsea` is shared across `Sky Rink - Chelsea` (`fac=2`, DB `25 NY`, already active on Bond API: 76 sessions) and `CPM Events/CPCT Schedule` (`fac=4`, DB `24 CT`).
-  - DaySmart `palmbeach` slug is a field sports complex, NOT Palm Beach Ice Works (`FL 347`).
+  - DaySmart `palmbeach` slug is a field sports complex, NOT Palm Beach Ice Works (`FL 347`). Real PBIW is FinnlyConnect `palmbeach.finnlyconnect.com/schedule/388` (10 live sessions). DaySmart `panthers` covers `IceDen` (`fac=1`, `FL 348`, 4 live), `Performance Center` (`fac=2`), and `Baptist Health IcePlex` (`fac=3`, `FL 349`, travel-team practices only).
   - `Hollydell North (NJ 356)` shares `hollydell` with Hollydell Ice Arena - skipped until facility-filtered.
   - `Milford Ice Pavilion (CT 189, fac=341)` returns 69 `Freestyle Drop In` figure-skating items - properly excluded.
   - `scripts/collect_floydhall.py` is currently broken (`re.compile` before `import re` + corrupted `\x08` regex) - kept OUT of `sync_all_rinks_runner.py`.
@@ -63,7 +63,8 @@
 - [x] Nightly dead-link checker live (`aa98914` -> `ec5e007` -> `5e0afc2`) + fixed all 63 dead/stale rink URLs (`CHECKED=332 | DEAD=0`).
 - [x] Wave 4A + 4C live: `PA 83 Twin Ponds (73)`, `PA 89 Galactic Ice (25)`, `CT 182 Danbury (6)`, reusable `scripts/collect_ezfacility.py` wired into CI, `Stick & Shoot` / `_norm_stype` fix (`868e897`..`687d98f`).
 - [x] Audited `scripts/collect_floydhall.py` (broken syntax/regex, excluded from CI until rewritten).
-- [ ] Wave 4D - New US states (`AZ, FL, IN, MI, MN, MO, OH, RI, TX, WI`) + Predators `fac=1/3` (Antioch, Clarksville) if desired in DB.
+- [x] Wave 4D (Florida + RI wired, `230a7c6`): `FL 347 Palm Beach Ice Works (10)`, `FL 348 Panthers IceDen (4)`, `FL 349 IcePlex` (travel-only), `RI 327 Adelard Arena` (Bond `org=429`).
+- [ ] Wave 4E - Reusable `Crossbar` adapter (`MI 331 Patterson` -> State #12!, `CT 199 South Windsor`) + `.ics` check (`OH 337`, `MI 332`, `MI 330`). + Predators `fac=1/3` (Antioch, Clarksville) if desired in DB.
 - [ ] Wave 4E - Remaining public NJ rinks: `The Ice Palace (293)`, `Rock Ice Center (14)`, `Middletown Ice World (15)` (Bond Sports), `Warinanco (61)`, `Ice House NJ (4)`, `RWJBarnabas Hockey House (51)`, `Mercer County (63)`, `Mackay (53)`, `Rich Korpi (54)`, `American Dream (55)`, `Cutting Edge (56)`, `John Piccolo (58)`, `Secaucus (62)`, `Ironbound (64)`, `Charlie Heger (71)` (RecDesk), `Woodbridge (10/350)` duplicate check.
 - [ ] Skip-confirmed private/school NJ rinks (6): `65 Hobey Baker`, `66 Lisa McGraw`, `67 Tsai Field House`, `68 Beacon Hill`, `69 Englewood Field Club`, `70 Essex Hunt Club`.
 - [ ] Reusable `Crossbar` adapter (`CT 199 South Windsor`) + additional EZFacility rinks (`NY 170 Classic`, `MA 213 NorthStar`).

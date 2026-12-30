@@ -21,7 +21,7 @@
   - `scripts/collect_proskate.py`
   - `scripts/collect_nj_network.py` (`DaySmart`, `Bond API`, `Bond`, `OHC`, `FinnlyConnect`, `FullCalendar`, `Twin Oaks`, `Red Bank`; `_norm_stype` delegates to `schedule_utils.normalize_session_type`)
   - `scripts/collect_multi_state.py` (parallelized 10-worker slug probe + 240s clean deadline; ~33-44s in CI)
-  - `scripts/collect_discovered_network.py` (53 verified US targets across 11 states using 6 parallel workers + `fetch_daysmart_facility()` for multi-rink DaySmart accounts)
+  - `scripts/collect_discovered_network.py` (57 verified US targets across 12 states using 6 parallel workers + `fetch_daysmart_facility()` for multi-rink DaySmart accounts)
   - `scripts/collect_ezfacility.py` (reusable EZFacility `/Sessions/FilterResults` adapter: auto-discovers positive `LocationId`, `Resources`, and hockey `ReservationTypes`; currently `CT 182 Danbury`, `NY 27 Brewster`)
   - `scripts/prune_past_sessions.py`
 - **Reusable Discovery Tool:** `scripts/discover_all_platforms.py` (local scan saved to gitignored `data/platform_discovery.csv`).
@@ -31,7 +31,7 @@
 - **Seasonal ice context:** Active high-school hockey season limits open/stick-and-puck ice during peak winter schedules, with higher drop-in volume expected post-season.
 
 ## 4. Latest Verified Run Snapshot (2026-12-29)
-- **Live DB totals:** **2,404 upcoming sessions** across **67 / 341 active rinks** in **10 active states** (up from 2,266 / 64 before Wave 4A+4C, and 493 / 30 earlier the same day).
+- **Live DB totals:** **2,417 upcoming sessions** across **69 / 341 active rinks** in **11 active states** (up from 2,266 / 64 before Wave 4A+4C, and 493 / 30 earlier the same day).
 - **Link health:** **332 / 332 active rink websites live** (`DEAD=0`, `NEW_ALERTS=0` after 63 Supabase URL fixes; nightly alerts enabled).
-- **By state:** `NJ: 22/47`, `PA: 19/51`, `CT: 9/46`, `NY: 6/84`, `MA: 5/87`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1` (0 yet in `AZ, FL, IN, MI, MN, MO, OH, RI, TX, WI`).
-- **Key commits:** `23b55a1` (redesign v2), `4cecd69` (90-day horizon + zero-dead-link pills + `.ics`), `125cd48` (2-line cards + Near me GPS sort), `01d70c1` (raised 13 collector caps to 250), `f9e1b98` (pure-ASCII matcher + parallelized `collect_multi_state.py`), `0928fed` (Wave 2: 15 Bond API rinks), `2bd4d16` (Wave 3), `e630a89` (`Ford Ice Bellevue` TN: 30 sessions), `d645126` (`.gitignore` + `discover_all_platforms.py`), `aa98914` (docs + dead-link checker), `ec5e007` (safer checker), `5e0afc2` (enable nightly link alerts after 332/332 clean), `868e897` (Wave 4A: `PA 89`, `PA 83`, `NY 161`, `CT 24`), `fbc5f39` (`CT 24` tuple + `TN 340` URL + `WI 339`), `50ed51b` (`collect_ezfacility.py` + CI runner), `9b2159c` (`Stick & Shoot` + EZFacility Supabase schema), `687d98f` (`_norm_stype` -> `normalize_session_type`, unlocked `PA 89: 25` live).
+- **By state:** `NJ: 22/47`, `PA: 19/51`, `CT: 9/46`, `NY: 6/84`, `MA: 5/87`, `FL: 2/3`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1` (0 yet in `AZ, IN, MI, MN, MO, OH, RI, TX, WI`).
+- **Key commits:** `23b55a1` (redesign v2), `4cecd69` (90-day horizon + zero-dead-link pills + `.ics`), `125cd48` (2-line cards + Near me GPS sort), `01d70c1` (raised 13 collector caps to 250), `f9e1b98` (pure-ASCII matcher + parallelized `collect_multi_state.py`), `0928fed` (Wave 2: 15 Bond API rinks), `2bd4d16` (Wave 3), `e630a89` (`Ford Ice Bellevue` TN: 30 sessions), `d645126` (`.gitignore` + `discover_all_platforms.py`), `aa98914` (docs + dead-link checker), `ec5e007` (safer checker), `5e0afc2` (enable nightly link alerts after 332/332 clean), `868e897` (Wave 4A: `PA 89`, `PA 83`, `NY 161`, `CT 24`), `fbc5f39` (`CT 24` tuple + `TN 340` URL + `WI 339`), `50ed51b` (`collect_ezfacility.py` + CI runner), `9b2159c` (`Stick & Shoot` + EZFacility Supabase schema), `687d98f` (`_norm_stype`), `f5bb903` (docs), `230a7c6` (Wave 4D: `FL 347/348/349` + `RI 327`, Florida live!).
