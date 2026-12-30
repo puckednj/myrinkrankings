@@ -28,7 +28,7 @@
 ## 2026-12-29 Production State & Handoff
 - **Live DB scoreboard:** **2,266 upcoming sessions** across **64 / 341 active rinks** in **10 active states**.
 - **By state:** `NJ: 22/47`, `PA: 17/51`, `CT: 8/46`, `NY: 6/84`, `MA: 5/87`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1`.
-- **Latest pushed commit before this doc update:** `d645126` (`origin/main`).
+- **Latest pushed commit before this doc update:** `ec5e007` (prev `d645126`) (`origin/main`).
 - **Locked Drop-In Ice UI/UX Rules:**
   - 90-day backend horizon & `Pick date` range; 30-day rolling oval strip; `"Confirm 30+ day dates"` hint when >30 days out.
   - Wide 2-line cards (Row 1: Rink name + optional GPS distance + `...` menu; Row 2: exact title + optional age/status + single `Book` or `Schedule` pill; hide pill if URL missing/generic/broken).
@@ -56,7 +56,7 @@
 - [x] Wave 2: 15 Bond API rinks (incl. fixed Grundy `322`, Champions CT, Klick Lewis PA, NYC Sky Rink, Exeter NH) + Oaks Center Ice PA + parallelized `collect_discovered_network.py` (`0928fed`).
 - [x] Wave 3: `TSPC` CA, `Edge` CO, `Fifth Third` IL, `John A. Ryan` MA, `Ford Ice Bellevue` TN (`2bd4d16`, `e630a89`).
 - [x] Nightly dead-link checker (`scripts/check_rink_links.py` + `.github/workflows/check-links.yml`).
-- [ ] Update `Ocean Ice Palace (NJ 293)` website in Admin Console from `oceanicepalace.com` to `https://www.theicepalace.net/`.
+- [x] Fixed all 63 dead/stale rink URLs in Supabase (`CHECKED=332 | DEAD=0`, incl. `NJ 293 -> https://www.theicepalace.net/`, `Fifth Third -> blackhawksicecenter.com`, `Cicero -> midstateny.org`, `Galactic Ice PA 89 -> galacticice.finnlyconnect.com`).
 - [ ] Wave 4 ? Remaining public NJ rinks: `The Ice Palace (293)`, `Rock Ice Center (14)`, `Middletown Ice World (15)` (Bond Sports), `Warinanco (61)`, `Ice House NJ (4)`, `RWJBarnabas Hockey House (51)`, `Mercer County (63)`, `Mackay (53)`, `Rich Korpi (54)`, `American Dream (55)`, `Cutting Edge (56)`, `John Piccolo (58)`, `Secaucus (62)`, `Ironbound (64)`, `Charlie Heger (71)` (RecDesk), `Woodbridge (10/350)` duplicate check.
 - [ ] Skip-confirmed private/school NJ rinks (6): `65 Hobey Baker`, `66 Lisa McGraw`, `67 Tsai Field House`, `68 Beacon Hill`, `69 Englewood Field Club`, `70 Essex Hunt Club`.
 - [ ] Wave 4 ? Remaining Bond Sports rinks: `Chelsea Piers CT (24)`, `McCann NY (40)`, `LECOM Harborcenter NY (161)`, `Twin Ponds PA (83)`.

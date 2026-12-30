@@ -29,6 +29,7 @@
 - **Seasonal ice context:** Active high-school hockey season limits open/stick-and-puck ice during peak winter schedules, with higher drop-in volume expected post-season.
 
 ## 4. Latest Verified Run Snapshot (2026-12-29)
+- **Link health:** **332 / 332 active rink websites live** (`DEAD=0` after 63 Supabase URL fixes; nightly alerts enabled).
 - **Live DB totals:** **2,266 upcoming sessions** across **64 / 341 active rinks** in **10 active states** (up from 493 sessions / 30 rinks earlier the same day).
 - **By state:** `NJ: 22/47`, `PA: 17/51`, `CT: 8/46`, `NY: 6/84`, `MA: 5/87`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1` (0 yet in `AZ, FL, IN, MI, MN, MO, OH, RI, TX, WI`).
 - **Key commits:** `23b55a1` (redesign v2), `4cecd69` (90-day horizon + zero-dead-link pills + `.ics`), `125cd48` (2-line cards + Near me GPS sort), `01d70c1` (raised 13 collector caps from 20-50 to 250), `f9e1b98` (pure-ASCII `Sticks & Pucks` / `Stick Practice` matcher + parallelized `collect_multi_state.py`), `0928fed` (Wave 2: 15 Bond API rinks + parallel fetches), `2bd4d16` (Wave 3: `TSPC` CA, `Edge` CO, `Fifth Third` IL, `John A. Ryan` MA), `e630a89` (`fetch_daysmart_facility` + `Ford Ice Bellevue` TN: 30 sessions), `d645126` (`.gitignore` + `discover_all_platforms.py`).
