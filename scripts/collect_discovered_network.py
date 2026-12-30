@@ -70,6 +70,8 @@ DAYSMART_TARGETS = [
 ]
 
 FINNLY_TARGETS = [
+    (338, "MO", "Centene Community Ice Center", ["https://centene.finnlyconnect.com/schedule/391"], "https://www.centenecommunityicecenter.com/"),
+    (341, "TX", "Children's Health StarCenter Farmers Branch", ["https://starcenter.finnlyconnect.com/schedule/961"], "https://www.nhl.com/stars/starcenters/farmers-branch"),
     (347, "FL", "Palm Beach Ice Works", ["https://palmbeach.finnlyconnect.com/schedule/388"], "https://www.palmbeachiceworks.com/"),
     (339, "WI", "Legacy20 / Mullett Ice Center", ["https://mulletticecenter.finnlyconnect.com/schedule/699"], "https://mulletticecenter.finnlyconnect.com/schedule/699"),
     (89, "PA", "Galactic Ice", ["https://galacticice.finnlyconnect.com/schedule/913"], "https://galacticice.finnlyconnect.com/schedule/913"),

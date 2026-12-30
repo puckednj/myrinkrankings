@@ -123,7 +123,7 @@ def normalize_session_type(raw: str | None) -> str | None:
         return "Stick & Puck"
     if (_re.search(r"\bsticks?[\s'-]*(?:&|and|n)?[\s'-]*pucks?\b", low) or _re.search(r"\bstick\s*practice\b", low) or _re.search(r"\bsticks?[\s'-]*(?:&|and|n)?[\s'-]*shoots?\b", low) or _re.search(r"\bskate[\s'-]*(?:&|and)[\s'-]*shoot\b", low)) and not _re.search(r"\b(clinic|lesson|class|camp|team|birthday|rental|private|league)\b", low):
         return "Stick & Puck"
-    if cleaned == "Open Hockey" or low in ("open hockey", "drop in hockey", "drop-in hockey", "pick up hockey", "pickup hockey", "rat hockey", "shinny"):
+    if cleaned == "Open Hockey" or low in ("open hockey", "drop in hockey", "drop-in hockey", "adult drop-in", "adult drop in", "adult drop-in hockey", "adult drop in hockey", "pick up hockey", "pickup hockey", "rat hockey", "shinny"):
         return "Open Hockey"
     if any(_re.search(pat, low) for pat in STICK_AND_PUCK_PATTERNS):
         if not NON_DROPIN_SESSION_RE.search(low) and "rental" not in low:
