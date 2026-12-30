@@ -13,6 +13,7 @@ REGIONS_AND_COLLECTORS = {
         "scripts/collect_multi_state.py",
         "scripts/collect_discovered_network.py",
         "scripts/collect_ezfacility.py",
+    "scripts/collect_crossbar.py",
     "scripts/prune_past_sessions.py",
     ],
 }
