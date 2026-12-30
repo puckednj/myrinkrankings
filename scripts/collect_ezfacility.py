@@ -3,7 +3,7 @@ import html
 import os
 import re
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -13,6 +13,7 @@ from schedule_utils import (
     EASTERN,
     classify_session_type,
     is_rental_only_title,
+    normalize_session_type,
     sanitize_title,
     upsert_rink_sessions,
 )
@@ -43,30 +44,33 @@ HEADERS = {
     "Prefer": "resolution=merge-duplicates,return=minimal",
 }
 
-# Reusable EZFacility /Sessions targets: (rink_id, state, name, base_url)
 EZFACILITY_TARGETS = [
     (182, "CT", "Danbury Ice Arena", "https://danburyarena.ezfacility.com"),
     (27, "NY", "Brewster Ice Arena", "https://brewstericearena.ezfacility.com"),
 ]
 
 HOCKEY_TYPE_RE = re.compile(
-    r"open\s*hockey|stick\s*(?:&|and)?\s*puck|stick(?:s)?\s*practice|stick\s*(?:&|and)?\s*shoot|drop[\s-]*in|pick[\s-]*up|shinny|rat\s*hockey|noon\s*hockey|lunch\s*hockey",
+    r"open\s*hockey|stick\s*(?:&|and)?\s*(?:puck|shoot)|stick(?:s)?\s*practice|skate\s*(?:&|and)\s*shoot|drop[\s-]*in|pick[\s-]*up|shinny|rat\s*hockey|noon\s*hockey|lunch\s*hockey",
     re.I,
 )
 
 
-def parse_ez_dt(raw: str | None) -> str | None:
+def split_ez_dt(raw: str | None) -> tuple[str | None, str | None, datetime | None]:
     if not raw:
-        return None
-    s = str(raw).strip()
-    m = re.match(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", s)
+        return None, None, None
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})", str(raw).strip())
     if not m:
-        return None
+        return None, None, None
+    d_str, t_str = m.group(1), m.group(2)
     try:
-        dt = datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S")
-        return dt.replace(tzinfo=EASTERN).isoformat()
+        dt = datetime.strptime(f"{d_str}T{t_str}", "%Y-%m-%dT%H:%M:%S").replace(tzinfo=EASTERN)
+        return d_str, t_str, dt
     except Exception:
-        return None
+        return None, None, None
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40]
 
 
 def fetch_ezfacility_sessions(rid: int, name: str, base_url: str, days: int = 90) -> list[dict]:
@@ -79,7 +83,6 @@ def fetch_ezfacility_sessions(rid: int, name: str, base_url: str, days: int = 90
     resp.raise_for_status()
     page = resp.text
 
-    # Collect all positive numeric LocationId values (hidden inputs or select options)
     loc_ids = []
     for m in re.finditer(r'name="LocationId"[^>]*value="([1-9]\d*)"|value="([1-9]\d*)"[^>]*name="LocationId"', page):
         v = m.group(1) or m.group(2)
@@ -93,10 +96,7 @@ def fetch_ezfacility_sessions(rid: int, name: str, base_url: str, days: int = 90
     if not loc_ids:
         loc_ids = [""]
 
-    # Collect all resources
     resources = re.findall(r'name="(Resources\[(\d+)\]\.Id)"[^>]*value="([^"]+)"', page)
-
-    # Identify hockey reservation type IDs dynamically from labels
     res_pairs = re.findall(
         r'</i>\s*([^<]{2,50}?)\s*</label>.*?ReservationTypes\[\d+\]\.Id[^>]*value="(\d+)"',
         page,
@@ -113,10 +113,11 @@ def fetch_ezfacility_sessions(rid: int, name: str, base_url: str, days: int = 90
 
     tok_m = re.search(r'name="__RequestVerificationToken"[^>]*value="([^"]+)"', page)
     now_et = datetime.now(EASTERN)
+    verified_at = datetime.now(timezone.utc).isoformat()
     start_str = now_et.strftime("%Y-%m-%d")
     end_str = (now_et + timedelta(days=days)).strftime("%Y-%m-%d")
 
-    seen_keys = set()
+    seen_fp = set()
     rows = []
     for loc_id in loc_ids:
         data = [("LocationId", loc_id)] if loc_id else []
@@ -156,32 +157,37 @@ def fetch_ezfacility_sessions(rid: int, name: str, base_url: str, days: int = 90
             title = sanitize_title(raw_title)
             if not title or is_rental_only_title(title):
                 continue
-            stype = classify_session_type(title, name, sess_url)
-            if not stype:
+            stype = normalize_session_type(classify_session_type(title, name, sess_url) or title)
+            if stype not in ("Stick & Puck", "Open Hockey"):
                 continue
-            start_iso = parse_ez_dt(ev.get("start"))
-            end_iso = parse_ez_dt(ev.get("end"))
-            if not start_iso:
+            s_date, s_time, s_dt = split_ez_dt(ev.get("start"))
+            _, e_time, _ = split_ez_dt(ev.get("end"))
+            if not s_date or not s_time or not s_dt:
                 continue
-            try:
-                if datetime.fromisoformat(start_iso) < now_et - timedelta(minutes=15):
-                    continue
-            except Exception:
+            if s_dt < now_et - timedelta(minutes=15):
                 continue
-            dedupe = (rid, title.lower(), start_iso, end_iso or "")
-            if dedupe in seen_keys:
+            fp = f"ezf-{slugify(name)}-{s_date}-{s_time[:5]}-{slugify(title)}"
+            if fp in seen_fp:
                 continue
-            seen_keys.add(dedupe)
+            seen_fp.add(fp)
             rows.append({
+                "unique_fingerprint": fp,
                 "session_type": stype,
                 "title": title,
-                "start_time": start_iso,
-                "end_time": end_iso,
+                "session_date": s_date,
+                "start_time": s_time,
+                "end_time": e_time,
+                "cost": None,
+                "cost_notes": "Confirm rate at rink",
+                "registration_required": True,
+                "availability_status": "open",
                 "booking_url": sess_url,
                 "source_url": sess_url,
+                "is_verified": True,
+                "last_verified_at": verified_at,
             })
 
-    rows.sort(key=lambda x: x["start_time"])
+    rows.sort(key=lambda x: (x["session_date"], x["start_time"]))
     return rows[:250]
 
 

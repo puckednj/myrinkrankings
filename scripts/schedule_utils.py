@@ -119,9 +119,9 @@ def normalize_session_type(raw: str | None) -> str | None:
         return None
     low = cleaned.lower().replace("_", " ")
     low = _re.sub(r"\s+", " ", low)
-    if cleaned == "Stick & Puck" or low in ("stick & puck", "stick and puck", "stick n puck", "stick time", "stickandpuck", "sticks & pucks", "sticks and pucks"):
+    if cleaned == "Stick & Puck" or low in ("stick & puck", "stick and puck", "stick n puck", "stick time", "stickandpuck", "sticks & pucks", "sticks and pucks", "stick and shoot", "stick & shoot", "sticks and shoots", "sticks & shoots", "skate and shoot", "skate & shoot"):
         return "Stick & Puck"
-    if (_re.search(r"\bsticks?[\s'-]*(?:&|and|n)?[\s'-]*pucks?\b", low) or _re.search(r"\bstick\s*practice\b", low)) and not _re.search(r"\b(clinic|lesson|class|camp|team|birthday|rental|private|league)\b", low):
+    if (_re.search(r"\bsticks?[\s'-]*(?:&|and|n)?[\s'-]*pucks?\b", low) or _re.search(r"\bstick\s*practice\b", low) or _re.search(r"\bsticks?[\s'-]*(?:&|and|n)?[\s'-]*shoots?\b", low) or _re.search(r"\bskate[\s'-]*(?:&|and)[\s'-]*shoot\b", low)) and not _re.search(r"\b(clinic|lesson|class|camp|team|birthday|rental|private|league)\b", low):
         return "Stick & Puck"
     if cleaned == "Open Hockey" or low in ("open hockey", "drop in hockey", "drop-in hockey", "pick up hockey", "pickup hockey", "rat hockey", "shinny"):
         return "Open Hockey"
@@ -247,7 +247,7 @@ def upsert_rink_sessions(supabase_url: str, headers: dict, rink_id: int | None, 
         payload.append(item)
 
     if not payload:
-        print(f"[SKIP_NO_FP] {label or rink_id}: no rows with unique_fingerprint.")
+        print(f"[SKIP_FILTERED] {label or rink_id}: no rows with unique_fingerprint.")
         return 0
 
     base = supabase_url.rstrip("/")
