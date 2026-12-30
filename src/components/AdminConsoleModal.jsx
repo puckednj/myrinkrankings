@@ -431,7 +431,7 @@ export function AdminConsoleModal({
                       {sortedRinks.map((r) => (
                         <option key={r.id} value={r.id}>
                           {r.name} ({r.city}, {r.state})
-                          {!r.exterior_image_url ? ' — no photo' : ''}
+                          {!r.exterior_image_url ? '\u25cb ' : '\u2713 '}
                         </option>
                       ))}
                     </select>

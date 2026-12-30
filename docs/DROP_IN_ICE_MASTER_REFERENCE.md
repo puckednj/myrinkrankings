@@ -83,3 +83,21 @@
 - **DFW StarCenters onboarded (`TX 357-363`, `2b89d25`):** All 8 public Dallas Stars StarCenters are now live via `starcenter.finnlyconnect.com` (`423` live TX sessions: `341: 44`, `357: 54`, `358: 13`, `359: 53`, `360: 28`, `361: 105`, `362: 51`, `363: 75`).
 - **Verified DB note:** `FC /965` is **Northlake** (`13850 Chadwick Parkway, Northlake, TX 76262`), NOT Valley Ranch. All 7 new rows use neutral scores (`50/50`, `Pending Verification`, no invented coords/ratings) and `public.rinks` sequence synced to `363`.
 - **Next high-leverage check:** `TN` Nashville Predators (`predators` DaySmart `fac=1` Antioch, `fac=3` Clarksville, `fac=4` Centennial), plus `NJ 10`/`350` Woodbridge duplicate 404 cleanup.
+
+## 2026-12-30 UI Polish (8 Fixes) & 350-Rink Data Honesty Audit
+- **Shipped UI fixes (`8f0874d` + Admin photo icons):**
+  1. Footer rendered on mobile/preview across all 5 tabs (added to `SESSIONS`, `REPORTS`, `SAVED`).
+  2. Hidden `aliases` search wired in `FiltersSheet.jsx` (e.g. searching `Floyd Hall Arena` matches `Montclair State Ice Arena`).
+  3. Home page `Top 5 rinks` expanded to `Top 10 rinks`.
+  4. `Lowest Rated` (`SCORE_ASC`) added to `SORT_CHOICES`; `availableStates` sorted strictly A-Z.
+  5. Compact A-Z State filter pill added to Home, Explore (synced with `filters.states`), and Drop-In (`SessionsCalendarView`).
+  6. Sheet count removed from `Explore all X rinks` pill (kept under search bar).
+  7. Admin Add Photo dropdown shows leading `\u25cb` (missing) / `\u2713` (has photo).
+  8. Removed standalone `Flag rink as permanently closed` link from `RinkDetailView.jsx`.
+- **350-rink data honesty audit findings (NEXT PRIORITY):**
+  - Bulk-defaulted fields (86-99% identical): `water_bottle_fillers=True` (349/350), `corner_scoreboard` (312), `glass_clarity` (311), `inside_temp_rating` (308), `cleanliness_smell` (308), `viewing_comfort` (307), `skate_friendly_floors` (305), `locker_room_monitors` (305), `corner_padded_mats=True` (301), `parking_bag_drop` (299).
+  - **45 contradictory streaming rows:** `streaming_provider='None'` with `streaming_status='Verified ? Active'`.
+  - **343/350** marked `Verified by Hockey Parents` even with `0 parent ratings`.
+  - **0/350** populated for `has_wifi`, `has_power_outlets`, `has_work_tables`.
+  - **7 missing lat/lng** (TX `357-363` StarCenters); **27 missing exterior photos**.
+  - **Policy rule:** Never scrape private FB groups; separate (A) objective site-verified facts, (B) hybrid hints, and (C) purely parent/founder-verified amenities (show `Unverified` instead of guessed defaults).
