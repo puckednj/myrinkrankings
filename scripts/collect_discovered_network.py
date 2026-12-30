@@ -70,6 +70,7 @@ DAYSMART_TARGETS = [
 ]
 
 FINNLY_TARGETS = [
+    (347, "FL", "Palm Beach Ice Works", ["https://palmbeach.finnlyconnect.com/schedule/388"], "https://www.palmbeachiceworks.com/"),
     (339, "WI", "Legacy20 / Mullett Ice Center", ["https://mulletticecenter.finnlyconnect.com/schedule/699"], "https://mulletticecenter.finnlyconnect.com/schedule/699"),
     (89, "PA", "Galactic Ice", ["https://galacticice.finnlyconnect.com/schedule/913"], "https://galacticice.finnlyconnect.com/schedule/913"),
     (250, "MA", "Boch Ice Center", ["https://boch.finnlyconnect.com/schedule/181"], "https://bochice.com/"),
@@ -104,6 +105,7 @@ BOND_PAGE_TARGETS = [
 ]
 
 BOND_API_TARGETS = [
+    (327, "RI", "Adelard Arena", 429, "https://www.adelardarena.com/"),
     (83, "PA", "Twin Ponds Ice Arena", 315, "https://www.twinponds.com/"),
     (161, "NY", "LECOM Harborcenter", 532, "https://www.rinksatharborcenter.com/"),
     (50, "PA", "Grundy Arena", 322, "https://bondsports.co/org/322/330/schedule"),
@@ -127,6 +129,8 @@ BOND_API_TARGETS = [
 
 
 DAYSMART_FACILITY_TARGETS = [
+    (349, "FL", "Baptist Health IcePlex", "panthers", "3", "https://apps.daysmartrecreation.com/dash/x/#/online/panthers/calendar?facility_ids=3", "https://www.ftlwarriorsiceplex.com/"),
+    (348, "FL", "Florida Panthers IceDen", "panthers", "1", "https://apps.daysmartrecreation.com/dash/x/#/online/panthers/calendar?facility_ids=1", "https://www.panthersiceden.com/"),
     (24, "CT", "Chelsea Piers Connecticut", "chelsea", "4", "https://apps.daysmartrecreation.com/dash/x/#/online/chelsea/login", "https://www.chelseapiers.com/athleticclub-stamford/"),
     (340, "TN", "Ford Ice Center Bellevue", "predators", "2", "https://apps.daysmartrecreation.com/dash/x/#/online/predators/calendar?facility_ids=2", "https://www.nhl.com/predators/fordicecenter/"),
 ]
