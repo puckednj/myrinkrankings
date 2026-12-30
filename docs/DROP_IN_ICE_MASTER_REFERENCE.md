@@ -25,8 +25,8 @@
 ---
 
 ## 2026-12-29 Production State & Handoff
-- **Live DB scoreboard:** **2,507 upcoming sessions** across **71 / 341 active rinks** in **12 active states**.
-- **By state:** `NJ: 22/47`, `PA: 19/51`, `CT: 10/46`, `NY: 6/84`, `MA: 5/87`, `FL: 2/3`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `MI: 1/4`, `NH: 1/1`, `TN: 1/1`.
+- **Live DB scoreboard (Sync #119 on `cf1b2e2`):** **2,514 upcoming sessions** across **71 / 343 rinks** in **14 active states**.
+- **By state:** `NJ: 21`, `PA: 18`, `CT: 10`, `NY: 6`, `MA: 5`, `FL: 2`, `IL: 2`, `CA: 1`, `CO: 1`, `MI: 1`, `MO: 1`, `NH: 1`, `TN: 1`, `TX: 1` (0 yet in `AZ, IN, MN, OH, RI, WI`).
 - **Latest pushed commit before this doc update:** `0d2df39` (`origin/main`, Sync #116 succeeded).
 - **Link health:** `CHECKED=332 | DEAD=0 | NEW_ALERTS=0` (63 Supabase URL fixes applied; nightly alerts live at `08:30 UTC`).
 - **Locked Drop-In Ice UI/UX Rules:**
@@ -72,3 +72,9 @@
 - [ ] Audit `data/finnly_ssr_dry_run.json` Tier 2 (203 rows) before any promotion.
 - [ ] Schedule Registry in Supabase (`schedule_platform`, `schedule_source_url`, `booking_url_override`, `schedule_health`) so Admin-approved rinks auto-sync with zero code edits.
 - [ ] Security hardening: migrate `ADMIN_PIN` from client env (`VITE_ADMIN_PIN`) to Supabase Auth/RLS.
+
+## 2026-12-30 Wave 4F Milestone (Sync #119)
+- **Wave 4F (`c5e45c7`, `cf1b2e2`):** **State #13 Missouri (`MO 338 Centene: 22`)** + **State #14 Texas (`TX 341 StarCenter Farmers Branch: 44`)** + nationwide FinnlyConnect/FullCalendar `drop-in`/`pick-up`/`rat hockey` filter fix.
+- **Texas StarCenter bonus:** `starcenter.finnlyconnect.com` also hosts 7 other DFW boards (`868` Euless, `962` Frisco, `963` Mansfield, `964` McKinney, `965` Northlake, `966` Plano, `967` Richardson) ready for future expansion.
+- **OH 337 Ice Haus:** `POST https://www.thechiller.com/schedule_json.cfm?LocationID=7` returns daily DataTables JSON (`aaData`).
+- **NJ leads:** `NJ 71 Charlie Heger` uses RecDesk (HTML JS challenge); `NJ 10` & `NJ 350` (Woodbridge) share 404 URL `https://www.njwcc.com/ice-rink/` (duplicate pair).
