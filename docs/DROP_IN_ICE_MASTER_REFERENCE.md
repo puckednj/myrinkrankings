@@ -25,9 +25,9 @@
 ---
 
 ## 2026-12-29 Production State & Handoff
-- **Live DB scoreboard:** **2,417 upcoming sessions** across **69 / 341 active rinks** in **11 active states**.
-- **By state:** `NJ: 22/47`, `PA: 19/51`, `CT: 9/46`, `NY: 6/84`, `MA: 5/87`, `FL: 2/3`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1`.
-- **Latest pushed commit before this doc update:** `230a7c6` (`origin/main`, Sync #113 succeeded).
+- **Live DB scoreboard:** **2,507 upcoming sessions** across **71 / 341 active rinks** in **12 active states**.
+- **By state:** `NJ: 22/47`, `PA: 19/51`, `CT: 10/46`, `NY: 6/84`, `MA: 5/87`, `FL: 2/3`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `MI: 1/4`, `NH: 1/1`, `TN: 1/1`.
+- **Latest pushed commit before this doc update:** `0d2df39` (`origin/main`, Sync #116 succeeded).
 - **Link health:** `CHECKED=332 | DEAD=0 | NEW_ALERTS=0` (63 Supabase URL fixes applied; nightly alerts live at `08:30 UTC`).
 - **Locked Drop-In Ice UI/UX Rules:**
   - 90-day backend horizon & `Pick date` range; 30-day rolling oval strip; `"Confirm 30+ day dates"` hint when >30 days out.
@@ -64,7 +64,8 @@
 - [x] Wave 4A + 4C live: `PA 83 Twin Ponds (73)`, `PA 89 Galactic Ice (25)`, `CT 182 Danbury (6)`, reusable `scripts/collect_ezfacility.py` wired into CI, `Stick & Shoot` / `_norm_stype` fix (`868e897`..`687d98f`).
 - [x] Audited `scripts/collect_floydhall.py` (broken syntax/regex, excluded from CI until rewritten).
 - [x] Wave 4D (Florida + RI wired, `230a7c6`): `FL 347 Palm Beach Ice Works (10)`, `FL 348 Panthers IceDen (4)`, `FL 349 IcePlex` (travel-only), `RI 327 Adelard Arena` (Bond `org=429`).
-- [ ] Wave 4E - Reusable `Crossbar` adapter (`MI 331 Patterson` -> State #12!, `CT 199 South Windsor`) + `.ics` check (`OH 337`, `MI 332`, `MI 330`). + Predators `fac=1/3` (Antioch, Clarksville) if desired in DB.
+- [x] Wave 4E (`0d2df39`): Reusable `Crossbar` collector live (`MI 331 Patterson: 59`, `CT 199 South Windsor: 9` - State #12 Michigan!).
+- [ ] Wave 4F - Remaining public NJ rinks & remaining 0-session US states (`OH 337`, `TX 341`, `AZ 344`, `MI 329/330/332`). + Predators `fac=1/3` (Antioch, Clarksville) if desired in DB.
 - [ ] Wave 4E - Remaining public NJ rinks: `The Ice Palace (293)`, `Rock Ice Center (14)`, `Middletown Ice World (15)` (Bond Sports), `Warinanco (61)`, `Ice House NJ (4)`, `RWJBarnabas Hockey House (51)`, `Mercer County (63)`, `Mackay (53)`, `Rich Korpi (54)`, `American Dream (55)`, `Cutting Edge (56)`, `John Piccolo (58)`, `Secaucus (62)`, `Ironbound (64)`, `Charlie Heger (71)` (RecDesk), `Woodbridge (10/350)` duplicate check.
 - [ ] Skip-confirmed private/school NJ rinks (6): `65 Hobey Baker`, `66 Lisa McGraw`, `67 Tsai Field House`, `68 Beacon Hill`, `69 Englewood Field Club`, `70 Essex Hunt Club`.
 - [ ] Reusable `Crossbar` adapter (`CT 199 South Windsor`) + additional EZFacility rinks (`NY 170 Classic`, `MA 213 NorthStar`).
