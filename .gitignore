@@ -15,3 +15,5 @@ needs-review.csv
 __pycache__/
 data/finnly_ssr_dry_run.json
 data/platform_discovery.csv
+data/dead_links_report.csv
+data/fix_rink_urls.sql
