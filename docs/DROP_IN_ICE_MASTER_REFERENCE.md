@@ -26,8 +26,8 @@
 ---
 
 ## 2026-12-29 Production State & Handoff
-- **Live DB scoreboard:** **2,266 upcoming sessions** across **64 / 341 active rinks** in **10 active states**.
-- **By state:** `NJ: 22/47`, `PA: 17/51`, `CT: 8/46`, `NY: 6/84`, `MA: 5/87`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1`.
+- **Live DB scoreboard:** **2,376 upcoming sessions (pre-Galactic Ice fix)** across **66 / 341 active rinks** in **10 active states**.
+- **By state:** `NJ: 22/47`, `PA: 18/51`, `CT: 9/46`, `NY: 6/84`, `MA: 5/87`, `IL: 2/5`, `CA: 1/2`, `CO: 1/2`, `NH: 1/1`, `TN: 1/1`.
 - **Latest pushed commit before this doc update:** `868e897` (prev `ec5e007`) (prev `d645126`) (`origin/main`).
 - **Locked Drop-In Ice UI/UX Rules:**
   - 90-day backend horizon & `Pick date` range; 30-day rolling oval strip; `"Confirm 30+ day dates"` hint when >30 days out.

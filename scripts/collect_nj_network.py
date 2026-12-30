@@ -2,7 +2,7 @@ import os, re, json, requests
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
-from schedule_utils import EASTERN, classify_session_type, is_rental_only_title, sanitize_title, upsert_rink_sessions
+from schedule_utils import normalize_session_type, EASTERN, classify_session_type, is_rental_only_title, sanitize_title, upsert_rink_sessions
 
 load_dotenv(".env")
 load_dotenv(".env.local")
@@ -66,7 +66,7 @@ def _norm_stype(raw_stype: str | None, title: str) -> str | None:
         return "Stick & Puck"
     if raw_stype in ("Open Hockey", "open_hockey"):
         return "Open Hockey"
-    return classify_session_type(title)
+    return normalize_session_type(raw_stype) or normalize_session_type(title) or classify_session_type(title)
 
 def _build_session_row(fp, raw_stype, title, session_date, start_time, end_time, cost, cost_notes, reg_req, avail, book_url, src_url, now_iso):
     clean_title = sanitize_title(title)
