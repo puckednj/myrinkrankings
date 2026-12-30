@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState , useRef } from 'react';
 import {
   CalendarDays,
   CheckCircle2,
@@ -118,7 +118,14 @@ export default function App() {
   const [visibleCount, setVisibleCount] = useState(30);
   const [reportSort, setReportSort] = useState('NEWEST');
 
-  const [selectedRinkId, setSelectedRinkId] = useState(null);
+  const [selectedRinkId, setSelectedRinkId] = useState(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('rink');
+      return q ? String(q) : null;
+    } catch {
+      return null;
+    }
+  });
   const [reportRink, setReportRink] = useState(null);
   const [hoursTarget, setHoursTarget] = useState(null);
   const [navTarget, setNavTarget] = useState(null);
@@ -873,6 +880,60 @@ export default function App() {
       )}
     </div>
   );
+
+  const isPoppingRef = useRef(false);
+  const topModalOpen = Boolean(
+    showFilters || showAdmin || showLegal || showAddRink || navTarget || hoursTarget || reportRink
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      isPoppingRef.current = true;
+      if (reportRink) setReportRink(null);
+      else if (hoursTarget) setHoursTarget(null);
+      else if (navTarget) setNavTarget(null);
+      else if (showAddRink) setShowAddRink(false);
+      else if (showLegal) setShowLegal(false);
+      else if (showAdmin) setShowAdmin(false);
+      else if (showFilters) setShowFilters(false);
+      else if (selectedRinkId) setSelectedRinkId(null);
+      window.setTimeout(() => {
+        isPoppingRef.current = false;
+      }, 0);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [reportRink, hoursTarget, navTarget, showAddRink, showLegal, showAdmin, showFilters, selectedRinkId]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (isPoppingRef.current) return;
+    const url = new URL(window.location.href);
+    const curParam = url.searchParams.get('rink');
+    if (selectedRinkId) {
+      if (curParam !== String(selectedRinkId)) {
+        url.searchParams.set('rink', String(selectedRinkId));
+        window.history.pushState({ mrrModal: 'rink', rinkId: String(selectedRinkId) }, '', url.toString());
+      }
+    } else if (curParam) {
+      if (window.history.state?.mrrModal === 'rink') {
+        window.history.back();
+      } else {
+        url.searchParams.delete('rink');
+        window.history.replaceState(null, '', url.toString());
+      }
+    }
+  }, [selectedRinkId]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (isPoppingRef.current) return;
+    if (topModalOpen && window.history.state?.mrrModal !== 'overlay') {
+      window.history.pushState({ mrrModal: 'overlay' }, '', window.location.href);
+    } else if (!topModalOpen && window.history.state?.mrrModal === 'overlay') {
+      window.history.back();
+    }
+  }, [topModalOpen]);
 
   const pendingAdminCount = pendingSubmissions.length + closureFlags.length;
 
