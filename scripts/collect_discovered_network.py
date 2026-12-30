@@ -70,6 +70,13 @@ DAYSMART_TARGETS = [
 ]
 
 FINNLY_TARGETS = [
+    (357, "TX", "Children's Health StarCenter Euless", ["https://starcenter.finnlyconnect.com/schedule/868"], "https://www.nhl.com/stars/starcenters/euless"),
+    (358, "TX", "Comerica Center / StarCenter Frisco", ["https://starcenter.finnlyconnect.com/schedule/962"], "https://www.nhl.com/stars/starcenters/frisco"),
+    (359, "TX", "Children's Health StarCenter Mansfield", ["https://starcenter.finnlyconnect.com/schedule/963"], "https://www.nhl.com/stars/starcenters/mansfield"),
+    (360, "TX", "Children's Health StarCenter McKinney", ["https://starcenter.finnlyconnect.com/schedule/964"], "https://www.nhl.com/stars/starcenters/mckinney"),
+    (361, "TX", "Children's Health StarCenter Northlake", ["https://starcenter.finnlyconnect.com/schedule/965"], "https://www.nhl.com/stars/starcenters/northlake"),
+    (362, "TX", "Children's Health StarCenter Plano", ["https://starcenter.finnlyconnect.com/schedule/966"], "https://www.nhl.com/stars/starcenters/plano"),
+    (363, "TX", "Children's Health StarCenter Richardson", ["https://starcenter.finnlyconnect.com/schedule/967"], "https://www.nhl.com/stars/starcenters/richardson"),
     (338, "MO", "Centene Community Ice Center", ["https://centene.finnlyconnect.com/schedule/391"], "https://www.centenecommunityicecenter.com/"),
     (341, "TX", "Children's Health StarCenter Farmers Branch", ["https://starcenter.finnlyconnect.com/schedule/961"], "https://www.nhl.com/stars/starcenters/farmers-branch"),
     (347, "FL", "Palm Beach Ice Works", ["https://palmbeach.finnlyconnect.com/schedule/388"], "https://www.palmbeachiceworks.com/"),
