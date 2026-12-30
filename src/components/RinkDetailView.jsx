@@ -515,19 +515,7 @@ export function RinkDetailView({
                 })}
               </div>
             </section>
-
-            {onFlagClosure && (
-              <div className="pt-1 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => onFlagClosure(rink)}
-                  className="text-xs text-[var(--text-muted)] hover:text-rose-600 dark:hover:text-rose-400 underline underline-offset-4 transition-colors"
-                >
-                  Flag rink as permanently closed
-                </button>
-              </div>
-            )}
-          </div>
+</div>
         </div>
 
         <div className="px-5 py-3.5 pb-safe border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] shrink-0">

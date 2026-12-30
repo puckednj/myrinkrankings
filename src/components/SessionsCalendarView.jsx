@@ -55,6 +55,7 @@ export function SessionsCalendarView({
 
   const [selectedDayIso, setSelectedDayIso] = useState(initialDayIso);
   const [sessionFilter, setSessionFilter] = useState('ALL');
+  const [selectedState, setSelectedState] = useState('ALL');
   const [sortByNearest, setSortByNearest] = useState(false);
   const [openMenuId, setOpenMenuId] = useState(null);
   const scrollerRef = useRef(null);
@@ -95,7 +96,8 @@ export function SessionsCalendarView({
   const daySessions = useMemo(() => {
     const filtered = sessions
       .filter((s) => s.date_iso === selectedDayIso)
-      .filter((s) => sessionFilter === 'ALL' || classifySession(s) === sessionFilter);
+      .filter((s) => sessionFilter === 'ALL' || classifySession(s) === sessionFilter)
+      .filter((s) => selectedState === 'ALL' || rinkMap.get(s.rink_id)?.state === selectedState);
     return filtered.sort((a, b) => {
       if (sortByNearest) {
         const ra = rinkMap.get(String(a.rink_id));
@@ -106,7 +108,7 @@ export function SessionsCalendarView({
       }
       return (a.slot_hour || '').localeCompare(b.slot_hour || '');
     });
-  }, [sessions, selectedDayIso, sessionFilter, sortByNearest, rinkMap]);
+  }, [sessions, selectedDayIso, sessionFilter, selectedState, sortByNearest, rinkMap]);
 
   const nextAvailableIso = useMemo(() => {
     if (daySessions.length > 0) return null;
@@ -184,6 +186,15 @@ export function SessionsCalendarView({
     }
   };
 
+  const sessionStates = useMemo(() => {
+    const st = new Set();
+    for (const s of sessions) {
+      const r = rinkMap.get(s.rink_id);
+      if (r?.state) st.add(r.state);
+    }
+    return [...st].sort((a, b) => a.localeCompare(b));
+  }, [sessions, rinkMap]);
+
   const filterTabs = [
     { id: 'ALL', label: 'All' },
     { id: 'STICK_PUCK', label: 'Stick & Puck' },
@@ -208,9 +219,27 @@ export function SessionsCalendarView({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleToggleNearest}
+          <div className="flex items-center gap-2 shrink-0 mt-1">
+            {sessionStates.length > 0 && (
+              <select
+                aria-label="Filter drop-in sessions by state"
+                value={selectedState}
+                onChange={(e) => setSelectedState(e.target.value)}
+                className={`min-h-9 px-3 rounded-full border text-xs font-semibold cursor-pointer transition-colors ${
+                  selectedState !== 'ALL'
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)]'
+                }`}
+              >
+                <option value="ALL">All states</option>
+                {sessionStates.map((st) => (
+                  <option key={st} value={st}>{st}</option>
+                ))}
+              </select>
+            )}
+            <button
+              type="button"
+              onClick={handleToggleNearest}
             aria-pressed={sortByNearest}
             className={`min-h-9 mt-1 px-3 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               sortByNearest
@@ -221,6 +250,7 @@ export function SessionsCalendarView({
             <LocateFixed className={`w-3.5 h-3.5 ${scanningGps ? 'animate-pulse' : ''}`} />
             <span>{sortByNearest ? 'Nearest' : 'Near me'}</span>
           </button>
+          </div>
         </div>
 
         <div

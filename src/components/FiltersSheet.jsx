@@ -49,6 +49,7 @@ export const VENUE_CHOICES = [
 
 export const SORT_CHOICES = [
   { value: 'SCORE', label: 'Highest Rated' },
+  { value: 'SCORE_ASC', label: 'Lowest Rated' },
   { value: 'NEAREST', label: 'Nearest' },
   { value: 'SHEETS', label: 'Most Sheets' },
   { value: 'NAME', label: 'A–Z' },
@@ -97,7 +98,10 @@ export function applyRinkFilters(rinks, filters, query) {
         return (
           (r.name || '').toLowerCase().includes(q) ||
           (r.city || '').toLowerCase().includes(q) ||
-          (r.state || '').toLowerCase().includes(q)
+          (r.state || '').toLowerCase().includes(q) ||
+          (Array.isArray(r.aliases)
+            ? r.aliases.some((a) => String(a || '').toLowerCase().includes(q))
+            : String(r.aliases || '').toLowerCase().includes(q))
         );
       }
       return true;
@@ -110,6 +114,7 @@ export function applyRinkFilters(rinks, filters, query) {
         return (b.sheets || 0) - (a.sheets || 0) || (b.live_score || 0) - (a.live_score || 0);
       }
       if (filters.sort === 'NAME') return (a.name || '').localeCompare(b.name || '');
+      if (filters.sort === 'SCORE_ASC') return (a.live_score || 0) - (b.live_score || 0);
       return (b.live_score || 0) - (a.live_score || 0);
     });
 }

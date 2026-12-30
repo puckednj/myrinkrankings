@@ -271,7 +271,7 @@ export default function App() {
       if (r.state) counts.set(r.state, (counts.get(r.state) || 0) + 1);
     }
     return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([st]) => st);
   }, [rinks]);
 
@@ -294,7 +294,7 @@ export default function App() {
   );
 
   const topFiveRinks = useMemo(
-    () => [...rinks].sort((a, b) => (b.live_score || 0) - (a.live_score || 0)).slice(0, 5),
+    () => [...rinks].sort((a, b) => (b.live_score || 0) - (a.live_score || 0)).slice(0, 10),
     [rinks]
   );
 
@@ -748,6 +748,26 @@ export default function App() {
             />
           </div>
 
+          {availableStates.length > 0 && (
+            <select
+              aria-label="Filter rinks by state"
+              value={filters.states.length === 1 ? filters.states[0] : ''}
+              onChange={(e) => {
+                const v = e.target.value;
+                setFilters((prev) => ({ ...prev, states: v ? [v] : [] }));
+              }}
+              className={`min-h-12 px-3 rounded-full border text-xs font-semibold cursor-pointer shrink-0 transition-colors ${
+                filters.states.length > 0
+                  ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)]'
+              }`}
+            >
+              <option value="">{filters.states.length > 1 ? `${filters.states.length} states` : 'All states'}</option>
+              {availableStates.map((st) => (
+                <option key={st} value={st}>{st}</option>
+              ))}
+            </select>
+          )}
           <button
             type="button"
             onClick={() =>
@@ -1234,7 +1254,7 @@ export default function App() {
                             ? sortByNearest
                               ? 'Closest rinks'
                               : 'Matching rinks'
-                            : 'Top 5 rinks'}
+                            : 'Top 10 rinks'}
                         </h2>
                         <button
                           type="button"
@@ -1377,7 +1397,8 @@ export default function App() {
                 )}
 
                 {activeTab === 'SESSIONS' && (
-                  <SessionsCalendarView
+                  <div className="space-y-6">
+                    <SessionsCalendarView
                     scanningGps={scanningGps}
                     hasGpsLock={hasGpsLock}
                     onRequestLocation={handleAutoDetect}
@@ -1385,8 +1406,12 @@ export default function App() {
                     sessions={sessions}
                     onSelectRink={(r) => setSelectedRinkId(String(r.id))}
                     onReportSessionIssue={handleReportSessionIssue}
-                    onNotify={notify}
-                  />
+                      onNotify={notify}
+                    />
+                    <div className={phonePreview ? '' : 'md:hidden'}>
+                      {renderFooterLinks(true)}
+                    </div>
+                  </div>
                 )}
 
                 {activeTab === 'REPORTS' && (
@@ -1469,6 +1494,9 @@ export default function App() {
                         })}
                       </div>
                     )}
+                    <div className={phonePreview ? '' : 'md:hidden'}>
+                      {renderFooterLinks(true)}
+                    </div>
                   </div>
                 )}
 
@@ -1514,6 +1542,9 @@ export default function App() {
                         ))}
                       </div>
                     )}
+                    <div className={phonePreview ? '' : 'md:hidden'}>
+                      {renderFooterLinks(true)}
+                    </div>
                   </div>
                 )}
               </>
