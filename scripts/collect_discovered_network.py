@@ -70,6 +70,7 @@ DAYSMART_TARGETS = [
 ]
 
 FINNLY_TARGETS = [
+    (339, "WI", "Legacy20 / Mullett Ice Center", ["https://mulletticecenter.finnlyconnect.com/schedule/699"], "https://mulletticecenter.finnlyconnect.com/schedule/699"),
     (89, "PA", "Galactic Ice", ["https://galacticice.finnlyconnect.com/schedule/913"], "https://galacticice.finnlyconnect.com/schedule/913"),
     (250, "MA", "Boch Ice Center", ["https://boch.finnlyconnect.com/schedule/181"], "https://bochice.com/"),
     (251, "MA", "Canton Ice House", ["https://cih.finnlyconnect.com/schedule/594"], "https://www.cantonicehouse.com/"),
@@ -126,8 +127,8 @@ BOND_API_TARGETS = [
 
 
 DAYSMART_FACILITY_TARGETS = [
-    (24, "CT", "Chelsea Piers Connecticut", "chelsea", "4", "https://apps.daysmartrecreation.com/dash/x/#/online/chelsea/login"),
-    (340, "TN", "Ford Ice Center Bellevue", "predators", "2", "https://apps.daysmartrecreation.com/dash/x/#/online/predators/calendar?facility_ids=2", "https://www.fordicecenter.com/bellevue"),
+    (24, "CT", "Chelsea Piers Connecticut", "chelsea", "4", "https://apps.daysmartrecreation.com/dash/x/#/online/chelsea/login", "https://www.chelseapiers.com/athleticclub-stamford/"),
+    (340, "TN", "Ford Ice Center Bellevue", "predators", "2", "https://apps.daysmartrecreation.com/dash/x/#/online/predators/calendar?facility_ids=2", "https://www.nhl.com/predators/fordicecenter/"),
 ]
 
 
