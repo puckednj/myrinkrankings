@@ -12,7 +12,8 @@ REGIONS_AND_COLLECTORS = {
         "scripts/collect_nj_network.py",
         "scripts/collect_multi_state.py",
         "scripts/collect_discovered_network.py",
-        "scripts/prune_past_sessions.py",
+        "scripts/collect_ezfacility.py",
+    "scripts/prune_past_sessions.py",
     ],
 }
 

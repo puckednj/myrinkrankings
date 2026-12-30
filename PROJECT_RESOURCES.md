@@ -22,6 +22,7 @@
   - `scripts/collect_nj_network.py` (`DaySmart`, `Bond API`, `Bond`, `OHC`, `FinnlyConnect`, `FullCalendar`, `Twin Oaks`, `Red Bank`)
   - `scripts/collect_multi_state.py` (parallelized 10-worker slug probe + 240s clean deadline; ~33-44s in CI)
   - `scripts/collect_discovered_network.py` (48 verified US targets across 10 states using 6 parallel workers + `fetch_daysmart_facility()` for multi-rink DaySmart accounts)
+  - `scripts/collect_ezfacility.py` (reusable EZFacility `/Sessions/FilterResults` adapter: `CT 182 Danbury`, `NY 27 Brewster`)
   - `scripts/prune_past_sessions.py`
 - **Reusable Discovery Tool:** `scripts/discover_all_platforms.py` (local scan saved to gitignored `data/platform_discovery.csv`).
 - **Nightly Dead-Link Checker:** `.github/workflows/check-links.yml` (`cron: '30 8 * * *'`, `timeout-minutes: 10`) runs `scripts/check_rink_links.py` (1 request/rink, flags only 404/410/DNS failures, deduplicates into zero-impact `rink_alerts`).
