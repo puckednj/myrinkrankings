@@ -452,18 +452,40 @@ export function RinkDetailView({
               <DetailRow label="Overhead heaters" value={boolLabel(rink.overhead_bleacher_heaters)} />
               <DetailRow label="Live stream" value={rink.streaming_provider || 'None'} />
               <DetailRow label="Parking" value={`${rink.parking_is_paid ? 'Paid' : 'Free'} · ${rink.parking_lot_size || 'Standard'}`} />
+              <DetailRow label="Bag drop" value={rink.parking_bag_drop || 'Not confirmed'} />
+              <DetailRow
+                label="Water bottle fillers"
+                value={
+                  rink.water_bottle_fillers === false
+                    ? 'No'
+                    : rink.water_bottle_fillers === true
+                    ? Number(rink.condition_rating_count || 0) > 0 || rink.water_bottle_fillers_verified
+                      ? 'Yes (confirmed)'
+                      : 'Likely \u00b7 needs check'
+                    : 'Not confirmed'
+                }
+              />
               <DetailRow label="Rubber walkways" value={rink.skate_friendly_floors || 'Not confirmed'} />
-              <DetailRow label="Wi-Fi / Outlets" value={`${boolLabel(rink.has_wifi)} · ${boolLabel(rink.has_power_outlets)}`} />
+              <DetailRow label="Locker room monitors" value={rink.locker_room_monitors || 'Not confirmed'} />
+              <DetailRow label="Glass clarity" value={rink.glass_clarity || 'Not confirmed'} />
+              <DetailRow label="Cleanliness / air" value={rink.cleanliness_smell || 'Not confirmed'} />
+              <DetailRow label="Corner padded mats" value={boolLabel(rink.corner_padded_mats)} />
+              <DetailRow label="Corner scoreboard" value={rink.corner_scoreboard || 'Not confirmed'} />
+              <DetailRow label="Wi-Fi / Outlets" value={`${boolLabel(rink.has_wifi)} \u00b7 ${boolLabel(rink.has_power_outlets)}`} />
               <DetailRow label="ADA access" value={boolLabel(rink.wheelchair_accessible)} />
               {scoreBreakdown.facility_pts !== undefined && (
                 <DetailRow
                   label="Score breakdown"
-                  value={`Facility ${scoreBreakdown.facility_pts}/45 · Shop/Food ${scoreBreakdown.shop_food_pts}/25 · Viewing ${scoreBreakdown.viewing_work_pts}/30`}
+                  value={`Facility ${scoreBreakdown.facility_pts}/45 \u00b7 Shop/Food ${scoreBreakdown.shop_food_pts}/25 \u00b7 Viewing ${scoreBreakdown.viewing_work_pts}/30`}
                 />
               )}
               <DetailRow
                 label="Data verified"
-                value={`${scoreBreakdown.verified_pct}% (${scoreBreakdown.verified_slots}/${scoreBreakdown.total_slots} checks)`}
+                value={
+                  Number(rink.condition_rating_count || 0) > 0
+                    ? `${rink.condition_rating_count} parent ${Number(rink.condition_rating_count) === 1 ? 'rating' : 'ratings'} \u00b7 ${scoreBreakdown.verified_pct}% checks`
+                    : 'Baseline profile \u00b7 Needs parent check'
+                }
               />
             </section>
 

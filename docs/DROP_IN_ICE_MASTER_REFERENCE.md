@@ -101,3 +101,9 @@
   - **0/350** populated for `has_wifi`, `has_power_outlets`, `has_work_tables`.
   - **7 missing lat/lng** (TX `357-363` StarCenters); **27 missing exterior photos**.
   - **Policy rule:** Never scrape private FB groups; separate (A) objective site-verified facts, (B) hybrid hints, and (C) purely parent/founder-verified amenities (show `Unverified` instead of guessed defaults).
+
+## 2026-12-30 Queue Items #1-#3 Completed
+- **Back-gesture & deep links (`a3c908b`):** Native History API `pushState`/`popstate` for rink detail & modals + shareable `?rink=<id>` links.
+- **DB data-honesty SQL applied:** `bad_stream=0` (35 `None` + `Verified Active` -> `No Streaming`); `no_gps=0` (all 347 active rinks incl. TX `357-363` + `NJ 54 Rich Korpi` pinned at `40.6724, -74.1227`); rebrands updated w/ old names in `aliases` (`IL 335 Blackhawks Ice Center`, `NJ 293 The Ice Palace`, `NY 145 Twin Rinks @ The MACC`); Woodbridge merged (kept `NJ 10` w/ `https://njwcc.com/`, retired `NJ 350` `is_active=false`).
+- **Rink card restored & made honest (`929f971` + follow-up):** Restored `Water bottle fillers`, `Bag drop`, `Locker room monitors`, `Glass clarity`, `Cleanliness / air`, `Corner padded mats`, `Corner scoreboard`; unconfirmed `water_bottle_fillers` displays `Likely ? needs check` and doesn't inflate `verified_pct`; `Data verified` shows `Baseline profile ? Needs parent check` until parent-rated.
+- **Active DB state:** `347` active rinks (`350` total), `24` missing exterior photos, `0` missing GPS, `0` streaming contradictions.
