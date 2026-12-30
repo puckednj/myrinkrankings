@@ -105,7 +105,7 @@ export function computeConfirmedRinkScore(rink = {}) {
   }
   track(hasParkingData, parkingPts, 2);
 
-  const waterVerified = isDefinedBool(rink.water_bottle_fillers);
+  const waterVerified = Boolean(rink.water_bottle_fillers_verified) || (Number(rink.condition_rating_count || 0) > 0 && isDefinedBool(rink.water_bottle_fillers));
   track(waterVerified, waterVerified && rink.water_bottle_fillers === true ? 3 : 0, 2);
 
   const floorText = String(rink.skate_friendly_floors || '').toLowerCase();
