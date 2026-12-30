@@ -399,7 +399,10 @@ def fetch_finnlyconnect(rink_name, sched_url, src_url, book_url, default_cost=No
         if ev.get("Closed"):
             continue
         raw_t = str(ev.get("EventTypeName") or ev.get("Description") or "").strip()
-        if not any(k in raw_t.lower() for k in ("stick", "puck", "open hockey", "pickup", "shinny")):
+        _lt = raw_t.lower()
+        if not any(k in _lt for k in ("stick", "puck", "open hockey", "drop-in", "drop in", "pickup", "pick-up", "pick up", "shinny", "rat hockey")):
+            continue
+        if any(b in _lt for b in ("freestyle", "figure", "public skate", "learn to skate")):
             continue
         s_iso = str(ev.get("EventStartTime") or ev.get("start") or "").strip()
         e_iso = str(ev.get("EventEndTime") or ev.get("end") or "").strip()
@@ -435,7 +438,10 @@ def fetch_fullcalendar(rink_name, feed_url, src_url, book_url, default_cost=None
     events = {}
     for ev in r.json():
         raw_t = str(ev.get("title") or "").strip()
-        if not any(k in raw_t.lower() for k in ("stick", "puck", "open hockey", "pickup", "shinny")):
+        _lt = raw_t.lower()
+        if not any(k in _lt for k in ("stick", "puck", "open hockey", "drop-in", "drop in", "pickup", "pick-up", "pick up", "shinny", "rat hockey")):
+            continue
+        if any(b in _lt for b in ("freestyle", "figure", "public skate", "learn to skate")):
             continue
         s_iso = str(ev.get("start") or "").strip()
         e_iso = str(ev.get("end") or "").strip()
