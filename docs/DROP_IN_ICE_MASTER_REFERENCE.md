@@ -25,8 +25,8 @@
 ---
 
 ## 2026-12-29 Production State & Handoff
-- **Live DB scoreboard (Sync #119 on `cf1b2e2`):** **2,514 upcoming sessions** across **71 / 343 rinks** in **14 active states**.
-- **By state:** `NJ: 21`, `PA: 18`, `CT: 10`, `NY: 6`, `MA: 5`, `FL: 2`, `IL: 2`, `CA: 1`, `CO: 1`, `MI: 1`, `MO: 1`, `NH: 1`, `TN: 1`, `TX: 1` (0 yet in `AZ, IN, MN, OH, RI, WI`).
+- **Live DB scoreboard (Sync #120 on `2b89d25`):** **2,893 upcoming sessions** across **78 / 350 rinks** in **14 active states** (`TX`: 423 sessions across 8 StarCenters).
+- **By state:** `NJ: 21`, `PA: 18`, `CT: 10`, `TX: 8`, `NY: 6`, `MA: 5`, `FL: 2`, `IL: 2`, `CA: 1`, `CO: 1`, `MI: 1`, `MO: 1`, `NH: 1`, `TN: 1` (0 yet in `AZ, IN, MN, OH, RI, WI`).
 - **Latest pushed commit before this doc update:** `0d2df39` (`origin/main`, Sync #116 succeeded).
 - **Link health:** `CHECKED=332 | DEAD=0 | NEW_ALERTS=0` (63 Supabase URL fixes applied; nightly alerts live at `08:30 UTC`).
 - **Locked Drop-In Ice UI/UX Rules:**
@@ -78,3 +78,8 @@
 - **Texas StarCenter bonus:** `starcenter.finnlyconnect.com` also hosts 7 other DFW boards (`868` Euless, `962` Frisco, `963` Mansfield, `964` McKinney, `965` Northlake, `966` Plano, `967` Richardson) ready for future expansion.
 - **OH 337 Ice Haus:** `POST https://www.thechiller.com/schedule_json.cfm?LocationID=7` returns daily DataTables JSON (`aaData`).
 - **NJ leads:** `NJ 71 Charlie Heger` uses RecDesk (HTML JS challenge); `NJ 10` & `NJ 350` (Woodbridge) share 404 URL `https://www.njwcc.com/ice-rink/` (duplicate pair).
+
+## 2026-12-30 Wave 4G Milestone (Sync #120)
+- **DFW StarCenters onboarded (`TX 357-363`, `2b89d25`):** All 8 public Dallas Stars StarCenters are now live via `starcenter.finnlyconnect.com` (`423` live TX sessions: `341: 44`, `357: 54`, `358: 13`, `359: 53`, `360: 28`, `361: 105`, `362: 51`, `363: 75`).
+- **Verified DB note:** `FC /965` is **Northlake** (`13850 Chadwick Parkway, Northlake, TX 76262`), NOT Valley Ranch. All 7 new rows use neutral scores (`50/50`, `Pending Verification`, no invented coords/ratings) and `public.rinks` sequence synced to `363`.
+- **Next high-leverage check:** `TN` Nashville Predators (`predators` DaySmart `fac=1` Antioch, `fac=3` Clarksville, `fac=4` Centennial), plus `NJ 10`/`350` Woodbridge duplicate 404 cleanup.
