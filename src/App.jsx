@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState , useRef } from 'react';
 import {
   CalendarDays,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Compass,
   Flag,
@@ -291,14 +292,46 @@ export default function App() {
     [rinks]
   );
 
-  const featuredRinks = useMemo(
-    () =>
-      [...rinks]
-        .filter((r) => Boolean(r.exterior_image_url))
-        .sort((a, b) => (b.live_score || 0) - (a.live_score || 0))
-        .slice(0, 8),
-    [rinks]
-  );
+  const featuredRinks = useMemo(() => {
+    const withPhotos = rinks.filter((r) => Boolean(r.exterior_image_url));
+    if (withPhotos.length <= 8) return withPhotos;
+    const d = new Date();
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    let seed = 2166136261;
+    for (let i = 0; i < key.length; i++) { seed ^= key.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+    seed = seed >>> 0;
+    const scoreId = (salt, id) => {
+      let h = (seed + salt) ^ 0x9e3779b9;
+      const s = String(id);
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0) / 0xffffffff;
+    };
+    const shuffle = (list, salt) => [...list].sort((a, b) => scoreId(salt, a.id) - scoreId(salt, b.id));
+    const activeIds = new Set();
+    const picked = [];
+    const used = new Set();
+    const stCount = new Map();
+    const tryPick = (pool, cap, maxSt) => {
+      let added = 0;
+      for (const r of pool) {
+        if (picked.length >= 8 || added >= cap) break;
+        if (used.has(r.id)) continue;
+        if ((stCount.get(r.state) || 0) >= maxSt) continue;
+        used.add(r.id);
+        stCount.set(r.state, (stCount.get(r.state) || 0) + 1);
+        picked.push(r);
+        added += 1;
+      }
+    };
+    if (Boolean(hasGpsLock)) {
+      tryPick([...withPhotos].sort((a, b) => (a.distance_miles ?? 9999) - (b.distance_miles ?? 9999)).slice(0, 12), 2, 2);
+    }
+    tryPick(shuffle(withPhotos.filter((r) => activeIds.has(r.id)), 17), Boolean(hasGpsLock) ? 2 : 3, 1);
+    tryPick(shuffle(withPhotos.filter((r) => (r.sheets || 1) >= 2 && (r.live_score || 0) >= 68), 53), 3, 1);
+    tryPick(shuffle(withPhotos.filter((r) => (r.live_score || 0) >= 70), 97), 8 - picked.length, 1);
+    if (picked.length < 8) tryPick(shuffle(withPhotos, 131), 8 - picked.length, 99);
+    return picked;
+  }, [rinks, hasGpsLock]);
 
   const topFiveRinks = useMemo(
     () => [...rinks].sort((a, b) => (b.live_score || 0) - (a.live_score || 0)).slice(0, 10),
@@ -754,27 +787,6 @@ export default function App() {
               className="w-full min-h-12 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] pl-11 pr-4 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
             />
           </div>
-
-          {availableStates.length > 0 && (
-            <select
-              aria-label="Filter rinks by state"
-              value={filters.states.length === 1 ? filters.states[0] : ''}
-              onChange={(e) => {
-                const v = e.target.value;
-                setFilters((prev) => ({ ...prev, states: v ? [v] : [] }));
-              }}
-              className={`min-h-12 px-3 rounded-full border text-xs font-semibold cursor-pointer shrink-0 transition-colors ${
-                filters.states.length > 0
-                  ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)]'
-              }`}
-            >
-              <option value="">{filters.states.length > 1 ? `${filters.states.length} states` : 'All states'}</option>
-              {availableStates.map((st) => (
-                <option key={st} value={st}>{st}</option>
-              ))}
-            </select>
-          )}
           <button
             type="button"
             onClick={() =>
@@ -810,10 +822,39 @@ export default function App() {
             {totalSheets === 1 ? 'sheet' : 'sheets'} ranked
           </p>
 
-          <button
+          <div className="flex items-center gap-2 shrink-0">
+            {availableStates.length > 0 && (
+              <div
+                className={`relative h-9 min-w-[106px] px-3 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
+                  filters.states.length > 0
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
+                    : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
+                }`}
+              >
+                <span className="truncate pointer-events-none">
+                  {filters.states.length === 0 ? 'All states' : filters.states.length === 1 ? filters.states[0] : `${filters.states.length} states`}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0 pointer-events-none opacity-80" />
+                <select
+                  aria-label="Filter rinks by state"
+                  value={filters.states.length === 1 ? filters.states[0] : ''}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setFilters((prev) => ({ ...prev, states: v ? [v] : [] }));
+                  }}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                >
+                  <option value="">All states</option>
+                  {availableStates.map((st) => (
+                    <option key={st} value={st}>{st}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <button
             type="button"
             onClick={() => setShowFilters(true)}
-            className={`min-h-8 px-3 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+            className={`h-9 min-w-[106px] px-3 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               activeFilterCount > 0
                 ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
                 : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
@@ -827,6 +868,7 @@ export default function App() {
               </span>
             )}
           </button>
+          </div>
         </div>
       </div>
 
@@ -1080,7 +1122,7 @@ export default function App() {
             </div>
           </header>
 
-          <main className={`flex-1 w-full max-w-6xl mx-auto px-4 pt-5 pb-28 ${phonePreview ? '' : 'sm:px-6 md:pb-12'}`}>
+          <main className={`flex-1 w-full max-w-6xl mx-auto px-4 pt-5 pb-32 ${phonePreview ? '' : 'sm:px-6 md:pb-12'}`}>
             {loading ? (
               <div className="py-24 text-center space-y-3">
                 <div className="w-8 h-8 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin mx-auto" />
@@ -1107,7 +1149,31 @@ export default function App() {
               <>
                 {activeTab === 'HOME' && (
                   <div className="space-y-6">
-                    {detectedRink ? (
+                    <section aria-label="Welcome to MyRinkRankings" className="px-0.5 pt-1 space-y-3">
+              <div className="space-y-1.5">
+                <h1 className={`font-bold tracking-tight text-[var(--text-ink)] leading-tight ${phonePreview ? 'text-[26px]' : 'text-[26px] sm:text-3xl'}`}>
+                  Welcome to MyRinkRankings
+                </h1>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-xl">
+                  Honest rink rankings, parent-verified amenities, and live drop-in ice times.
+                </p>
+              </div>
+              {!detectedRink && (
+                <div className="pt-0.5">
+                  <button
+                    type="button"
+                    onClick={handleAutoDetect}
+                    disabled={scanningGps}
+                    className="min-h-11 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
+                  >
+                    <LocateFixed className={`w-4 h-4 shrink-0 ${scanningGps ? 'animate-pulse' : ''}`} />
+                    <span>{scanningGps ? 'Locating nearest rink...' : 'Enable Auto-Detect'}</span>
+                  </button>
+                </div>
+              )}
+            </section>
+
+            {detectedRink ? (
                       <section
                         aria-label="Detected current rink"
                         className="relative overflow-hidden rounded-3xl border border-[var(--border-line)] bg-slate-900 text-white"
@@ -1227,35 +1293,7 @@ export default function App() {
                           </div>
                         </div>
                       </section>
-                    ) : (
-                      <section
-                        className={`rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] flex items-center justify-between gap-3.5 ${
-                          phonePreview ? 'p-4' : 'p-4 sm:p-5'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-text)] flex items-center justify-center shrink-0">
-                            <LocateFixed className="w-5 h-5" />
-                          </div>
-                          <div className="min-w-0">
-                            <h1 className="text-base font-bold text-[var(--text-ink)]">
-                              At a rink right now?
-                            </h1>
-                            <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                              Instant details &amp; one-tap updates.
-                            </p>
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={handleAutoDetect}
-                          disabled={scanningGps}
-                          className="shrink-0 min-h-11 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-bold whitespace-nowrap transition-colors"
-                        >
-                          {scanningGps ? 'Locating...' : 'Detect Rink'}
-                        </button>
-                      </section>
-                    )}
+                    ) : null}
 
                     {renderSearchAndFilters()}
 
@@ -1270,7 +1308,7 @@ export default function App() {
                             onClick={() => setActiveTab('SESSIONS')}
                             className="text-xs font-semibold text-[var(--accent-text)] hover:underline inline-flex items-center gap-0.5"
                           >
-                            <span>Open ice times</span>
+                            <span>Drop-in ice</span>
                             <ChevronRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -1378,9 +1416,7 @@ export default function App() {
                         <span>
                           Explore all{' '}
                           <span className="font-mono tabular-nums">{rinks.length}</span>{' '}
-                          {rinks.length === 1 ? 'rink' : 'rinks'} ·{' '}
-                          <span className="font-mono tabular-nums">{totalSheets}</span>{' '}
-                          {totalSheets === 1 ? 'sheet' : 'sheets'}
+                          {rinks.length === 1 ? 'rink' : 'rinks'}
                         </span>
                         <ChevronRight className="w-3.5 h-3.5 text-[var(--accent-text)]" />
                       </button>
@@ -1393,7 +1429,16 @@ export default function App() {
                 )}
 
                 {activeTab === 'EXPLORE' && (
-                  <div className="space-y-6">
+          <div className="space-y-5">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-ink)]">
+                Explore Rinks
+              </h1>
+              <p className="text-sm text-[var(--text-muted)] mt-0.5">
+                Compare rankings, amenities, and rinks by state.
+              </p>
+            </div>
+
                     {renderSearchAndFilters()}
 
                     <section className="space-y-3">
@@ -1629,7 +1674,7 @@ export default function App() {
         >
           <div
             style={{ backgroundColor: 'var(--nav-glass)' }}
-            className="pointer-events-auto flex items-center gap-0.5 p-1.5 rounded-full border border-[var(--border-line)] backdrop-blur-xl shadow-lg"
+            className="pointer-events-auto flex items-center gap-1.5 p-2 rounded-full border border-[var(--border-line)] backdrop-blur-xl shadow-lg"
           >
             {navItems.map((item) => {
               const active = activeTab === item.id;
@@ -1640,19 +1685,19 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   aria-label={item.label}
                   aria-current={active ? 'page' : undefined}
-                  className={`min-h-11 rounded-full inline-flex items-center justify-center gap-1.5 transition-all duration-200 whitespace-nowrap ${
+                  className={`min-h-12 rounded-full inline-flex items-center justify-center gap-2 transition-all duration-200 whitespace-nowrap ${
                     active
-                      ? 'bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] px-3.5 shadow-xs'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-ink)] w-11 px-0'
+                      ? 'bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] px-4.5 shadow-xs'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-ink)] w-12 px-0'
                   }`}
                 >
                   <item.icon
-                    className={`w-[19px] h-[19px] shrink-0 ${
+                    className={`w-[22px] h-[22px] shrink-0 ${
                       item.id === 'SAVED' && active ? 'fill-current' : ''
                     }`}
                   />
                   {active && (
-                    <span className="text-xs font-semibold leading-none">
+                    <span className="text-[13px] font-semibold leading-none">
                       {item.label}
                     </span>
                   )}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CalendarDays,
   CalendarPlus,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -204,53 +205,33 @@ export function SessionsCalendarView({
   return (
     <div className="space-y-4">
       <div className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-ink)]">
+        <div className="space-y-1">
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-ink)] whitespace-nowrap">
               Drop-In Ice
             </h1>
-            <p className="text-sm text-[var(--text-muted)] mt-0.5">
-              Daily Stick &amp; Puck and Open Hockey
-            </p>
-            {lastUpdatedLabel && (
-              <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                Last updated {lastUpdatedLabel}
-              </p>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0 mt-1">
-            {sessionStates.length > 0 && (
-              <select
-                aria-label="Filter drop-in sessions by state"
-                value={selectedState}
-                onChange={(e) => setSelectedState(e.target.value)}
-                className={`min-h-9 px-3 rounded-full border text-xs font-semibold cursor-pointer transition-colors ${
-                  selectedState !== 'ALL'
-                    ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)]'
-                }`}
-              >
-                <option value="ALL">All states</option>
-                {sessionStates.map((st) => (
-                  <option key={st} value={st}>{st}</option>
-                ))}
-              </select>
-            )}
             <button
               type="button"
               onClick={handleToggleNearest}
-            aria-pressed={sortByNearest}
-            className={`min-h-9 mt-1 px-3 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
-              sortByNearest
-                ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]'
-                : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
-            }`}
-          >
-            <LocateFixed className={`w-3.5 h-3.5 ${scanningGps ? 'animate-pulse' : ''}`} />
-            <span>{sortByNearest ? 'Nearest' : 'Near me'}</span>
-          </button>
+              aria-pressed={sortByNearest}
+              className={`h-9 px-3 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                sortByNearest
+                  ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
+              }`}
+            >
+              <LocateFixed className={`w-3.5 h-3.5 ${scanningGps ? 'animate-pulse' : ''}`} />
+              <span>{sortByNearest ? 'Nearest' : 'Near me'}</span>
+            </button>
           </div>
+          <p className="text-sm text-[var(--text-muted)]">
+            Daily Stick &amp; Puck and Open Hockey
+          </p>
+          {lastUpdatedLabel && (
+            <p className="text-xs text-[var(--text-muted)]">
+              Last updated {lastUpdatedLabel}
+            </p>
+          )}
         </div>
 
         <div
@@ -290,8 +271,9 @@ export function SessionsCalendarView({
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <h2 className="text-sm sm:text-base font-bold text-[var(--text-ink)] px-1.5 text-center whitespace-nowrap">
-              {activeDay.monthLabel}
+            <h2 className="text-xs sm:text-base font-bold text-[var(--text-ink)] px-1 sm:px-1.5 text-center whitespace-nowrap">
+              <span className="sm:hidden">{activeDay.monthLabel.replace(/([A-Za-z]{3})[a-z]*/, '$1')}</span>
+              <span className="hidden sm:inline">{activeDay.monthLabel}</span>
             </h2>
             <button
               type="button"
@@ -312,6 +294,31 @@ export function SessionsCalendarView({
               >
                 Today
               </button>
+            )}
+            {sessionStates.length > 0 && (
+              <div
+                className={`relative h-8 min-w-[92px] px-2.5 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
+                  selectedState !== 'ALL'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
+                    : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
+                }`}
+              >
+                <span className="truncate pointer-events-none">
+                  {selectedState === 'ALL' ? 'All states' : selectedState}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0 pointer-events-none opacity-80" />
+                <select
+                  aria-label="Filter drop-in sessions by state"
+                  value={selectedState}
+                  onChange={(e) => setSelectedState(e.target.value)}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                >
+                  <option value="ALL">All states</option>
+                  {sessionStates.map((st) => (
+                    <option key={st} value={st}>{st}</option>
+                  ))}
+                </select>
+              </div>
             )}
             <div className="relative">
               <button
