@@ -307,7 +307,7 @@ export default function App() {
       return (h >>> 0) / 0xffffffff;
     };
     const shuffle = (list, salt) => [...list].sort((a, b) => scoreId(salt, a.id) - scoreId(salt, b.id));
-    const activeIds = new Set();
+    const activeIds = new Set((sessions || []).map((s) => String(s.rink_id)));
     const picked = [];
     const used = new Set();
     const stCount = new Map();
@@ -326,12 +326,12 @@ export default function App() {
     if (Boolean(hasGpsLock)) {
       tryPick([...withPhotos].sort((a, b) => (a.distance_miles ?? 9999) - (b.distance_miles ?? 9999)).slice(0, 12), 2, 2);
     }
-    tryPick(shuffle(withPhotos.filter((r) => activeIds.has(r.id)), 17), Boolean(hasGpsLock) ? 2 : 3, 1);
+    tryPick(shuffle(withPhotos.filter((r) => activeIds.has(String(r.id))), 17), Boolean(hasGpsLock) ? 2 : 3, 1);
     tryPick(shuffle(withPhotos.filter((r) => (r.sheets || 1) >= 2 && (r.live_score || 0) >= 68), 53), 3, 1);
     tryPick(shuffle(withPhotos.filter((r) => (r.live_score || 0) >= 70), 97), 8 - picked.length, 1);
     if (picked.length < 8) tryPick(shuffle(withPhotos, 131), 8 - picked.length, 99);
     return picked;
-  }, [rinks, hasGpsLock]);
+  }, [rinks, sessions, hasGpsLock]);
 
   const topFiveRinks = useMemo(
     () => [...rinks].sort((a, b) => (b.live_score || 0) - (a.live_score || 0)).slice(0, 10),
