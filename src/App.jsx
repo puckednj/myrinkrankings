@@ -61,6 +61,7 @@ import {
 const STORAGE_THEME = 'mrr_v2_theme';
 const STORAGE_WATCHED = 'mrr_v2_watched';
 const STORAGE_VOTES = 'mrr_v2_votes';
+const STORAGE_AUTODETECT = 'mrr_v2_autodetect';
 const CA_PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'];
 const ADMIN_PIN = import.meta.env.VITE_ADMIN_PIN || '2026';
 
@@ -91,6 +92,9 @@ export default function App() {
 
   const [refCoords, setRefCoords] = useState({ lat: 40.9644198, lng: -74.2281149 });
   const [detectedRinkId, setDetectedRinkId] = useState(null);
+  const [autoDetectEnabled, setAutoDetectEnabled] = useState(() => {
+    try { return localStorage.getItem(STORAGE_AUTODETECT) === 'true'; } catch { return false; }
+  });
   const [autoDetectNote, setAutoDetectNote] = useState(null);
   const searchInputRef = useRef(null);
   const [scanningGps, setScanningGps] = useState(false);
@@ -223,11 +227,11 @@ export default function App() {
 
   const AUTO_DETECT_RADIUS_MILES = 0.25;
 
-  const runLiveGps = ({ detectOnSite = false, sortNearest = false } = {}) => {
+  const runLiveGps = ({ detectOnSite = false, sortNearest = false, silent = false } = {}) => {
     if (!navigator.geolocation) {
       const msg = 'Location services unavailable on this device';
-      if (detectOnSite) setAutoDetectNote(msg);
-      notify(msg);
+      if (detectOnSite && !silent) setAutoDetectNote(msg);
+        if (!silent) notify(msg);
       return;
     }
     setScanningGps(true);
@@ -252,18 +256,18 @@ export default function App() {
             (a, b) => (a.distance_miles ?? 9999) - (b.distance_miles ?? 9999)
           )[0];
           const d = closest?.distance_miles ?? 9999;
+          if (detectOnSite) {
+            setAutoDetectEnabled(true);
+            try { localStorage.setItem(STORAGE_AUTODETECT, 'true'); } catch {}
+            setAutoDetectNote(null);
+          }
           if (closest && d <= AUTO_DETECT_RADIUS_MILES) {
             setDetectedRinkId(closest.id);
-            setAutoDetectNote(null);
-            notify(`At ${closest.name} (${d.toFixed(2)} mi)`);
+            if (!silent) notify(`At ${closest.name} (${d.toFixed(2)} mi)`);
           } else if (detectOnSite) {
             setDetectedRinkId(null);
-            const msg = closest
-              ? `Not at a rink right now · Nearest is ${closest.name} (${d.toFixed(1)} mi). Use Near me to sort.`
-              : 'Not at a rink right now.';
-            setAutoDetectNote(msg);
-            notify('Not at a rink right now');
-          } else if (closest) {
+            if (!silent) notify('Auto-detect enabled');
+          } else if (closest && !silent) {
             notify(`Nearest rink: ${closest.name} (${d.toFixed(1)} mi)`);
           }
           return recomputed;
@@ -290,6 +294,13 @@ export default function App() {
 
   const handleAutoDetect = () => runLiveGps({ detectOnSite: true, sortNearest: false });
   const handleNearMe = () => runLiveGps({ detectOnSite: false, sortNearest: true });
+
+  useEffect(() => {
+    if (autoDetectEnabled && !hasGpsLock && rinks.length > 0) {
+      runLiveGps({ detectOnSite: true, sortNearest: false, silent: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoDetectEnabled, rinks.length]);
 
   useEffect(() => {
     setVisibleCount(30);
@@ -351,7 +362,11 @@ export default function App() {
       }
     };
     if (Boolean(hasGpsLock)) {
-      tryPick([...withPhotos].sort((a, b) => (a.distance_miles ?? 9999) - (b.distance_miles ?? 9999)).slice(0, 12), 2, 2);
+      const topNearby = [...withPhotos]
+        .sort((a, b) => (a.distance_miles ?? 9999) - (b.distance_miles ?? 9999))
+        .slice(0, 2)
+        .sort((a, b) => (b.live_score || 0) - (a.live_score || 0));
+      tryPick(topNearby, 2, 2);
     }
     tryPick(shuffle(withPhotos.filter((r) => activeIds.has(String(r.id))), 17), Boolean(hasGpsLock) ? 2 : 3, 1);
     tryPick(shuffle(withPhotos.filter((r) => (r.sheets || 1) >= 2 && (r.live_score || 0) >= 68), 53), 3, 1);
@@ -1199,7 +1214,7 @@ export default function App() {
                   Honest rink rankings, parent-verified amenities, and live drop-in ice times.
                 </p>
               </div>
-              {!detectedRink && (
+              {!autoDetectEnabled && !detectedRink && (
                 <div className="pt-0.5">
                   <button
                     type="button"
@@ -1208,10 +1223,10 @@ export default function App() {
                     className="min-h-11 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
                   >
                     <LocateFixed className={`w-4 h-4 shrink-0 ${scanningGps ? 'animate-pulse' : ''}`} />
-                    <span>{scanningGps ? 'Locating nearest rink...' : 'Enable Auto-Detect'}</span>
+                    <span>{scanningGps ? 'Enabling...' : 'Enable Auto-Detect'}</span>
                   </button>
                   {autoDetectNote && (
-                    <p className="text-xs text-[var(--text-muted)] mt-2 leading-snug">
+                    <p className="text-xs text-amber-700 dark:text-amber-400 mt-2 leading-snug">
                       {autoDetectNote}
                     </p>
                   )}
