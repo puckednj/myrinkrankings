@@ -53,7 +53,7 @@ export function FeaturedRinkCard({ rink, isWatched, onSelect, onToggleWatch }) {
   );
 }
 
-export function CompactRinkRow({ rink, rank, isWatched, alerts = [], onSelect, onToggleWatch }) {
+export function CompactRinkRow({ rink, rank, isWatched, alerts = [], showDistance = false, onSelect, onToggleWatch }) {
   const scoreInfo = getScoreLabel(rink.live_score);
   const delta = rink.live_score - rink.baseline_score;
   const issue = alerts.find((a) => a.score_impact < 0);
@@ -84,7 +84,14 @@ export function CompactRinkRow({ rink, rank, isWatched, alerts = [], onSelect, o
               {rink.name}
             </h3>
             <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-              {rink.city}, {rink.state} · {formatSheets(rink)}
+              {rink.city}, {rink.state} ·{' '}
+              {showDistance && Number.isFinite(rink.distance_miles) ? (
+                <span className="font-mono tabular-nums font-medium text-[var(--accent-text)]">
+                  {rink.distance_miles.toFixed(1)} mi
+                </span>
+              ) : (
+                formatSheets(rink)
+              )}
             </p>
           </div>
           <button

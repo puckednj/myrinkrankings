@@ -459,7 +459,7 @@ export function SessionsCalendarView({
                         onSelectRink(rink);
                       }
                     }}
-                    className="relative flex-1 min-w-0 flex items-center gap-2.5 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-2.5 hover:border-[var(--accent)]/50 transition-colors cursor-pointer"
+                    className={`relative flex-1 min-w-0 flex items-center gap-2.5 rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 ${distLabel ? 'py-1.5' : 'py-2.5'} hover:border-[var(--accent)]/50 transition-colors cursor-pointer`}
                   >
                     <RinkThumbnail
                       rink={rink}
@@ -467,15 +467,10 @@ export function SessionsCalendarView({
                       className="w-10 h-10 rounded-xl shrink-0"
                     />
 
-                    <div className="flex-1 min-w-0 space-y-1">
+                    <div className="flex-1 min-w-0 space-y-0.5">
                       <div className="flex items-center justify-between gap-1.5 min-w-0">
                         <p className="text-[13px] font-bold text-[var(--text-ink)] truncate leading-tight">
                           {rink.name}
-                          {distLabel && (
-                            <span className="font-mono tabular-nums font-medium text-[11px] text-[var(--accent-text)] ml-1.5">
-                              {distLabel}
-                            </span>
-                          )}
                         </p>
 
                         <div className="relative shrink-0">
@@ -531,6 +526,12 @@ export function SessionsCalendarView({
                           )}
                         </div>
                       </div>
+
+                      {distLabel && (
+                        <p className="font-mono tabular-nums font-medium text-[11px] leading-none text-[var(--accent-text)]">
+                          {distLabel}
+                        </p>
+                      )}
 
                       <div className="flex items-center justify-between gap-2 min-w-0">
                         <p className="text-xs text-[var(--text-muted)] truncate leading-tight min-w-0">

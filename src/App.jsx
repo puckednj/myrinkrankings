@@ -1450,6 +1450,7 @@ export default function App() {
                                 key={rink.id}
                                 rink={rink}
                                 rank={idx + 1}
+                                showDistance={sortByNearest}
                                 isWatched={watchedIds.includes(rink.id)}
                                 alerts={visibleAlerts.filter((a) => a.rink_id === rink.id)}
                                 onSelect={(r) => setSelectedRinkId(String(r.id))}
@@ -1537,6 +1538,7 @@ export default function App() {
                                 key={rink.id}
                                 rink={rink}
                                 rank={idx + 1}
+                                showDistance={sortByNearest}
                                 isWatched={watchedIds.includes(rink.id)}
                                 alerts={visibleAlerts.filter((a) => a.rink_id === rink.id)}
                                 onSelect={(r) => setSelectedRinkId(String(r.id))}
