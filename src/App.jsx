@@ -770,6 +770,9 @@ export default function App() {
   };
 
   const handleToggleTile = (id) => {
+    if (activeTab === 'HOME' && id !== 'ALL') {
+      setActiveTab('EXPLORE');
+    }
     if (id === 'ALL') {
       setFilters((prev) => ({ ...DEFAULT_FILTERS, sort: prev.sort }));
       return;
@@ -818,12 +821,12 @@ export default function App() {
   const isFiltering =
     activeFilterCount > 0 || searchQuery.trim().length > 0 || filters.sort !== 'SCORE';
 
-  const homeRinks = isFiltering ? filteredRinks.slice(0, visibleCount) : topFiveRinks;
+  const homeRinks = topFiveRinks;
   const exploreRinks = filteredRinks.slice(0, visibleCount);
-  const homeHasMore = isFiltering && filteredRinks.length > visibleCount;
+  const homeHasMore = false;
   const exploreHasMore = filteredRinks.length > visibleCount;
 
-  const renderSearchAndFilters = () => (
+  const renderSearchAndFilters = (showNearMe = true) => (
     <div className="space-y-4">
       <div className="space-y-2.5">
         <div className="flex items-center gap-2.5">
@@ -851,6 +854,7 @@ export default function App() {
               className="w-full min-h-12 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] pl-11 pr-4 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
             />
           </div>
+          {showNearMe && (
           <button
             type="button"
             onClick={() => {
@@ -873,10 +877,11 @@ export default function App() {
             <LocateFixed className={`w-4 h-4 ${scanningGps ? 'animate-pulse' : ''}`} />
             <span>{scanningGps && !sortByNearest ? 'Locating...' : sortByNearest ? 'Nearest' : 'Near me'}</span>
           </button>
+          )}
         </div>
 
         <div className="flex items-center justify-between gap-3 pl-4 pr-1">
-          <p className="text-xs text-[var(--text-muted)] leading-none">
+          <p className="text-xs text-[var(--text-muted)] leading-none whitespace-nowrap shrink-0">
             <span className="font-mono tabular-nums font-semibold text-[var(--text-body)]">
               {rinks.length}
             </span>{' '}
@@ -893,7 +898,7 @@ export default function App() {
           <div className="flex items-center gap-2 shrink-0">
             {availableStates.length > 0 && (
               <div
-                className={`relative h-9 ${filters.states.length === 1 ? 'px-2.5' : 'px-3'} rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative h-9 ${filters.states.length === 1 ? 'px-2.5' : 'px-2.5'} rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
                   filters.states.length > 0
                     ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
                     : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
@@ -909,6 +914,7 @@ export default function App() {
                   onChange={(e) => {
                     const v = e.target.value;
                     setFilters((prev) => ({ ...prev, states: v ? [v] : [] }));
+                    if (activeTab === 'HOME' && v) setActiveTab('EXPLORE');
                   }}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 >
@@ -922,7 +928,7 @@ export default function App() {
             <button
             type="button"
             onClick={() => setShowFilters(true)}
-            className={`h-9 px-3 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+            className={`h-9 px-2.5 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               activeFilterCount > 0
                 ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
                 : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
@@ -966,7 +972,7 @@ export default function App() {
         })}
       </div>
 
-      {activeFilterChips.length > 0 && (
+      {showNearMe && activeFilterChips.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
           {activeFilterChips.map((chip) => (
             <button
@@ -1368,7 +1374,7 @@ export default function App() {
                       </section>
                     ) : null}
 
-                    {renderSearchAndFilters()}
+                    {renderSearchAndFilters(false)}
 
                     {!isFiltering && featuredRinks.length > 0 && (
                       <section className="space-y-3">
@@ -1422,11 +1428,7 @@ export default function App() {
                     <section className="space-y-3">
                       <div className="flex items-baseline justify-between gap-3">
                         <h2 className="text-lg font-bold tracking-tight text-[var(--text-ink)]">
-                          {isFiltering
-                            ? sortByNearest
-                              ? 'Closest rinks'
-                              : 'Matching rinks'
-                            : 'Top 10 rinks'}
+                          'Top 10 rinks'
                         </h2>
                         <button
                           type="button"
@@ -1518,7 +1520,7 @@ export default function App() {
                     <section className="space-y-3">
                       <div className="flex items-baseline justify-between gap-3">
                         <h2 className="text-lg font-bold tracking-tight text-[var(--text-ink)]">
-                          {sortByNearest ? 'Closest rinks' : 'Top ranked rinks'}
+                          {sortByNearest ? 'Closest rinks' : isFiltering ? 'Matching rinks' : 'Top ranked rinks'}
                         </h2>
                         <span className="text-xs text-[var(--text-muted)]">
                           <span className="font-mono tabular-nums">{exploreRinks.length}</span> of{' '}
@@ -1871,7 +1873,10 @@ export default function App() {
             matchCount={filteredRinks.length}
             availableStates={availableStates}
             contained={phonePreview}
-            onChange={setFilters}
+            onChange={(updater) => {
+            setFilters(updater);
+            if (activeTab === 'HOME') setActiveTab('EXPLORE');
+          }}
             onReset={() => setFilters(DEFAULT_FILTERS)}
             onClose={() => setShowFilters(false)}
           />
