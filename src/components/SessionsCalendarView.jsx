@@ -38,6 +38,7 @@ function daysFromToday(dateIso) {
 }
 
 export function SessionsCalendarView({
+  phonePreview = false,
   rinks,
   sessions,
   scanningGps = false,
@@ -272,8 +273,14 @@ export function SessionsCalendarView({
               <ChevronLeft className="w-4 h-4" />
             </button>
             <h2 className="text-xs sm:text-base font-bold text-[var(--text-ink)] px-1 sm:px-1.5 text-center whitespace-nowrap">
-              <span className="sm:hidden">{activeDay.monthLabel.replace(/([A-Za-z]{3})[a-z]*/, '$1')}</span>
-              <span className="hidden sm:inline">{activeDay.monthLabel}</span>
+              {phonePreview ? (
+                <span>{activeDay.monthLabel.replace(/([A-Za-z]{3})[a-z]*/, '$1')}</span>
+              ) : (
+                <>
+                  <span className="md:hidden">{activeDay.monthLabel.replace(/([A-Za-z]{3})[a-z]*/, '$1')}</span>
+                  <span className="hidden md:inline">{activeDay.monthLabel}</span>
+                </>
+              )}
             </h2>
             <button
               type="button"
@@ -297,13 +304,13 @@ export function SessionsCalendarView({
             )}
             {sessionStates.length > 0 && (
               <div
-                className={`relative h-8 min-w-[92px] px-2.5 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative h-8 ${selectedState !== 'ALL' ? 'px-2.5' : 'px-3'} rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
                   selectedState !== 'ALL'
                     ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
                     : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
                 }`}
               >
-                <span className="truncate pointer-events-none">
+                <span className="pointer-events-none">
                   {selectedState === 'ALL' ? 'All states' : selectedState}
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 shrink-0 pointer-events-none opacity-80" />

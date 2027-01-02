@@ -91,6 +91,8 @@ export default function App() {
 
   const [refCoords, setRefCoords] = useState({ lat: 40.9644198, lng: -74.2281149 });
   const [detectedRinkId, setDetectedRinkId] = useState(null);
+  const [autoDetectNote, setAutoDetectNote] = useState(null);
+  const searchInputRef = useRef(null);
   const [scanningGps, setScanningGps] = useState(false);
   const [hasGpsLock, setHasGpsLock] = useState(false);
 
@@ -173,10 +175,7 @@ export default function App() {
       }
       setDetectedRinkId((cur) => {
         if (cur && loadedRinks.some((r) => r.id === String(cur))) return String(cur);
-        const withDist = [...loadedRinks]
-          .filter((r) => Number.isFinite(r.distance_miles))
-          .sort((a, b) => a.distance_miles - b.distance_miles);
-        return withDist[0]?.id ?? loadedRinks[0]?.id ?? null;
+        return null;
       });
     } catch (err) {
       setErrorMsg(err?.message || 'Could not load live rink data.');
@@ -222,12 +221,17 @@ export default function App() {
     [rinks, selectedRinkId]
   );
 
-  const handleAutoDetect = () => {
+  const AUTO_DETECT_RADIUS_MILES = 0.25;
+
+  const runLiveGps = ({ detectOnSite = false, sortNearest = false } = {}) => {
     if (!navigator.geolocation) {
-      notify('Location services unavailable on this device');
+      const msg = 'Location services unavailable on this device';
+      if (detectOnSite) setAutoDetectNote(msg);
+      notify(msg);
       return;
     }
     setScanningGps(true);
+    if (detectOnSite) setAutoDetectNote(null);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const userLat = pos.coords.latitude;
@@ -247,22 +251,45 @@ export default function App() {
           const closest = [...recomputed].sort(
             (a, b) => (a.distance_miles ?? 9999) - (b.distance_miles ?? 9999)
           )[0];
-          if (closest) {
+          const d = closest?.distance_miles ?? 9999;
+          if (closest && d <= AUTO_DETECT_RADIUS_MILES) {
             setDetectedRinkId(closest.id);
-            notify(`Closest rink: ${closest.name}`);
+            setAutoDetectNote(null);
+            notify(`At ${closest.name} (${d.toFixed(2)} mi)`);
+          } else if (detectOnSite) {
+            setDetectedRinkId(null);
+            const msg = closest
+              ? `Not at a rink right now · Nearest is ${closest.name} (${d.toFixed(1)} mi). Use Near me to sort.`
+              : 'Not at a rink right now.';
+            setAutoDetectNote(msg);
+            notify('Not at a rink right now');
+          } else if (closest) {
+            notify(`Nearest rink: ${closest.name} (${d.toFixed(1)} mi)`);
           }
           return recomputed;
         });
-        setFilters((prev) => ({ ...prev, sort: 'NEAREST' }));
+        if (sortNearest) {
+          setFilters((prev) => ({ ...prev, sort: 'NEAREST' }));
+        }
         setScanningGps(false);
       },
-      () => {
+      (err) => {
         setScanningGps(false);
-        notify('Enable location permission to detect your rink');
+        const msg =
+          err?.code === 1
+            ? 'Location permission denied. Allow access in browser settings.'
+            : err?.code === 3
+            ? 'GPS timed out. Try again outside or near a window.'
+            : 'Could not get an accurate GPS fix right now.';
+        if (detectOnSite) setAutoDetectNote(msg);
+        notify(msg);
       },
-      { enableHighAccuracy: true, timeout: 6000 }
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
     );
   };
+
+  const handleAutoDetect = () => runLiveGps({ detectOnSite: true, sortNearest: false });
+  const handleNearMe = () => runLiveGps({ detectOnSite: false, sortNearest: true });
 
   useEffect(() => {
     setVisibleCount(30);
@@ -780,9 +807,23 @@ export default function App() {
           <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              ref={searchInputRef}
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setSearchQuery(next);
+                if (activeTab === 'HOME' && next.trim().length > 0) {
+                  setActiveTab('EXPLORE');
+                  requestAnimationFrame(() => searchInputRef.current?.focus());
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && activeTab === 'HOME') {
+                  setActiveTab('EXPLORE');
+                  requestAnimationFrame(() => searchInputRef.current?.focus());
+                }
+              }}
               placeholder="Search rinks or cities"
               className="w-full min-h-12 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] pl-11 pr-4 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
             />
@@ -819,19 +860,19 @@ export default function App() {
             <span className="font-mono tabular-nums font-semibold text-[var(--text-body)]">
               {totalSheets}
             </span>{' '}
-            {totalSheets === 1 ? 'sheet' : 'sheets'} ranked
+            {totalSheets === 1 ? 'sheet' : 'sheets'}
           </p>
 
           <div className="flex items-center gap-2 shrink-0">
             {availableStates.length > 0 && (
               <div
-                className={`relative h-9 min-w-[106px] px-3 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative h-9 ${filters.states.length === 1 ? 'px-2.5' : 'px-3'} rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
                   filters.states.length > 0
                     ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
                     : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
                 }`}
               >
-                <span className="truncate pointer-events-none">
+                <span className="pointer-events-none">
                   {filters.states.length === 0 ? 'All states' : filters.states.length === 1 ? filters.states[0] : `${filters.states.length} states`}
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 shrink-0 pointer-events-none opacity-80" />
@@ -854,7 +895,7 @@ export default function App() {
             <button
             type="button"
             onClick={() => setShowFilters(true)}
-            className={`h-9 min-w-[106px] px-3 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+            className={`h-9 px-3 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               activeFilterCount > 0
                 ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent-text)]'
                 : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--accent)]/50'
@@ -1169,6 +1210,11 @@ export default function App() {
                     <LocateFixed className={`w-4 h-4 shrink-0 ${scanningGps ? 'animate-pulse' : ''}`} />
                     <span>{scanningGps ? 'Locating nearest rink...' : 'Enable Auto-Detect'}</span>
                   </button>
+                  {autoDetectNote && (
+                    <p className="text-xs text-[var(--text-muted)] mt-2 leading-snug">
+                      {autoDetectNote}
+                    </p>
+                  )}
                 </div>
               )}
             </section>
@@ -1196,7 +1242,7 @@ export default function App() {
                             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 pt-1.5">
                               <LocateFixed className="w-4 h-4 shrink-0" />
                               <span>
-                                Detected nearby ·{' '}
+                                On-site ·{' '}
                                 <span className="font-mono tabular-nums">
                                   {(detectedRink.distance_miles ?? 0).toFixed(1)} mi
                                 </span>
@@ -1505,9 +1551,10 @@ export default function App() {
                 {activeTab === 'SESSIONS' && (
                   <div className="space-y-6">
                     <SessionsCalendarView
+                    phonePreview={phonePreview}
                     scanningGps={scanningGps}
                     hasGpsLock={hasGpsLock}
-                    onRequestLocation={handleAutoDetect}
+                    onRequestLocation={handleNearMe}
                     rinks={rinks}
                     sessions={sessions}
                     onSelectRink={(r) => setSelectedRinkId(String(r.id))}
