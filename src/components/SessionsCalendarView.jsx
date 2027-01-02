@@ -432,7 +432,7 @@ export function SessionsCalendarView({
               const endTxt = (session.end_time || '').replace(/\s+/g, '');
               const menuOpen = openMenuId === session.id;
               const distLabel =
-                sortByNearest && Number.isFinite(rink.distance_miles)
+                sortByNearest && hasGpsLock && Number.isFinite(rink.distance_miles)
                   ? `${rink.distance_miles.toFixed(1)} mi`
                   : '';
 

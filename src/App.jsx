@@ -296,6 +296,14 @@ export default function App() {
   const handleNearMe = () => runLiveGps({ detectOnSite: false, sortNearest: true });
 
   useEffect(() => {
+    if (filters.sort === 'NEAREST' && !hasGpsLock && !scanningGps) {
+      setFilters((prev) => ({ ...prev, sort: 'SCORE' }));
+      handleNearMe();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.sort, hasGpsLock]);
+
+  useEffect(() => {
     if (autoDetectEnabled && !hasGpsLock && rinks.length > 0) {
       runLiveGps({ detectOnSite: true, sortNearest: false, silent: true });
     }
@@ -845,12 +853,16 @@ export default function App() {
           </div>
           <button
             type="button"
-            onClick={() =>
-              setFilters((prev) => ({
-                ...prev,
-                sort: prev.sort === 'NEAREST' ? 'SCORE' : 'NEAREST',
-              }))
-            }
+            onClick={() => {
+              if (sortByNearest) {
+                setFilters((prev) => ({ ...prev, sort: 'SCORE' }));
+              } else if (hasGpsLock) {
+                setFilters((prev) => ({ ...prev, sort: 'NEAREST' }));
+              } else {
+                handleNearMe();
+              }
+            }}
+            disabled={scanningGps}
             aria-pressed={sortByNearest}
             className={`min-h-12 px-4 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               sortByNearest
@@ -858,8 +870,8 @@ export default function App() {
                 : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-body)] hover:text-[var(--text-ink)]'
             }`}
           >
-            <LocateFixed className="w-4 h-4" />
-            <span>{sortByNearest ? 'Nearest' : 'Near me'}</span>
+            <LocateFixed className={`w-4 h-4 ${scanningGps ? 'animate-pulse' : ''}`} />
+            <span>{scanningGps && !sortByNearest ? 'Locating...' : sortByNearest ? 'Nearest' : 'Near me'}</span>
           </button>
         </div>
 
@@ -1450,7 +1462,7 @@ export default function App() {
                                 key={rink.id}
                                 rink={rink}
                                 rank={idx + 1}
-                                showDistance={sortByNearest}
+                                showDistance={sortByNearest && hasGpsLock}
                                 isWatched={watchedIds.includes(rink.id)}
                                 alerts={visibleAlerts.filter((a) => a.rink_id === rink.id)}
                                 onSelect={(r) => setSelectedRinkId(String(r.id))}
@@ -1538,7 +1550,7 @@ export default function App() {
                                 key={rink.id}
                                 rink={rink}
                                 rank={idx + 1}
-                                showDistance={sortByNearest}
+                                showDistance={sortByNearest && hasGpsLock}
                                 isWatched={watchedIds.includes(rink.id)}
                                 alerts={visibleAlerts.filter((a) => a.rink_id === rink.id)}
                                 onSelect={(r) => setSelectedRinkId(String(r.id))}
